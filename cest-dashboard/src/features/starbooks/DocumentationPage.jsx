@@ -1,22 +1,67 @@
-import { useState, useEffect, useMemo } from "react";
-import { MapPin, Image as ImageIcon, Calendar, X, ZoomIn, Download, Filter, Search, RefreshCw } from "lucide-react";
+import { useState, useEffect, useMemo, useRef } from "react";
+import { MapPin, Image as ImageIcon, Calendar, X, Download, Filter, Search, RefreshCw, Upload, Trash2 } from "lucide-react";
 import { db } from "../../shared/services/supabaseClient";
+import { validateStarbooksImageFile } from "../../shared/services/starbooksStorageService";
+import { useAuth, getUserDisplayName } from "../../shared/hooks/useAuth.jsx";
 import { Modal, ModalPanel } from "../../components/ui/Modal";
 import { PaginationBar } from "../../components/ui/PaginationBar";
+import { PageHeader } from "../../components/ui/PageHeader";
+import { LoadingButton } from "../../components/ui/LoadingButton";
+import { ConfirmModal } from "../../components/ui/ConfirmModal";
+
+const IMAGE_CATEGORIES = [
+  "Installation",
+  "Training",
+  "Maintenance",
+  "Inspection",
+  "Event",
+  "Upgrade",
+  "General",
+  "Other",
+];
 
 export const DocumentationPage = ({ darkMode, readOnly = false }) => {
+  const { user } = useAuth();
+  const uploadedBy = getUserDisplayName(user);
+  const fileInputRef = useRef(null);
+
   const [selectedCity, setSelectedCity] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedImage, setSelectedImage] = useState(null);
   const [documentationData, setDocumentationData] = useState([]);
+  const [units, setUnits] = useState([]);
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 12; 
+  const [showUploadModal, setShowUploadModal] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState("");
+  const [previewUrl, setPreviewUrl] = useState("");
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [uploadForm, setUploadForm] = useState({
+    unitId: "",
+    category: "Installation",
+    caption: "",
+    isPrimary: false,
+    file: null,
+  });
+  const itemsPerPage = 12;
 
   
   useEffect(() => {
     loadDocumentation();
+    loadUnits();
   }, []);
+
+  const loadUnits = async () => {
+    try {
+      const data = await db.getActiveStarbooksUnits();
+      setUnits(data || []);
+    } catch (err) {
+      console.error("Error loading units:", err);
+      setUnits([]);
+    }
+  };
 
   const loadDocumentation = async () => {
     try {
@@ -32,6 +77,7 @@ export const DocumentationPage = ({ darkMode, readOnly = false }) => {
         if (images && images.length > 0) {
           return images.map(img => ({
             id: `${unit.id}-${img.id}`,
+            imageRecordId: img.id,
             unitId: unit.id,
             city: unit.municipality,
             location: unit.location,
@@ -114,32 +160,128 @@ export const DocumentationPage = ({ darkMode, readOnly = false }) => {
     filtered: filteredData.length,
   }), [documentationData, cities, filteredData]);
 
+  const resetUploadForm = () => {
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setPreviewUrl("");
+    setUploadError("");
+    setUploadForm({
+      unitId: "",
+      category: "Installation",
+      caption: "",
+      isPrimary: false,
+      file: null,
+    });
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  };
+
+  const openUploadModal = () => {
+    resetUploadForm();
+    setShowUploadModal(true);
+  };
+
+  const handleFilePick = (e) => {
+    const file = e.target.files?.[0];
+    setUploadError("");
+    if (!file) {
+      setUploadForm((prev) => ({ ...prev, file: null }));
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      setPreviewUrl("");
+      return;
+    }
+    const err = validateStarbooksImageFile(file);
+    if (err) {
+      setUploadError(err);
+      setUploadForm((prev) => ({ ...prev, file: null }));
+      return;
+    }
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setPreviewUrl(URL.createObjectURL(file));
+    setUploadForm((prev) => ({ ...prev, file }));
+  };
+
+  const handleUpload = async () => {
+    setUploadError("");
+    if (!uploadForm.unitId) {
+      setUploadError("Select a STARBOOKS unit.");
+      return;
+    }
+    const fileErr = validateStarbooksImageFile(uploadForm.file);
+    if (fileErr) {
+      setUploadError(fileErr);
+      return;
+    }
+
+    setUploading(true);
+    try {
+      await db.uploadStarbooksDocumentationImage(uploadForm.file, uploadForm.unitId, {
+        caption: uploadForm.caption.trim() || null,
+        category: uploadForm.category,
+        isPrimary: uploadForm.isPrimary,
+        uploadedBy,
+      });
+      setShowUploadModal(false);
+      resetUploadForm();
+      await loadDocumentation();
+    } catch (err) {
+      console.error(err);
+      setUploadError(err.message || "Upload failed.");
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const handleDeleteImage = async () => {
+    if (!selectedImage?.imageRecordId) return;
+    setDeleting(true);
+    try {
+      await db.deleteStarbooksImage(selectedImage.imageRecordId);
+      setShowDeleteConfirm(false);
+      setSelectedImage(null);
+      await loadDocumentation();
+    } catch (err) {
+      console.error(err);
+      alert(err.message || "Could not delete image.");
+    } finally {
+      setDeleting(false);
+    }
+  };
+
   return (
-    <div className="max-w-[1600px] mx-auto p-6 space-y-6" style={{ transition: 'all 0.3s ease' }}>
-      {}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold mb-1" style={{ color: theme.textPrimary, transition: 'color 0.3s ease' }}>
-            Documentation Gallery
-          </h1>
-          <p className="text-sm" style={{ color: theme.textSecondary, transition: 'color 0.3s ease' }}>
-            Visual documentation of STARBOOKS installations across Region 2
-          </p>
-        </div>
-        <button
-          onClick={loadDocumentation}
-          disabled={loading}
-          className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold transition-all hover:scale-105 disabled:opacity-50"
-          style={{
-            background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
-            color: '#ffffff',
-            boxShadow: '0 4px 12px rgba(59, 130, 246, 0.3)'
-          }}
-        >
-          <RefreshCw className={`w-5 h-5 ${loading ? 'animate-spin' : ''}`} />
-          Refresh
-        </button>
-      </div>
+    <div className="w-full min-w-0 space-y-5">
+      <PageHeader
+        darkMode={darkMode}
+        actionsOnly
+        actions={
+          <div className="flex flex-wrap gap-2">
+            {!readOnly && (
+              <button
+                type="button"
+                onClick={openUploadModal}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold text-white"
+                style={{
+                  background: "linear-gradient(135deg, #10b981 0%, #059669 100%)",
+                  boxShadow: "0 4px 14px rgba(16, 185, 129, 0.35)",
+                }}
+              >
+                <Upload className="w-4 h-4" />
+                Upload image
+              </button>
+            )}
+            <button
+              onClick={loadDocumentation}
+              disabled={loading}
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold text-white disabled:opacity-50"
+              style={{
+                background: "linear-gradient(135deg, #004A98 0%, #0066CC 100%)",
+                boxShadow: "0 4px 14px rgba(0, 74, 152, 0.35)",
+              }}
+            >
+              <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
+              Refresh
+            </button>
+          </div>
+        }
+      />
 
       {}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -438,29 +580,200 @@ export const DocumentationPage = ({ darkMode, readOnly = false }) => {
                     {selectedImage.description}
                   </p>
                 </div>
-                <button
-                  onClick={() => {
-                    const link = document.createElement('a');
-                    link.href = selectedImage.image;
-                    link.download = `${selectedImage.unitCode || 'image'}.jpg`;
-                    link.click();
-                  }}
-                  className="px-4 py-2 rounded-xl font-semibold transition-all hover:scale-105 flex items-center gap-2"
-                  style={{
-                    background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
-                    color: '#ffffff',
-                    boxShadow: '0 4px 12px rgba(59, 130, 246, 0.3)'
-                  }}
-                >
-                  <Download className="w-4 h-4" />
-                  Download
-                </button>
+                <div className="flex flex-wrap gap-2 shrink-0">
+                  {!readOnly && selectedImage.imageRecordId && (
+                    <button
+                      type="button"
+                      onClick={() => setShowDeleteConfirm(true)}
+                      className="px-4 py-2 rounded-xl font-semibold transition-all hover:scale-105 flex items-center gap-2 border"
+                      style={{
+                        borderColor: "rgba(239, 68, 68, 0.35)",
+                        color: "#ef4444",
+                        background: "rgba(239, 68, 68, 0.08)",
+                      }}
+                    >
+                      <Trash2 className="w-4 h-4" />
+                      Delete
+                    </button>
+                  )}
+                  <button
+                    onClick={() => {
+                      const link = document.createElement('a');
+                      link.href = selectedImage.image;
+                      link.download = `${selectedImage.unitCode || 'image'}.jpg`;
+                      link.click();
+                    }}
+                    className="px-4 py-2 rounded-xl font-semibold transition-all hover:scale-105 flex items-center gap-2"
+                    style={{
+                      background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
+                      color: '#ffffff',
+                      boxShadow: '0 4px 12px rgba(59, 130, 246, 0.3)'
+                    }}
+                  >
+                    <Download className="w-4 h-4" />
+                    Download
+                  </button>
+                </div>
               </div>
             </div>
           </div>
           </ModalPanel>
         </Modal>
       )}
+
+      {showUploadModal && (
+        <Modal onClose={() => !uploading && setShowUploadModal(false)}>
+          <ModalPanel maxWidth="max-w-lg" className="rounded-2xl">
+            <div
+              style={{
+                background: theme.cardBg,
+                border: `1px solid ${theme.borderColor}`,
+              }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="p-6 border-b flex items-center justify-between" style={{ borderColor: theme.borderColor }}>
+                <div>
+                  <h2 className="text-lg font-bold" style={{ color: theme.textPrimary }}>
+                    Upload documentation photo
+                  </h2>
+                  <p className="text-xs mt-1" style={{ color: theme.textSecondary }}>
+                    Saved to Supabase bucket <span className="font-mono">starbooks-images</span>
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  disabled={uploading}
+                  onClick={() => setShowUploadModal(false)}
+                  className="p-2 rounded-xl"
+                  style={{ background: "rgba(239, 68, 68, 0.1)", color: "#ef4444" }}
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="p-6 space-y-4">
+                <div>
+                  <label className="block text-xs font-bold uppercase mb-2" style={{ color: theme.textSecondary }}>
+                    STARBOOKS unit *
+                  </label>
+                  <select
+                    value={uploadForm.unitId}
+                    onChange={(e) => setUploadForm((prev) => ({ ...prev, unitId: e.target.value }))}
+                    className="w-full px-4 py-3 rounded-xl text-sm outline-none"
+                    style={{
+                      background: theme.inputBg,
+                      color: theme.textPrimary,
+                      border: `1px solid ${theme.borderColor}`,
+                    }}
+                  >
+                    <option value="">Select unit…</option>
+                    {units.map((unit) => (
+                      <option key={unit.id} value={unit.id}>
+                        {(unit.institution_name || unit.location || "Unit")} — {unit.municipality}, {unit.province}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase mb-2" style={{ color: theme.textSecondary }}>
+                    Category
+                  </label>
+                  <select
+                    value={uploadForm.category}
+                    onChange={(e) => setUploadForm((prev) => ({ ...prev, category: e.target.value }))}
+                    className="w-full px-4 py-3 rounded-xl text-sm outline-none"
+                    style={{
+                      background: theme.inputBg,
+                      color: theme.textPrimary,
+                      border: `1px solid ${theme.borderColor}`,
+                    }}
+                  >
+                    {IMAGE_CATEGORIES.map((cat) => (
+                      <option key={cat} value={cat}>{cat}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase mb-2" style={{ color: theme.textSecondary }}>
+                    Caption (optional)
+                  </label>
+                  <input
+                    type="text"
+                    value={uploadForm.caption}
+                    onChange={(e) => setUploadForm((prev) => ({ ...prev, caption: e.target.value }))}
+                    placeholder="e.g. Kiosk installation at library entrance"
+                    className="w-full px-4 py-3 rounded-xl text-sm outline-none"
+                    style={{
+                      background: theme.inputBg,
+                      color: theme.textPrimary,
+                      border: `1px solid ${theme.borderColor}`,
+                    }}
+                  />
+                </div>
+
+                <label className="flex items-center gap-2 text-sm cursor-pointer" style={{ color: theme.textPrimary }}>
+                  <input
+                    type="checkbox"
+                    checked={uploadForm.isPrimary}
+                    onChange={(e) => setUploadForm((prev) => ({ ...prev, isPrimary: e.target.checked }))}
+                    className="rounded"
+                  />
+                  Set as primary photo for this unit
+                </label>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase mb-2" style={{ color: theme.textSecondary }}>
+                    Image file * (max 10 MB)
+                  </label>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                    onChange={handleFilePick}
+                    className="w-full text-sm"
+                    style={{ color: theme.textSecondary }}
+                  />
+                  {previewUrl && (
+                    <img
+                      src={previewUrl}
+                      alt="Preview"
+                      className="mt-3 w-full max-h-40 object-cover rounded-xl border"
+                      style={{ borderColor: theme.borderColor }}
+                    />
+                  )}
+                </div>
+
+                {uploadError && (
+                  <p className="text-sm rounded-xl px-3 py-2" style={{ background: "rgba(239,68,68,0.1)", color: "#ef4444" }}>
+                    {uploadError}
+                  </p>
+                )}
+
+                <LoadingButton
+                  loading={uploading}
+                  onClick={handleUpload}
+                  className="w-full px-4 py-3 rounded-xl text-sm font-bold"
+                  icon={Upload}
+                >
+                  Upload to bucket
+                </LoadingButton>
+              </div>
+            </div>
+          </ModalPanel>
+        </Modal>
+      )}
+
+      <ConfirmModal
+        isOpen={showDeleteConfirm}
+        onClose={() => !deleting && setShowDeleteConfirm(false)}
+        onConfirm={handleDeleteImage}
+        title="Delete image?"
+        description="This removes the photo from storage and documentation. This cannot be undone."
+        confirmText={deleting ? "Deleting…" : "Delete"}
+        darkMode={darkMode}
+      />
     </div>
   );
 };

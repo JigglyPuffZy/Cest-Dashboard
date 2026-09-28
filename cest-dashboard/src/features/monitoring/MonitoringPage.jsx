@@ -1,17 +1,27 @@
 import { useState } from "react";
 import { Calendar, CheckCircle, Clock, AlertCircle, TrendingUp, Filter, FileText, Package, MapPin, X, Eye } from "lucide-react";
+import { SavedFiltersBar } from "../../components/ui/SavedFiltersBar";
+import { useSavedFilters } from "../../shared/hooks/useSavedFilters";
+import { statusHistoryService } from "../../shared/services/statusHistoryService";
 import { fmt, getStatusColor } from "../../shared/utils/helpers";
 import { COMPONENTS, COMP_COLORS } from "../../shared/constants";
 import { transformProjects, transformEquipmentList } from "../../shared/utils/dataTransform";
 import { HoverTooltip } from "../../components/ui/Tooltip";
 import { safeString, safeProjectTitle, safeEquipmentName, safeDisplayName } from "../../shared/utils/safeRender";
 import { Modal, ModalPanel } from "../../components/ui/Modal";
-
 export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
-  const [statusFilter, setStatusFilter] = useState("All");
-  const [componentFilter, setComponentFilter] = useState("All");
-  const [provinceFilter, setProvinceFilter] = useState("All");
-  const [searchTerm, setSearchTerm] = useState("");
+  const { filters, setFilters, presets, savePreset, applyPreset, deletePreset, resetFilters } = useSavedFilters(
+    "cest_monitoring_filters",
+    { statusFilter: "All", componentFilter: "All", provinceFilter: "All", searchTerm: "" }
+  );
+  const statusFilter = filters.statusFilter;
+  const componentFilter = filters.componentFilter;
+  const provinceFilter = filters.provinceFilter;
+  const searchTerm = filters.searchTerm;
+  const setStatusFilter = (v) => setFilters({ statusFilter: v });
+  const setComponentFilter = (v) => setFilters({ componentFilter: v });
+  const setProvinceFilter = (v) => setFilters({ provinceFilter: v });
+  const setSearchTerm = (v) => setFilters({ searchTerm: v });
   const [showDetailModal, setShowDetailModal] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null);
 
@@ -62,19 +72,18 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
   };
 
   return (
-    <div className="max-w-[1400px] mx-auto space-y-6">
-      {}
-      <div>
-        <h1 className="text-2xl font-semibold mb-1" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
-          Project Monitoring
-        </h1>
-        <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
-          Track and monitor all CEST 2.0 projects across Region II
-        </p>
-      </div>
+    <div className="w-full min-w-0 space-y-5">
 
-      {}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <SavedFiltersBar
+        darkMode={darkMode}
+        presets={presets}
+        onSavePreset={savePreset}
+        onApplyPreset={applyPreset}
+        onDeletePreset={deletePreset}
+        onReset={resetFilters}
+      />
+
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {[
           { label: "Total Projects", value: stats.total, icon: TrendingUp, color: "#004A98" },
           { label: "Ongoing", value: stats.ongoing, icon: Clock, color: "#10b981" },
@@ -83,7 +92,7 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
         ].map((stat) => {
           const Icon = stat.icon;
           return (
-            <div key={stat.label} className="rounded-xl p-5" style={cardStyle}>
+            <div key={stat.label} className="rounded-3xl p-5" style={cardStyle}>
               <div className="flex items-center gap-3 mb-3">
                 <div className="p-2 rounded-lg" style={{ background: `${stat.color}15` }}>
                   <Icon className="w-5 h-5" style={{ color: stat.color }} />
@@ -101,7 +110,7 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
       </div>
 
       {}
-      <div className="rounded-xl p-5" style={cardStyle}>
+      <div className="rounded-3xl p-5" style={cardStyle}>
         <div className="flex items-center gap-2 mb-4">
           <Filter className="w-5 h-5" style={{ color: '#004A98' }} />
           <h3 className="text-lg font-semibold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>

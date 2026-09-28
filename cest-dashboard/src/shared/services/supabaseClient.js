@@ -591,22 +591,46 @@ export const db = {
     }
   },
 
-  async addStarbooksImage(unitId, imageUrl, caption = null, category = 'General', isPrimary = false, uploadedBy = 'Admin User') {
+  async addStarbooksImage(
+    unitId,
+    imageUrl,
+    caption = null,
+    category = "General",
+    isPrimary = false,
+    uploadedBy = "Admin User",
+    storagePath = null
+  ) {
     try {
-      const { data, error } = await supabase.rpc('add_starbooks_image', {
+      const { data, error } = await supabase.rpc("add_starbooks_image", {
         p_unit_id: unitId,
         p_image_url: imageUrl,
         p_caption: caption,
         p_category: category,
         p_is_primary: isPrimary,
-        p_uploaded_by: uploadedBy
+        p_uploaded_by: uploadedBy,
+        p_storage_path: storagePath,
       });
       if (error) throw error;
       return data;
     } catch (error) {
-      console.error('Error adding STARBOOKS image:', error);
+      console.error("Error adding STARBOOKS image:", error);
       throw error;
     }
+  },
+
+  async uploadStarbooksDocumentationImage(file, unitId, options = {}) {
+    const { uploadStarbooksImageToBucket } = await import("./starbooksStorageService");
+    const { publicUrl, storagePath } = await uploadStarbooksImageToBucket(file, unitId);
+    const imageId = await this.addStarbooksImage(
+      unitId,
+      publicUrl,
+      options.caption ?? null,
+      options.category ?? "General",
+      options.isPrimary ?? false,
+      options.uploadedBy ?? "Staff",
+      storagePath
+    );
+    return { imageId, publicUrl, storagePath };
   },
 
   async getStarbooksImages(unitId) {
@@ -627,14 +651,24 @@ export const db = {
 
   async deleteStarbooksImage(imageId) {
     try {
-      const { error } = await supabase
-        .from('starbooks_images')
-        .delete()
-        .eq('id', imageId);
+      const { data: row, error: fetchError } = await supabase
+        .from("starbooks_images")
+        .select("storage_path")
+        .eq("id", imageId)
+        .maybeSingle();
+
+      if (fetchError) throw fetchError;
+
+      if (row?.storage_path) {
+        const { removeStarbooksImageFromBucket } = await import("./starbooksStorageService");
+        await removeStarbooksImageFromBucket(row.storage_path);
+      }
+
+      const { error } = await supabase.from("starbooks_images").delete().eq("id", imageId);
       if (error) throw error;
       return true;
     } catch (error) {
-      console.error('Error deleting STARBOOKS image:', error);
+      console.error("Error deleting STARBOOKS image:", error);
       throw error;
     }
   },

@@ -8,6 +8,7 @@ import { COMP_COLORS } from "../../shared/constants";
 import { getProvinceById, getMunicipalitiesByProvince } from "../../shared/data/regionII";
 import { transformProjects } from "../../shared/utils/dataTransform";
 import { ChartTooltip, renderChartTooltip } from "../../components/ui/ChartTooltip";
+import { PageHeader } from "../../components/ui/PageHeader";
 
 export const CitiesPage = ({ projects, darkMode }) => {
   const navigate = useNavigate();
@@ -90,7 +91,7 @@ export const CitiesPage = ({ projects, darkMode }) => {
   };
 
   return (
-    <div className="max-w-[1400px] mx-auto space-y-6">
+    <div className="w-full min-w-0 space-y-5">
       <Breadcrumb
         items={[
           { label: "Region II Analytics", path: "/analytics" },
@@ -99,32 +100,29 @@ export const CitiesPage = ({ projects, darkMode }) => {
         darkMode={darkMode}
       />
 
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div className="min-w-0 flex-1">
-          <h1 className="text-xl sm:text-2xl font-semibold mb-1 leading-snug" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
-            {provinceName}
-          </h1>
-          <p className="text-sm" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
-            Select a city or municipality to view barangay-level data
-          </p>
-        </div>
-
-        <button
-          onClick={() => navigate("/analytics")}
-          className="flex items-center justify-center gap-2 w-full sm:w-auto px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 shrink-0"
-          style={{
-            background: darkMode ? "#1e293b" : "#f8fafc",
-            color: darkMode ? "#f8fafc" : "#0f172a",
-            border: `1px solid ${darkMode ? "#334155" : "#e2e8f0"}`,
-          }}
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back to Provinces
-        </button>
-      </div>
+      <PageHeader
+        darkMode={darkMode}
+        eyebrow="Province"
+        title={provinceName}
+        description="Select a city or municipality to open barangay-level data"
+        actions={
+          <button
+            onClick={() => navigate("/analytics")}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-semibold"
+            style={{
+              background: darkMode ? "#1e293b" : "#f8fafc",
+              color: darkMode ? "#f8fafc" : "#0f172a",
+              border: `1px solid ${darkMode ? "#334155" : "#e2e8f0"}`,
+            }}
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to Provinces
+          </button>
+        }
+      />
 
       {}
-      <div className="rounded-xl p-5" style={cardStyle}>
+      <div className="rounded-3xl p-4" style={cardStyle}>
         <input
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
@@ -141,10 +139,10 @@ export const CitiesPage = ({ projects, darkMode }) => {
       </div>
 
       {}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] gap-4">
         {}
         {chartData.length > 0 && (
-          <div className="rounded-xl p-6" style={cardStyle}>
+          <div className="rounded-3xl p-6" style={cardStyle}>
             <h3 className="text-lg font-semibold mb-1" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
               Budget by City/Municipality
             </h3>
@@ -185,7 +183,7 @@ export const CitiesPage = ({ projects, darkMode }) => {
 
         {}
         {componentData.length > 0 && (
-          <div className="rounded-xl p-6" style={cardStyle}>
+          <div className="rounded-3xl p-6" style={cardStyle}>
             <h3 className="text-lg font-semibold mb-1" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
               Component Distribution
             </h3>
@@ -229,7 +227,7 @@ export const CitiesPage = ({ projects, darkMode }) => {
           <button
             key={city.name}
             onClick={() => navigate(`/analytics/provinces/${provinceId}/cities/${encodeURIComponent(city.name)}`)}
-            className="text-left rounded-xl p-6 transition-all duration-200 hover:scale-[1.02] group"
+            className="text-left rounded-3xl p-6 transition-all duration-200 hover:scale-[1.02] group"
             style={cardStyle}
           >
             <div className="flex items-start justify-between mb-4">

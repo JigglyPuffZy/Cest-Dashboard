@@ -9,7 +9,7 @@ import {
   X,
   Unplug,
 } from "lucide-react";
-import { PageHeader, GlassCard, StatCard } from "../../components/ui/PageHeader";
+import { GlassCard, StatCard } from "../../components/ui/PageHeader";
 import { ConfirmModal } from "../../components/ui/ConfirmModal";
 import { useAccessRequests } from "../../shared/hooks/useAccessRequests";
 
@@ -232,14 +232,7 @@ export function AdminRequestsPage({ darkMode, initialTab = "pending", adminName 
   const currentList = lists[activeTab] || [];
 
   return (
-    <div className="max-w-[1200px] mx-auto space-y-6 w-full min-w-0">
-      <PageHeader
-        darkMode={darkMode}
-        eyebrow="Administration"
-        title="User Access"
-        description="Review guest requests, approve or decline access, disconnect active guests, and view activity."
-      />
-
+    <div className="w-full min-w-0 space-y-6">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <StatCard darkMode={darkMode} label="Pending Requests" value={stats.pendingRequests} icon={Clock} color="#f59e0b" />
         <StatCard darkMode={darkMode} label="Approved Users" value={stats.approvedUsers} icon={UserCheck} color="#10b981" />
@@ -247,7 +240,13 @@ export function AdminRequestsPage({ darkMode, initialTab = "pending", adminName 
         <StatCard darkMode={darkMode} label="Files Accessed Today" value={stats.filesAccessedToday} icon={ScrollText} color="#8b5cf6" />
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div
+        className="flex overflow-x-auto scrollbar-thin rounded-[22px] p-1.5"
+        style={{
+          background: darkMode ? "rgba(30, 41, 59, 0.55)" : "rgba(241, 245, 249, 0.95)",
+          border: `1px solid ${darkMode ? "#334155" : "#e2e8f0"}`,
+        }}
+      >
         {TABS.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -257,7 +256,7 @@ export function AdminRequestsPage({ darkMode, initialTab = "pending", adminName 
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all"
+              className="flex-1 min-w-[140px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[18px] text-sm font-semibold transition-all"
               style={
                 isActive
                   ? {

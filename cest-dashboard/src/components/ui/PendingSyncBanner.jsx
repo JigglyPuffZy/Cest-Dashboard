@@ -18,7 +18,7 @@ export function PendingSyncBanner({
 
   return (
     <div
-      className="mx-auto mb-4 max-w-[1400px] rounded-xl border px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-3"
+      className="mb-4 w-full rounded-xl border px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-3"
       style={{
         background: darkMode ? "rgba(59, 130, 246, 0.12)" : "rgba(219, 234, 254, 0.95)",
         borderColor: darkMode ? "rgba(59, 130, 246, 0.35)" : "#93c5fd",

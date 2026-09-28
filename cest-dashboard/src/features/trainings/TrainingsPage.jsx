@@ -3,6 +3,7 @@ import { GraduationCap, Plus, Search, Edit2, Trash2, BarChart3, X, AlertTriangle
 import { COMPONENTS, COMP_COLORS, BENEF_TYPES } from "../../shared/constants";
 import { supabase } from "../../shared/services/supabaseClient";
 import { Modal, ModalPanel } from "../../components/ui/Modal";
+import { PageHeader } from "../../components/ui/PageHeader";
 
 const dbTrainings = {
   async getAll() {
@@ -36,7 +37,7 @@ const dbTrainings = {
 
 const BLANK = {
   date: "", year: new Date().getFullYear(), municipality: "", community: "",
-  title: "", budget: "", moa: "", component: "",
+  title: "", budget: "", moa: "", component: "", linked_project: "",
   beneficiary_types: [],
   male: "", female: "", total: "",
 };
@@ -129,6 +130,12 @@ function TrainingModal({ initial, onSave, onClose, darkMode }) {
               style={{ ...inp, borderColor: errors.title ? "#ef4444" : (darkMode ? "#334155" : "#d1d5db"), minHeight: 90, resize: "vertical", lineHeight: 1.6, fontFamily: "inherit" }}
               placeholder="Type training titles..." />
             {errors.title && <span style={{ color: "#ef4444", fontSize: 11 }}>{errors.title}</span>}
+          </div>
+
+          {}
+          <div style={{ marginBottom: 14 }}>
+            <label style={lbl}>Linked CEST project (optional)</label>
+            <input value={f.linked_project} onChange={e => set("linked_project", e.target.value)} style={inp} placeholder="Project name or barangay reference" />
           </div>
 
           {}
@@ -251,14 +258,14 @@ export default function TrainingsPage({ darkMode = false, onArchiveTraining, rea
   const card = {
     background: darkMode ? "linear-gradient(145deg,#0f172a,#1e293b)" : "#fff",
     border: `1px solid ${darkMode ? "#334155" : "#e2e8f0"}`,
-    borderRadius: 14,
+    borderRadius: 24,
     boxShadow: darkMode ? "0 4px 16px rgba(0,0,0,0.3)" : "0 4px 12px rgba(0,0,0,0.06)",
   };
   const textPrimary = darkMode ? "#f8fafc" : "#0f172a";
   const textSub = darkMode ? "#94a3b8" : "#64748b";
 
   return (
-    <div style={{ maxWidth: 1400, margin: "0 auto", padding: "24px 16px", minHeight: "100vh", background: darkMode ? "#07101d" : "#f3f4f6" }}>
+    <div className="w-full min-w-0 space-y-5">
 
       {}
       {toast && (
@@ -289,26 +296,27 @@ export default function TrainingsPage({ darkMode = false, onArchiveTraining, rea
         </Modal>
       )}
 
-      {}
-      <div style={{ ...card, padding: "24px 28px", marginBottom: 24 }}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 16 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <div style={{ width: 52, height: 52, borderRadius: 14, background: "linear-gradient(135deg,#004A98,#10b981)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <GraduationCap size={26} color="#fff" />
-            </div>
-            <div>
-              <h1 style={{ margin: 0, fontSize: 24, fontWeight: 900, color: textPrimary }}>Trainings Conducted</h1>
-              <p style={{ margin: 0, fontSize: 13, color: textSub }}>Track all training activities and beneficiary data</p>
-            </div>
-          </div>
-          <button onClick={() => !readOnly && setModal({ type: "add" })} disabled={readOnly} style={{ display: "flex", alignItems: "center", gap: 8, background: readOnly ? "#94a3b8" : "linear-gradient(135deg,#004A98,#0066CC)", border: "none", color: "#fff", borderRadius: 12, padding: "12px 24px", cursor: readOnly ? "not-allowed" : "pointer", fontSize: 14, fontWeight: 800, boxShadow: readOnly ? "none" : "0 4px 12px rgba(0,74,152,0.3)", opacity: readOnly ? 0.6 : 1 }}>
-            <Plus size={18} /> Add Training
+      <PageHeader
+        darkMode={darkMode}
+        actionsOnly
+        actions={
+          <button
+            onClick={() => !readOnly && setModal({ type: "add" })}
+            disabled={readOnly}
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold text-white disabled:opacity-60"
+            style={{
+              background: readOnly ? "#94a3b8" : "linear-gradient(135deg,#004A98,#0066CC)",
+              boxShadow: readOnly ? "none" : "0 4px 14px rgba(0,74,152,0.35)",
+              cursor: readOnly ? "not-allowed" : "pointer",
+            }}
+          >
+            <Plus size={16} /> Add Training
           </button>
-        </div>
-      </div>
+        }
+      />
 
       {}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 14, marginBottom: 24 }}>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {[
           { label: "Total Trainings", value: trainings.length, icon: <BookOpen size={20} />, color: "#004A98" },
           { label: "Filtered", value: filtered.length, icon: <Search size={20} />, color: "#8b5cf6" },

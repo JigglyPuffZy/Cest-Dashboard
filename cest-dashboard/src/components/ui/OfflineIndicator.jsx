@@ -12,7 +12,7 @@ export function OfflineIndicator({ darkMode, cachedAt, className = "" }) {
 
   return (
     <div
-      className={`mx-auto mb-4 max-w-[1400px] rounded-xl border px-4 py-3 flex items-start gap-3 ${className}`}
+      className={`mb-4 w-full rounded-xl border px-4 py-3 flex items-start gap-3 ${className}`}
       style={{
         background: darkMode ? "rgba(245, 158, 11, 0.12)" : "rgba(254, 243, 199, 0.95)",
         borderColor: darkMode ? "rgba(245, 158, 11, 0.35)" : "#fcd34d",

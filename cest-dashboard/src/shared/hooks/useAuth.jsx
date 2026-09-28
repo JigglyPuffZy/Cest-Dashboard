@@ -1,6 +1,7 @@
 import { useState, useEffect, createContext, useContext, useCallback, useRef } from 'react'
 import { auth } from '../services/supabaseClient'
 import { accessRequestService } from '../services/accessRequestService'
+import { normalizeStaffRole, STAFF_ROLES } from '../constants/roles'
 
 export const SESSION_KEYS = {
   GUEST_MODE: 'cest_guest_mode',
@@ -240,10 +241,15 @@ export function AuthProvider({ children }) {
   const guestNeedsProfile = isGuestMode && !guestProfile?.requestId
   const guestAccessStatus = guestProfile?.status ?? null
   const isAuthenticated = !!user
-  const isAdmin = isAuthenticated && !isGuestMode
+  const isStaff = isAuthenticated && !isGuestMode
+  const staffRole = isStaff ? normalizeStaffRole(user) : null
+  const isAdmin = isStaff
+  const isViewer = staffRole === STAFF_ROLES.VIEWER
+  const canEdit = isStaff && !isViewer
+  const canManageUsers = staffRole === STAFF_ROLES.ADMIN
   
-  const canViewData = isAdmin || (isGuestMode && guestAccessStatus === 'approved')
-  const isReadOnly = isGuestMode && !isAdmin
+  const canViewData = isStaff || (isGuestMode && guestAccessStatus === 'approved')
+  const isReadOnly = isGuestMode || isViewer
 
   const value = {
     user,
@@ -264,6 +270,11 @@ export function AuthProvider({ children }) {
     isReadOnly,
     isAuthenticated,
     isAdmin,
+    isStaff,
+    staffRole,
+    isViewer,
+    canEdit,
+    canManageUsers,
     canViewData,
     canAccessApp: isAuthenticated || (isGuestMode && !!guestProfile?.requestId),
     displayName: isGuestMode

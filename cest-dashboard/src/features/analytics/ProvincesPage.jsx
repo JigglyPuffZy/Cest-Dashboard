@@ -7,6 +7,7 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pi
 import { getAllProvinces } from "../../shared/data/regionII";
 import { transformProjects } from "../../shared/utils/dataTransform";
 import { ChartTooltip, renderChartTooltip } from "../../components/ui/ChartTooltip";
+import { PageHeader } from "../../components/ui/PageHeader";
 
 const CHART_COLORS = ["#A78BFA", "#F472B6", "#FBBF24", "#34D399", "#60A5FA"];
 
@@ -130,36 +131,28 @@ export const ProvincesPage = ({ projects, darkMode }) => {
   };
 
   return (
-    <div className="max-w-[1400px] mx-auto space-y-4 sm:space-y-6 w-full min-w-0">
+    <div className="w-full min-w-0 space-y-5">
       <Breadcrumb items={[{ label: "Region II Analytics" }]} darkMode={darkMode} />
 
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div className="min-w-0 flex-1">
-          <h1
-            className="text-xl sm:text-2xl font-semibold leading-snug mb-2"
-            style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}
-          >
-            Region II — Cagayan Valley
-          </h1>
-          <p className="text-sm" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
-            Select a province to view detailed analytics
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 sm:flex-col sm:items-end sm:justify-start shrink-0">
-          <LiveIndicator darkMode={darkMode} />
-          <div className="text-right">
-            <p className="text-xs font-medium mb-0.5" style={{ color: darkMode ? "#64748b" : "#94a3b8" }}>
-              Last Updated
-            </p>
-            <p className="text-sm font-semibold tabular-nums" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
-              {lastUpdate.toLocaleTimeString()}
-            </p>
+      <PageHeader
+        darkMode={darkMode}
+        actionsOnly
+        actions={
+          <div className="flex items-center gap-4">
+            <LiveIndicator darkMode={darkMode} />
+            <div className="text-right">
+              <p className="text-[10px] font-bold uppercase tracking-wider mb-0.5" style={{ color: darkMode ? "#64748b" : "#94a3b8" }}>
+                Last updated
+              </p>
+              <p className="text-sm font-semibold tabular-nums" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
+                {lastUpdate.toLocaleTimeString()}
+              </p>
+            </div>
           </div>
-        </div>
-      </div>
+        }
+      />
 
-      {}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {[
           { label: "Total Budget", value: totalBudget, icon: TrendingUp, color: "#004A98", isAmount: true },
           { label: "Total Projects", value: totalProjects, icon: Building2, color: "#3b82f6", isAmount: false },
@@ -168,7 +161,7 @@ export const ProvincesPage = ({ projects, darkMode }) => {
         ].map((stat) => {
           const Icon = stat.icon;
           return (
-            <div key={stat.label} className="rounded-xl p-5 relative group min-h-[140px]" style={cardStyle}>
+            <div key={stat.label} className="rounded-3xl p-5 relative group min-h-[132px]" style={cardStyle}>
               <div className="absolute top-3 right-3 flex items-center gap-1.5 z-10">
                 <Activity className="w-3 h-3 animate-pulse" style={{ color: '#3b82f6' }} />
                 <span className="text-[10px] font-bold tracking-wide" style={{ color: '#3b82f6' }}>
@@ -196,7 +189,7 @@ export const ProvincesPage = ({ projects, darkMode }) => {
       </div>
 
       {}
-      <div className="rounded-xl p-5" style={cardStyle}>
+      <div className="rounded-3xl p-4" style={cardStyle}>
         <input
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
@@ -213,10 +206,10 @@ export const ProvincesPage = ({ projects, darkMode }) => {
       </div>
 
       {}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] gap-4">
         {}
         {chartData.length > 0 && (
-          <div className="rounded-xl p-6 relative" style={cardStyle}>
+          <div className="rounded-3xl p-6 relative" style={cardStyle}>
             <div className="absolute top-4 right-4">
               <LiveIndicator darkMode={darkMode} />
             </div>
@@ -292,7 +285,7 @@ export const ProvincesPage = ({ projects, darkMode }) => {
 
         {}
         {pieData.length > 0 && (
-          <div className="rounded-xl p-6 relative" style={cardStyle}>
+          <div className="rounded-3xl p-6 relative" style={cardStyle}>
             <div className="absolute top-4 right-4">
               <LiveIndicator darkMode={darkMode} />
             </div>

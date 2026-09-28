@@ -5,6 +5,7 @@ import { ConfirmDeleteModal } from "../../components/ui/ConfirmDeleteModal";
 import { Modal, ModalPanel } from "../../components/ui/Modal";
 import { FilterBar } from "../../components/ui/FilterBar";
 import { PaginationBar } from "../../components/ui/PaginationBar";
+import { PageHeader } from "../../components/ui/PageHeader";
 
 export const StarbooksArchivePage = ({ darkMode, readOnly = false }) => {
   const [archivedUnits, setArchivedUnits] = useState([]);
@@ -111,30 +112,24 @@ export const StarbooksArchivePage = ({ darkMode, readOnly = false }) => {
   };
 
   return (
-    <div className="max-w-[1600px] mx-auto p-6 space-y-6" style={{ transition: 'all 0.3s ease' }}>
-      {}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold mb-1" style={{ color: theme.textPrimary, transition: 'color 0.3s ease' }}>
-            STARBOOKS Archive
-          </h1>
-          <p className="text-sm" style={{ color: theme.textSecondary, transition: 'color 0.3s ease' }}>
-            Review, restore, or permanently delete archived STARBOOKS units
-          </p>
-        </div>
-        <button
-          onClick={() => { loadArchivedUnits(); loadStats(); }}
-          className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold transition-all hover:scale-105"
-          style={{
-            background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
-            color: '#ffffff',
-            boxShadow: '0 4px 12px rgba(59, 130, 246, 0.3)'
-          }}
-        >
-          <RefreshCw className="w-5 h-5" />
-          Refresh
-        </button>
-      </div>
+    <div className="w-full min-w-0 space-y-5">
+      <PageHeader
+        darkMode={darkMode}
+        actionsOnly
+        actions={
+          <button
+            onClick={() => { loadArchivedUnits(); loadStats(); }}
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold text-white"
+            style={{
+              background: "linear-gradient(135deg, #004A98 0%, #0066CC 100%)",
+              boxShadow: "0 4px 14px rgba(0, 74, 152, 0.35)",
+            }}
+          >
+            <RefreshCw className="w-4 h-4" />
+            Refresh
+          </button>
+        }
+      />
 
       {}
       {stats && (

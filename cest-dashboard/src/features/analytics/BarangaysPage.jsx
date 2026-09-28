@@ -12,6 +12,7 @@ import {
   Line,
 } from "recharts";
 import { Breadcrumb } from "../../components/layout/Breadcrumb";
+import { PageHeader } from "../../components/ui/PageHeader";
 import { ChartTooltip } from "../../components/ui/ChartTooltip";
 import { fmt } from "../../shared/utils/helpers";
 import { COMP_COLORS } from "../../shared/constants";
@@ -130,7 +131,7 @@ export const BarangaysPage = ({ projects, darkMode }) => {
   
 
   return (
-    <div className="max-w-[1400px] mx-auto space-y-6">
+    <div className="w-full min-w-0 space-y-5">
       <Breadcrumb
         items={[
           { label: "Region II Analytics", path: "/analytics" },
@@ -140,29 +141,26 @@ export const BarangaysPage = ({ projects, darkMode }) => {
         darkMode={darkMode}
       />
 
-      {}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div className="min-w-0 flex-1">
-          <h1 className="text-xl sm:text-2xl font-semibold mb-1 leading-snug" style={label}>
-            {decodedCityName}
-          </h1>
-          <p className="text-sm" style={muted}>
-            Barangay-level project analytics
-          </p>
-        </div>
-        <button
-          onClick={() => navigate(`/analytics/provinces/${provinceId}`)}
-          className="flex items-center justify-center gap-2 w-full sm:w-auto px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 shrink-0"
-          style={{
-            background: darkMode ? "#1e293b" : "#f8fafc",
-            color: darkMode ? "#f8fafc" : "#0f172a",
-            border: `1px solid ${darkMode ? "#334155" : "#e2e8f0"}`,
-          }}
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back to {provinceName}
-        </button>
-      </div>
+      <PageHeader
+        darkMode={darkMode}
+        eyebrow={provinceName}
+        title={decodedCityName}
+        description="Barangay-level project analytics"
+        actions={
+          <button
+            onClick={() => navigate(`/analytics/provinces/${provinceId}`)}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-semibold"
+            style={{
+              background: darkMode ? "#1e293b" : "#f8fafc",
+              color: darkMode ? "#f8fafc" : "#0f172a",
+              border: `1px solid ${darkMode ? "#334155" : "#e2e8f0"}`,
+            }}
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to {provinceName}
+          </button>
+        }
+      />
 
       {}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -196,7 +194,7 @@ export const BarangaysPage = ({ projects, darkMode }) => {
         ].map((stat) => {
           const Icon = stat.icon;
           return (
-            <div key={stat.label} className="rounded-xl p-5" style={card}>
+            <div key={stat.label} className="rounded-3xl p-5" style={card}>
               <div className="flex items-center gap-3 mb-3">
                 <div
                   className="p-2 rounded-lg"
@@ -217,7 +215,7 @@ export const BarangaysPage = ({ projects, darkMode }) => {
       </div>
 
       {}
-      <div className="rounded-xl p-5" style={card}>
+      <div className="rounded-3xl p-4" style={card}>
         <input
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
@@ -238,7 +236,7 @@ export const BarangaysPage = ({ projects, darkMode }) => {
       {}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {chartData.length > 0 && (
-          <div className="rounded-xl p-6" style={card}>
+          <div className="rounded-3xl p-6" style={card}>
             <h3 className="text-lg font-semibold mb-1" style={label}>
               Budget by Barangay
             </h3>
@@ -307,7 +305,7 @@ export const BarangaysPage = ({ projects, darkMode }) => {
         )}
 
         {yearData.length > 1 && (
-          <div className="rounded-xl p-6" style={card}>
+          <div className="rounded-3xl p-6" style={card}>
             <h3 className="text-lg font-semibold mb-1" style={label}>
               Budget Trend
             </h3>
@@ -376,14 +374,14 @@ export const BarangaysPage = ({ projects, darkMode }) => {
       {}
       <div className="space-y-4">
         {barangayData.length === 0 ? (
-          <div className="rounded-xl p-10 text-center" style={card}>
+          <div className="rounded-3xl p-10 text-center" style={card}>
             <p className="text-sm" style={muted}>
               No barangays found{searchTerm ? ` matching "${searchTerm}"` : ""}.
             </p>
           </div>
         ) : (
           barangayData.map((barangay) => (
-            <div key={barangay.name} className="rounded-xl p-6" style={card}>
+            <div key={barangay.name} className="rounded-3xl p-6" style={card}>
               <div className="flex items-start justify-between mb-4">
                 <div>
                   <h3 className="text-lg font-semibold mb-1" style={label}>

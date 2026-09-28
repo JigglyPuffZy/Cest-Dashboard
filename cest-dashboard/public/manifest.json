@@ -3,10 +3,10 @@
   "short_name": "CEST Dashboard",
   "description": "DOST Region 2 CEST 2.0 Projects and STARBOOKS Management Dashboard",
   "start_url": "/#/",
-  "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#3b82f6",
-  "orientation": "portrait-primary",
+  "display": "browser",
+  "background_color": "#f4f7fb",
+  "theme_color": "#004A98",
+  "orientation": "any",
   "icons": [
     {
       "src": "/favicon.png",

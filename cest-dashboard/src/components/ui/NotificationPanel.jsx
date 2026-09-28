@@ -298,7 +298,7 @@ export function NotificationPanel({
 
   return (
     <div
-      className="absolute top-20 right-6 w-[460px] max-h-[700px] rounded-2xl shadow-2xl overflow-hidden animate-fade-in z-50 flex flex-col"
+      className="fixed top-24 right-4 sm:right-8 w-[min(92vw,460px)] max-h-[70vh] rounded-3xl shadow-2xl overflow-hidden animate-fade-in z-[60] flex flex-col"
       style={{
         backgroundColor: darkMode ? '#0f172a' : '#ffffff',
         border: `1px solid ${darkMode ? '#1e293b' : '#e2e8f0'}`,

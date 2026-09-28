@@ -72,91 +72,131 @@ WHERE is_archived = FALSE OR is_archived IS NULL;
 -- Step 4: Create a view for archived units
 CREATE OR REPLACE VIEW starbooks_archived_units AS
 SELECT * FROM starbooks_units
-WHERE is_archived = TRUE
-ORDER BY archived_at DESC;
+WHERE is_archived = TRUE;
 
--- Step 5: Create function to archive a STARBOOKS unit
+-- Step 5: Drop old UUID-only function signatures (if present)
+DROP FUNCTION IF EXISTS archive_starbooks_unit(UUID, VARCHAR, TEXT);
+DROP FUNCTION IF EXISTS archive_starbooks_unit(UUID, VARCHAR);
+DROP FUNCTION IF EXISTS archive_starbooks_unit(UUID);
+DROP FUNCTION IF EXISTS restore_starbooks_unit(UUID);
+DROP FUNCTION IF EXISTS permanently_delete_starbooks_unit(UUID);
+
+-- Step 6: Archive functions (TEXT id — works for UUID and BIGINT unit ids)
 CREATE OR REPLACE FUNCTION archive_starbooks_unit(
-    p_unit_id UUID,
+    p_unit_id TEXT,
     p_archived_by VARCHAR(255) DEFAULT NULL,
     p_reason TEXT DEFAULT NULL
 )
 RETURNS BOOLEAN AS $$
+DECLARE
+    v_unit_id_type TEXT;
 BEGIN
-    UPDATE starbooks_units
-    SET 
-        is_archived = TRUE,
-        archived_at = NOW(),
-        archived_by = p_archived_by,
-        archive_reason = p_reason,
-        status = 'Inactive'  -- Set status to Inactive when archived
-    WHERE id = p_unit_id
-    AND (is_archived = FALSE OR is_archived IS NULL);
-    
-    IF FOUND THEN
-        RAISE NOTICE 'STARBOOKS unit % archived successfully', p_unit_id;
-        RETURN TRUE;
+    SELECT data_type INTO v_unit_id_type
+    FROM information_schema.columns
+    WHERE table_schema = 'public'
+      AND table_name = 'starbooks_units'
+      AND column_name = 'id';
+
+    IF v_unit_id_type = 'uuid' THEN
+        UPDATE starbooks_units
+        SET
+            is_archived = TRUE,
+            archived_at = NOW(),
+            archived_by = p_archived_by,
+            archive_reason = p_reason,
+            status = 'Inactive'
+        WHERE id = p_unit_id::uuid
+          AND (is_archived = FALSE OR is_archived IS NULL);
     ELSE
-        RAISE NOTICE 'STARBOOKS unit % not found or already archived', p_unit_id;
-        RETURN FALSE;
+        UPDATE starbooks_units
+        SET
+            is_archived = TRUE,
+            archived_at = NOW(),
+            archived_by = p_archived_by,
+            archive_reason = p_reason,
+            status = 'Inactive'
+        WHERE id = p_unit_id::bigint
+          AND (is_archived = FALSE OR is_archived IS NULL);
     END IF;
+
+    RETURN FOUND;
 END;
 $$ LANGUAGE plpgsql;
 
--- Step 6: Create function to restore a STARBOOKS unit from archive
-CREATE OR REPLACE FUNCTION restore_starbooks_unit(
-    p_unit_id UUID
-)
+CREATE OR REPLACE FUNCTION restore_starbooks_unit(p_unit_id TEXT)
 RETURNS BOOLEAN AS $$
 DECLARE
     v_previous_status VARCHAR(50);
+    v_unit_id_type TEXT;
 BEGIN
-    -- Get the previous status (if it was Active before archiving, restore to Active)
-    SELECT status INTO v_previous_status
-    FROM starbooks_units
-    WHERE id = p_unit_id;
-    
-    UPDATE starbooks_units
-    SET 
-        is_archived = FALSE,
-        archived_at = NULL,
-        archived_by = NULL,
-        archive_reason = NULL,
-        status = CASE 
-            WHEN v_previous_status = 'Inactive' THEN 'Active'  -- Restore to Active
-            ELSE v_previous_status 
-        END
-    WHERE id = p_unit_id
-    AND is_archived = TRUE;
-    
-    IF FOUND THEN
-        RAISE NOTICE 'STARBOOKS unit % restored successfully', p_unit_id;
-        RETURN TRUE;
+    SELECT data_type INTO v_unit_id_type
+    FROM information_schema.columns
+    WHERE table_schema = 'public'
+      AND table_name = 'starbooks_units'
+      AND column_name = 'id';
+
+    IF v_unit_id_type = 'uuid' THEN
+        SELECT status INTO v_previous_status
+        FROM starbooks_units
+        WHERE id = p_unit_id::uuid;
+
+        UPDATE starbooks_units
+        SET
+            is_archived = FALSE,
+            archived_at = NULL,
+            archived_by = NULL,
+            archive_reason = NULL,
+            status = CASE
+                WHEN v_previous_status = 'Inactive' THEN 'Active'
+                ELSE v_previous_status
+            END
+        WHERE id = p_unit_id::uuid
+          AND is_archived = TRUE;
     ELSE
-        RAISE NOTICE 'STARBOOKS unit % not found or not archived', p_unit_id;
-        RETURN FALSE;
+        SELECT status INTO v_previous_status
+        FROM starbooks_units
+        WHERE id = p_unit_id::bigint;
+
+        UPDATE starbooks_units
+        SET
+            is_archived = FALSE,
+            archived_at = NULL,
+            archived_by = NULL,
+            archive_reason = NULL,
+            status = CASE
+                WHEN v_previous_status = 'Inactive' THEN 'Active'
+                ELSE v_previous_status
+            END
+        WHERE id = p_unit_id::bigint
+          AND is_archived = TRUE;
     END IF;
+
+    RETURN FOUND;
 END;
 $$ LANGUAGE plpgsql;
 
--- Step 7: Create function to permanently delete a STARBOOKS unit
-CREATE OR REPLACE FUNCTION permanently_delete_starbooks_unit(
-    p_unit_id UUID
-)
+CREATE OR REPLACE FUNCTION permanently_delete_starbooks_unit(p_unit_id TEXT)
 RETURNS BOOLEAN AS $$
+DECLARE
+    v_unit_id_type TEXT;
 BEGIN
-    -- Only allow permanent deletion of archived units
-    DELETE FROM starbooks_units
-    WHERE id = p_unit_id
-    AND is_archived = TRUE;
-    
-    IF FOUND THEN
-        RAISE NOTICE 'STARBOOKS unit % permanently deleted', p_unit_id;
-        RETURN TRUE;
+    SELECT data_type INTO v_unit_id_type
+    FROM information_schema.columns
+    WHERE table_schema = 'public'
+      AND table_name = 'starbooks_units'
+      AND column_name = 'id';
+
+    IF v_unit_id_type = 'uuid' THEN
+        DELETE FROM starbooks_units
+        WHERE id = p_unit_id::uuid
+          AND is_archived = TRUE;
     ELSE
-        RAISE NOTICE 'STARBOOKS unit % not found or not archived (must be archived before permanent deletion)', p_unit_id;
-        RETURN FALSE;
+        DELETE FROM starbooks_units
+        WHERE id = p_unit_id::bigint
+          AND is_archived = TRUE;
     END IF;
+
+    RETURN FOUND;
 END;
 $$ LANGUAGE plpgsql;
 
@@ -182,9 +222,10 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- Step 9: Update RLS policies to include archived units
--- Drop existing policies if they exist
 DROP POLICY IF EXISTS "Allow authenticated read access" ON starbooks_units;
 DROP POLICY IF EXISTS "Allow authenticated write access" ON starbooks_units;
+DROP POLICY IF EXISTS "Allow authenticated users to view all STARBOOKS units" ON starbooks_units;
+DROP POLICY IF EXISTS "Allow authenticated users to modify STARBOOKS units" ON starbooks_units;
 
 -- Create new policies that work with archived units
 CREATE POLICY "Allow authenticated users to view all STARBOOKS units" 
@@ -245,24 +286,7 @@ SELECT
 FROM starbooks_units
 LIMIT 5;
 
-RAISE NOTICE '
-============================================================================
-STARBOOKS ARCHIVE SYSTEM SETUP COMPLETE
-============================================================================
-✅ Archive columns added to starbooks_units table
-✅ Indexes created for better performance
-✅ Views created for active and archived units
-✅ Functions created for archive operations:
-   - archive_starbooks_unit(unit_id, archived_by, reason)
-   - restore_starbooks_unit(unit_id)
-   - permanently_delete_starbooks_unit(unit_id)
-   - get_starbooks_archive_stats()
-✅ RLS policies updated
-
-Usage:
-- Archive: SELECT archive_starbooks_unit(''unit-id'', ''admin@example.com'', ''Reason'');
-- Restore: SELECT restore_starbooks_unit(''unit-id'');
-- Delete:  SELECT permanently_delete_starbooks_unit(''unit-id'');
-- Stats:   SELECT * FROM get_starbooks_archive_stats();
-============================================================================
-';
+-- Done (SELECT shows in SQL Editor results; RAISE NOTICE must be inside DO/function)
+SELECT
+  'STARBOOKS ARCHIVE SYSTEM SETUP COMPLETE' AS status,
+  'archive_starbooks_unit | restore_starbooks_unit | permanently_delete_starbooks_unit | get_starbooks_archive_stats' AS functions_ready;

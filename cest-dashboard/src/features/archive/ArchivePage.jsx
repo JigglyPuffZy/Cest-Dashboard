@@ -4,7 +4,6 @@ import { fmt } from "../../shared/utils/helpers";
 import { safeDisplayName, safeString, normalizeComponentList } from "../../shared/utils/safeRender";
 import { ComponentBadges } from "../../components/ui/ComponentBadges";
 import { Modal, ModalPanel } from "../../components/ui/Modal";
-
 function getArchivedTitle(item) {
   return (
     item.project_title ||
@@ -41,21 +40,10 @@ export const ArchivePage = ({ archivedProjects, onRestore, onPermanentDelete, da
   };
 
   return (
-    <div className="max-w-[1400px] mx-auto space-y-6">
-      <div className="flex items-center gap-3 mb-2">
-        <Archive className="w-8 h-8" style={{ color: "#004A98" }} />
-        <div>
-          <h1 className="text-2xl font-semibold" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
-            Archive
-          </h1>
-          <p className="text-sm" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
-            Deleted records — restore or permanently remove them
-          </p>
-        </div>
-      </div>
+    <div className="w-full min-w-0 space-y-5">
 
       <div
-        className="rounded-xl p-4 flex items-start gap-3"
+        className="rounded-3xl p-4 flex items-start gap-3"
         style={{
           background: darkMode ? "rgba(245,158,11,0.1)" : "#fef3c7",
           border: `1px solid ${darkMode ? "rgba(245,158,11,0.2)" : "#fcd34d"}`,
@@ -68,7 +56,7 @@ export const ArchivePage = ({ archivedProjects, onRestore, onPermanentDelete, da
         </p>
       </div>
 
-      <div className="rounded-xl p-4" style={cardStyle}>
+      <div className="rounded-3xl p-4" style={cardStyle}>
         <div className="relative">
           <Search
             className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4"
@@ -92,7 +80,7 @@ export const ArchivePage = ({ archivedProjects, onRestore, onPermanentDelete, da
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-xl p-12 text-center" style={cardStyle}>
+        <div className="rounded-3xl p-12 text-center" style={cardStyle}>
           <Archive className="w-16 h-16 mx-auto mb-4" style={{ color: darkMode ? "#475569" : "#cbd5e1" }} />
           <p className="text-lg font-semibold mb-1" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
             {searchTerm ? "No results found" : "Archive is empty"}
@@ -113,7 +101,7 @@ export const ArchivePage = ({ archivedProjects, onRestore, onPermanentDelete, da
             const components = normalizeComponentList(item.components);
 
             return (
-              <div key={`${item._type}-${item.id}`} className="rounded-xl p-5" style={cardStyle}>
+              <div key={`${item._type}-${item.id}`} className="rounded-3xl p-5" style={cardStyle}>
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-start gap-3 flex-1">
                     <div

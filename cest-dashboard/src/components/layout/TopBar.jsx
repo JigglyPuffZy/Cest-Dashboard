@@ -1,4 +1,4 @@
-import { Menu, Sun, Moon, Bell, Search, X } from "lucide-react";
+import { Menu, Sun, Moon, Bell, Search, X, Keyboard } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Modal, ModalPanel } from "../ui/Modal";
 
@@ -9,10 +9,27 @@ const NAV_LABELS = {
   archive: "Archive",
   trainings: "Trainings",
   monitoring: "Monitoring",
-  "admin": "User Access",
+  reports: "Reports",
+  help: "Help & Guide",
+  admin: "User Access",
   starbooks: "STARBOOKS Inventory",
   "starbooks-archive": "STARBOOKS Archive",
   "starbooks-docs": "Documentation",
+};
+
+const NAV_HINTS = {
+  dashboard: "Region II overview and briefing tools",
+  dataentry: "Encode projects and equipment",
+  analytics: "Province, city, and barangay reports",
+  archive: "Restored and archived records",
+  trainings: "Training attendance and budgets",
+  monitoring: "Project status tracking",
+  reports: "PDF and CSV exports",
+  help: "How to use CEST 2.0",
+  admin: "Guest requests and access logs",
+  starbooks: "STARBOOKS unit inventory",
+  "starbooks-archive": "Archived STARBOOKS units",
+  "starbooks-docs": "STARBOOKS documentation",
 };
 
 export const TopBar = ({
@@ -26,6 +43,8 @@ export const TopBar = ({
   onNavigateToProject,
   starbooksUnits = [],
   onNavigateToStarbooksUnit,
+  onShowShortcuts,
+  variant = "bar",
 }) => {
   const [showSearch, setShowSearch] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -127,90 +146,111 @@ export const TopBar = ({
 
   
   useEffect(() => {
-    const handleEscape = (e) => {
-      if (e.key === 'Escape' && showSearch) {
+    const handleKey = (e) => {
+      if (e.key === "Escape" && showSearch) {
         handleCloseSearch();
+      }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setShowSearch(true);
+        setShowNotifications?.(false);
       }
     };
 
-    if (showSearch) {
-      document.addEventListener('keydown', handleEscape);
-      return () => document.removeEventListener('keydown', handleEscape);
-    }
-  }, [showSearch]);
+    document.addEventListener("keydown", handleKey);
+    return () => document.removeEventListener("keydown", handleKey);
+  }, [showSearch, setShowNotifications]);
+
+  const isIsland = variant === "island";
 
   return (
     <>
-      <header 
-        className="h-20 px-6 flex items-center justify-between border-b backdrop-blur-xl relative overflow-hidden"
-        style={headerStyles}
+      <header
+        className={isIsland ? "flex items-center gap-2 min-w-0 w-full" : "h-[72px] px-4 sm:px-6 flex items-center justify-between border-b backdrop-blur-xl"}
+        style={isIsland ? undefined : headerStyles}
       >
-        <div className="absolute inset-0 opacity-5" style={{
-          backgroundImage: 'radial-gradient(circle at 20% 50%, currentColor 1px, transparent 1px)',
-          backgroundSize: '40px 40px',
-          color: '#004A98'
-        }} />
-
-        <div className="flex items-center gap-4 relative z-10">
+        {!isIsland && (
+        <div className="flex items-center gap-3 sm:gap-4 min-w-0">
           <button
             onClick={() => setSidebarOpen((v) => !v)}
-            className="lg:hidden p-2.5 rounded-xl transition-all duration-200 hover:scale-110"
+            className="lg:hidden p-2.5 rounded-xl"
             style={buttonStyles}
+            aria-label="Open menu"
           >
             <Menu className="w-5 h-5" />
           </button>
 
-          <div>
-            <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 via-blue-500 to-blue-400 bg-clip-text text-transparent">
-              {NAV_LABELS[activePage] || "CEST 2.0 Dashboard"}
+          <div className="min-w-0">
+            <h1 className="text-lg sm:text-xl font-bold tracking-tight truncate" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
+              {NAV_LABELS[activePage] || "CEST 2.0"}
             </h1>
-            <p className="text-xs font-semibold" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
-              Welcome back! Here's your overview
+            <p className="text-xs font-medium truncate" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+              {NAV_HINTS[activePage] || "DOST Region II · CEST Dashboard"}
             </p>
           </div>
         </div>
+        )}
 
-        <div className="flex items-center gap-3 relative z-10">
-          <div className="flex items-center gap-2">
-            <button 
-              onClick={handleSearchClick}
-              className="p-2.5 rounded-xl transition-all duration-200 hover:scale-110 group"
-              style={buttonStyles}
-            >
-              <Search className="w-5 h-5 group-hover:scale-110 transition-transform" />
-            </button>
+        <div className="flex items-center justify-end gap-2 sm:gap-2.5 min-w-0 flex-1">
+          <button
+            onClick={handleSearchClick}
+            className="hidden sm:inline-flex items-center gap-2 pl-3 pr-2 py-2 rounded-2xl text-xs font-medium border min-w-0 flex-1 max-w-md"
+            style={{
+              ...buttonStyles,
+              borderColor: darkMode ? "#1e293b" : "#e2e8f0",
+              minWidth: 180,
+            }}
+            title="Search (Ctrl+K)"
+          >
+            <Search className="w-4 h-4 opacity-70" />
+            <span className="flex-1 text-left opacity-70">Search records</span>
+            <kbd className="cest-kbd">Ctrl K</kbd>
+          </button>
 
-            <button
-              onClick={() => setDarkMode(!darkMode)}
-              className="p-2.5 rounded-xl transition-all duration-300 hover:scale-110 hover:rotate-12 border-2 group"
-              style={themeButtonStyles}
-              title={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
-            >
-              {darkMode ? (
-                <Sun className="w-5 h-5 group-hover:rotate-90 transition-transform duration-500" />
-              ) : (
-                <Moon className="w-5 h-5 group-hover:-rotate-12 transition-transform duration-500" />
-              )}
-            </button>
+          <button
+            onClick={handleSearchClick}
+            className="sm:hidden p-2.5 rounded-xl"
+            style={buttonStyles}
+            aria-label="Search"
+          >
+            <Search className="w-5 h-5" />
+          </button>
 
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                setShowNotifications?.((v) => !v);
-                setShowSearch(false);
-              }}
-              className="relative p-2.5 rounded-xl transition-all duration-200 hover:scale-110 group"
-              style={buttonStyles}
-              title="Notifications & Activity"
-            >
-              <Bell className="w-5 h-5 group-hover:scale-110 transition-transform" />
-              {notificationCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-5 h-5 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-lg">
-                  {notificationCount > 99 ? "99+" : notificationCount}
-                </span>
-              )}
-            </button>
-          </div>
+          <button
+            onClick={() => onShowShortcuts?.()}
+            className="hidden sm:flex p-2.5 rounded-xl"
+            style={buttonStyles}
+            title="Keyboard shortcuts (?)"
+          >
+            <Keyboard className="w-5 h-5" />
+          </button>
+
+          <button
+            onClick={() => setDarkMode(!darkMode)}
+            className="p-2.5 rounded-xl border"
+            style={themeButtonStyles}
+            title={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+          >
+            {darkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+          </button>
+
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              setShowNotifications?.((v) => !v);
+              setShowSearch(false);
+            }}
+            className="relative p-2.5 rounded-xl"
+            style={buttonStyles}
+            title="Notifications & Activity"
+          >
+            <Bell className="w-5 h-5" />
+            {notificationCount > 0 && (
+              <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 bg-amber-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center">
+                {notificationCount > 99 ? "99+" : notificationCount}
+              </span>
+            )}
+          </button>
         </div>
       </header>
 

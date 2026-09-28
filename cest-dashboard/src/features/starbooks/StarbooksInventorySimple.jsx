@@ -4,6 +4,7 @@ import { supabase } from "../../shared/services/supabaseClient";
 import { Modal, ModalPanel } from "../../components/ui/Modal";
 import { FilterBar, FilterSelect } from "../../components/ui/FilterBar";
 import { PaginationBar } from "../../components/ui/PaginationBar";
+import { PageHeader } from "../../components/ui/PageHeader";
 
 export const StarbooksInventorySimple = ({ darkMode, readOnly = false }) => {
   const [units, setUnits] = useState([]);
@@ -154,32 +155,26 @@ export const StarbooksInventorySimple = ({ darkMode, readOnly = false }) => {
   }), [darkMode]);
 
   return (
-    <div className="max-w-[1600px] mx-auto p-6 space-y-6" style={{ transition: 'all 0.3s ease' }}>
-      {}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold mb-1" style={{ color: theme.textPrimary, transition: 'color 0.3s ease' }}>
-            STARBOOKS Inventory
-          </h1>
-          <p className="text-sm" style={{ color: theme.textSecondary, transition: 'color 0.3s ease' }}>
-            Region 2 STARBOOKS Units Management
-          </p>
-        </div>
-        {!readOnly && (
-        <button
-          onClick={() => window.location.reload()}
-          className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold transition-all hover:scale-105"
-          style={{
-            background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
-            color: '#ffffff',
-            boxShadow: '0 4px 12px rgba(59, 130, 246, 0.3)'
-          }}
-        >
-          <Plus className="w-5 h-5" />
-          Add Unit
-        </button>
-        )}
-      </div>
+    <div className="w-full min-w-0 space-y-5">
+      <PageHeader
+        darkMode={darkMode}
+        actionsOnly
+        actions={
+          !readOnly ? (
+            <button
+              onClick={() => window.location.reload()}
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold text-white"
+              style={{
+                background: "linear-gradient(135deg, #004A98 0%, #0066CC 100%)",
+                boxShadow: "0 4px 14px rgba(0, 74, 152, 0.35)",
+              }}
+            >
+              <Plus className="w-4 h-4" />
+              Add Unit
+            </button>
+          ) : null
+        }
+      />
 
       {}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">

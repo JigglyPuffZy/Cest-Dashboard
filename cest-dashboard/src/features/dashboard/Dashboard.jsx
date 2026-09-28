@@ -1,11 +1,12 @@
 import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { TrendingUp, Users, Package, Info, FileText, MapPin, X, Eye, Building2, Landmark, Activity, ArrowRight, Clock, UserCheck, ScrollText } from "lucide-react";
-import { fmt, getStatusColor, getCardStyle, formatCurrencyShort } from "../../shared/utils/helpers";
+import { TrendingUp, Package, Info, FileText, MapPin, X, Eye, Building2, Landmark, Activity, ArrowRight, Clock, UserCheck, Copy, Download, Check } from "lucide-react";
+import { fmt, getStatusColor, getCardStyle, formatCurrencyShort, buildRegionBriefing, downloadCsv } from "../../shared/utils/helpers";
 import { COMPONENTS, COMP_COLORS } from "../../shared/constants";
 import { HoverTooltip } from "../../components/ui/Tooltip";
 import { ViewModeBanner } from "../../components/ui/ViewModeBanner";
-import { GlassCard, StatCard } from "../../components/ui/PageHeader";
+import { GlassCard, StatCard, SectionHeader } from "../../components/ui/PageHeader";
+import { QuickActionsBar } from "../../components/ui/QuickActionsBar";
 import { useAccessRequests } from "../../shared/hooks/useAccessRequests";
 import { accessRequestService } from "../../shared/services/accessRequestService";
 import { Modal, ModalPanel } from "../../components/ui/Modal";
@@ -46,12 +47,15 @@ export const Dashboard = ({
   canViewData = true,
   isReadOnly = false,
   isAdmin = false,
+  canManageUsers = false,
   displayName = "Administrator",
   onGuestSignIn,
   onNavigateAdmin,
+  onNavigate,
 }) => {
   const navigate = useNavigate();
   const { stats: accessStats } = useAccessRequests({ enabled: isAdmin });
+  const [briefCopied, setBriefCopied] = useState(false);
 
   useEffect(() => {
     if (isGuestMode && guestAccessStatus === "approved" && displayName) {
@@ -155,131 +159,240 @@ export const Dashboard = ({
     setShowDetailModal(true);
   };
 
+  const goTo = (page) => {
+    if (onNavigate) {
+      onNavigate(page);
+      return;
+    }
+    if (page === "admin" && onNavigateAdmin) {
+      onNavigateAdmin();
+      return;
+    }
+    navigate(`/${page}`);
+  };
+
+  const handleCopyBriefing = async () => {
+    const text = buildRegionBriefing({
+      budget: totalFunds,
+      projectCount: transformedProjects.length,
+      ongoing: ongoingCount,
+      finished: finishedCount,
+      municipalities: totalMunicipalities,
+      barangays: totalBarangays,
+      equipmentUnits: totalEquipmentUnits,
+      pendingGuests: isAdmin ? accessStats.pendingRequests : 0,
+    });
+    try {
+      await navigator.clipboard.writeText(text);
+      setBriefCopied(true);
+      setTimeout(() => setBriefCopied(false), 2000);
+    } catch {
+      window.prompt("Copy briefing", text);
+    }
+  };
+
+  const handleExportSnapshot = () => {
+    downloadCsv(`cest-region-ii-snapshot-${new Date().toISOString().slice(0, 10)}.csv`, [
+      ["Title", "Year", "Province", "Municipality", "Barangay", "Status", "Budget", "Components"],
+      ...transformedProjects.map((p) => [
+        p.project || p.project_title || "",
+        p.year || "",
+        typeof p.province === "object" ? p.province?.name : p.province || "",
+        typeof p.municipality === "object" ? p.municipality?.name : p.municipality || "",
+        p.community || "",
+        p.status || "",
+        p.amountFunded || 0,
+        (p.components || []).join("; "),
+      ]),
+    ]);
+  };
+
   return (
-    <div className="max-w-[1400px] mx-auto space-y-4 sm:space-y-6 w-full min-w-0 px-0">
+    <div className="w-full min-w-0 space-y-6">
       {isGuestMode && isReadOnly && guestAccessStatus === "approved" && (
         <ViewModeBanner darkMode={darkMode} onSignIn={onGuestSignIn} />
       )}
 
-      {}
-      <GlassCard darkMode={darkMode} className="p-6 sm:p-8 relative overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-[0.07] pointer-events-none"
-                    style={{ 
-            background: "linear-gradient(135deg, #004A98 0%, #0066CC 50%, #3b82f6 100%)",
-          }}
-        />
-        <div className="relative">
-          <p className="text-[11px] font-bold uppercase tracking-widest mb-2" style={{ color: "#004A98" }}>
-            CEST 2.0 · Region II
-          </p>
-          <h1 className="text-2xl sm:text-3xl font-bold mb-2" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
-            Welcome Back, {displayName} 👋
-          </h1>
-          <p className="text-sm leading-relaxed max-w-2xl" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+      <div className="cest-bento stagger-in">
+        <GlassCard darkMode={darkMode} className="cest-bento-welcome p-6 sm:p-7 cest-mesh-bg" glow>
+          <div className="flex flex-wrap items-center gap-2 mb-3">
+            <span
+              className="cest-status-pill"
+              style={{
+                background: darkMode ? "rgba(16, 185, 129, 0.12)" : "rgba(16, 185, 129, 0.1)",
+                color: "#10b981",
+                border: "1px solid rgba(16, 185, 129, 0.25)",
+              }}
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              Live
+            </span>
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-2 text-balance" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
+            {isGuestMode ? `Hello, ${displayName}` : `Welcome back, ${displayName}`}
+          </h2>
+          <p className="text-sm leading-relaxed mb-5 max-w-xl" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
             {isAdmin
-              ? "Manage CEST records, review guest access requests, and monitor system activity from one central dashboard."
+              ? "Encode projects, review analytics, and manage guest access from one workspace."
               : isGuestMode
-                ? "Browse approved project summaries and regional analytics in view-only mode."
-                : "Complete overview of projects, budgets, and monitoring across Cagayan Valley."}
+                ? "View-only access to CEST summaries and regional charts."
+                : "Region II projects, budgets, and coverage at a glance."}
           </p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] mb-2.5" style={{ color: darkMode ? "#64748b" : "#94a3b8" }}>
+            What do you want to do?
+          </p>
+          <QuickActionsBar
+            darkMode={darkMode}
+            onNavigate={goTo}
+            isAdmin={isAdmin}
+            canManageUsers={canManageUsers}
+            isReadOnly={isReadOnly}
+          />
+        </GlassCard>
 
-          {isAdmin && (
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
-              <StatCard darkMode={darkMode} label="Pending Requests" value={accessStats.pendingRequests} icon={Clock} color="#f59e0b" />
-              <StatCard darkMode={darkMode} label="Approved Users" value={accessStats.approvedUsers} icon={UserCheck} color="#10b981" />
-              <StatCard darkMode={darkMode} label="Total Visitors" value={accessStats.totalVisitors} icon={Users} color="#004A98" />
-              <StatCard darkMode={darkMode} label="Files Accessed Today" value={accessStats.filesAccessedToday} icon={ScrollText} color="#8b5cf6" />
-                    </div>
-          )}
-
-          {isAdmin && onNavigateAdmin && (
+        <div className="cest-bento-side flex flex-col gap-3">
+          {canViewData && (
+            <GlassCard darkMode={darkMode} className="p-5 flex flex-col gap-2.5 flex-1">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em]" style={{ color: darkMode ? "#64748b" : "#94a3b8" }}>
+                Export & share
+              </p>
               <button
-              type="button"
-              onClick={() => onNavigateAdmin()}
-              className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white"
+                type="button"
+                onClick={handleCopyBriefing}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border"
                 style={{
-                background: "linear-gradient(135deg, #004A98 0%, #0066CC 100%)",
-                boxShadow: "0 4px 14px rgba(0, 74, 152, 0.35)",
+                  background: darkMode ? "rgba(30, 41, 59, 0.7)" : "#ffffff",
+                  borderColor: darkMode ? "#334155" : "#e2e8f0",
+                  color: darkMode ? "#e2e8f0" : "#0f172a",
                 }}
               >
-              Review Guest Requests
-              <ArrowRight className="w-4 h-4" />
+                {briefCopied ? <Check className="w-4 h-4" style={{ color: "#10b981" }} /> : <Copy className="w-4 h-4" />}
+                {briefCopied ? "Copied" : "Copy briefing"}
               </button>
+              {!isReadOnly && (
+                <button
+                  type="button"
+                  onClick={handleExportSnapshot}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white"
+                  style={{
+                    background: "linear-gradient(135deg, #004A98 0%, #0066CC 100%)",
+                    boxShadow: "0 4px 14px rgba(0, 74, 152, 0.28)",
+                  }}
+                >
+                  <Download className="w-4 h-4" />
+                  Export CSV
+                </button>
+              )}
+            </GlassCard>
           )}
-            </div>
-      </GlassCard>
+
+          {isAdmin && (
+            <GlassCard darkMode={darkMode} className="p-5">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] mb-3" style={{ color: "#f59e0b" }}>
+                Guest requests
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                <StatCard darkMode={darkMode} label="Pending" value={accessStats.pendingRequests} icon={Clock} color="#f59e0b" />
+                <StatCard darkMode={darkMode} label="Approved" value={accessStats.approvedUsers} icon={UserCheck} color="#10b981" />
+              </div>
+              {onNavigateAdmin && accessStats.pendingRequests > 0 && (
+                <button
+                  type="button"
+                  onClick={() => onNavigateAdmin()}
+                  className="mt-3 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white"
+                  style={{
+                    background: "linear-gradient(135deg, #d97706 0%, #f59e0b 100%)",
+                  }}
+                >
+                  Review queue
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              )}
+            </GlassCard>
+          )}
+        </div>
+
+        {canViewData && (() => {
+          const kpis = [
+            { label: "Total Budget", value: fmt(totalFunds), icon: TrendingUp, color: "#004A98", hint: "All encoded projects" },
+            { label: "Projects", value: transformedProjects.length, icon: Building2, color: "#3b82f6" },
+            { label: "Municipalities", value: totalMunicipalities, icon: Landmark, color: "#f59e0b" },
+            { label: "Barangays", value: totalBarangays, icon: MapPin, color: "#8b5cf6" },
+            { label: "Equipment", value: totalEquipmentUnits, icon: Package, color: "#10b981" },
+          ];
+          const [hero, ...rest] = kpis;
+          return (
+            <>
+              <div className="cest-bento-budget">
+                <StatCard
+                  darkMode={darkMode}
+                  featured
+                  label={hero.label}
+                  value={hero.value}
+                  icon={hero.icon}
+                  color={hero.color}
+                  hint={hero.hint}
+                />
+              </div>
+              <div className="cest-bento-kpis grid grid-cols-2 gap-3">
+                {rest.map((stat) => (
+                  <StatCard
+                    key={stat.label}
+                    darkMode={darkMode}
+                    label={stat.label}
+                    value={stat.value}
+                    icon={stat.icon}
+                    color={stat.color}
+                  />
+                ))}
+              </div>
+            </>
+          );
+        })()}
+      </div>
 
       {!canViewData ? null : (
       <>
-
-      {}
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
-        {[
-          { label: 'Total Budget', value: fmt(totalFunds), icon: TrendingUp, color: '#004A98' },
-          { label: 'Projects', value: transformedProjects.length, icon: Building2, color: '#3b82f6' },
-          { label: 'Municipalities', value: totalMunicipalities, icon: Landmark, color: '#f59e0b' },
-          { label: 'Barangays', value: totalBarangays, icon: MapPin, color: '#8b5cf6' },
-          { label: 'Equipment Units', value: totalEquipmentUnits, icon: Package, color: '#10b981' },
-        ].map((stat) => {
-          const Icon = stat.icon;
-          return (
-            <div key={stat.label} className="rounded-xl p-4 sm:p-5 min-h-[120px]" style={cardStyle}>
-              <div>
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-3" style={{ background: stat.color + '18' }}>
-                  <Icon className="w-5 h-5" style={{ color: stat.color }} strokeWidth={2.25} />
-              </div>
-                <p className="text-xs font-medium mb-1" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>{stat.label}</p>
-                <p className="text-xl sm:text-2xl font-bold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>{stat.value}</p>
-            </div>
-                </div>
-          );
-        })}
-              </div>
               
-      {}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div className="flex flex-wrap gap-2">
         {[
-          { label: 'Ongoing', value: ongoingCount, color: '#34D399' },
-          { label: 'Finished / Liquidated', value: finishedCount, color: '#60A5FA' },
-          { label: 'Provinces Covered', value: provinceData.filter(p => p.projectCount > 0).length, color: '#A78BFA' },
-          { label: 'CEST Components', value: compCounts.length, color: '#F472B6' },
+          { label: 'Ongoing', value: ongoingCount, color: '#10b981' },
+          { label: 'Finished / Liquidated', value: finishedCount, color: '#3b82f6' },
+          { label: 'Provinces Covered', value: provinceData.filter(p => p.projectCount > 0).length, color: '#8b5cf6' },
+          { label: 'CEST Components', value: compCounts.length, color: '#ec4899' },
         ].map((item) => (
-          <div key={item.label} className="rounded-xl px-4 py-3 flex items-center justify-between" style={{ ...cardStyle, borderLeft: '3px solid ' + item.color }}>
+          <div key={item.label} className="rounded-full px-4 py-2 flex items-center gap-3" style={{ ...cardStyle, borderColor: item.color + '44' }}>
+            <span className="w-2 h-2 rounded-full" style={{ background: item.color }} />
             <span className="text-xs font-medium" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>{item.label}</span>
-            <span className="text-lg font-bold" style={{ color: item.color }}>{item.value}</span>
-                </div>
+            <span className="text-sm font-bold tabular-nums" style={{ color: item.color }}>{item.value}</span>
+          </div>
         ))}
-              </div>
+      </div>
 
       <div ref={analyticsRef} className="scroll-mt-6 space-y-6">
-          {}
-          <div className="mb-6 flex items-center justify-between">
-            <div>
-              <h2 className="text-xl font-semibold mb-1" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
-                Region II Analytics
-              </h2>
-              <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
-                Aggregated data across Region II provinces - Click any province to drill down
-              </p>
-            </div>
-            <button
-              onClick={() => setShowComponentLegend(true)}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200"
-              style={{
-                background: darkMode ? '#1e293b' : '#f8fafc',
-                color: '#004A98',
-                border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}`,
-              }}
-            >
-              <Info className="w-4 h-4" />
-              Component Legend
-            </button>
-          </div>
+          <SectionHeader
+            darkMode={darkMode}
+            title="Region II Analytics"
+            description="Aggregated data across all provinces — click any chart or province to drill down"
+            action={
+              <button
+                onClick={() => setShowComponentLegend(true)}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all hover:-translate-y-0.5"
+                style={{
+                  background: darkMode ? "#1e293b" : "#ffffff",
+                  color: "#004A98",
+                  borderColor: darkMode ? "#334155" : "#e2e8f0",
+                }}
+              >
+                <Info className="w-4 h-4" />
+                Component legend
+              </button>
+            }
+          />
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] gap-6">
                 {}
-                <div className="rounded-xl p-6" style={cardStyle}>
+                <div className="rounded-3xl p-6" style={cardStyle}>
                   <h3 className="text-lg font-semibold mb-1" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
                     Budget Distribution
                   </h3>
@@ -348,7 +461,7 @@ export const Dashboard = ({
                 </div>
 
                 {}
-                <div className="rounded-xl p-6" style={cardStyle}>
+                <div className="rounded-3xl p-6" style={cardStyle}>
                   <h3 className="text-lg font-semibold mb-1" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
                     Component Distribution
                   </h3>
@@ -396,10 +509,11 @@ export const Dashboard = ({
 
               {}
               <div>
-                <h3 className="text-lg sm:text-xl font-bold mb-1" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>Provinces</h3>
-                <p className="text-sm mb-5" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
-                  Tap a province to see cities and barangays
-                </p>
+                <SectionHeader
+                  darkMode={darkMode}
+                  title="Provinces"
+                  description="Tap a province to open city and barangay analytics"
+                />
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {provinceData.map((province) => (
                     <button

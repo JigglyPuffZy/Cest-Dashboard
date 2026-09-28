@@ -1,9 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { HashRouter, Routes, Route, Navigate, useNavigate, useLocation } from "react-router-dom";
 import { AuthProvider, useAuth, getUserDisplayName } from "../shared/hooks/useAuth.jsx";
-import { Sidebar } from "../components/layout/Sidebar";
-import { StarbooksSidebar } from "../components/layout/StarbooksSidebar";
-import { TopBar } from "../components/layout/TopBar";
+import { AppShell } from "../components/layout/AppShell";
 import { Toast } from "../components/ui/Toast";
 import { NotificationPanel } from "../components/ui/NotificationPanel";
 import { LoadingScreen } from "../components/ui/LoadingScreen";
@@ -20,6 +18,8 @@ import { StarbooksPage } from "../features/starbooks/StarbooksPage";
 import { LoginPage } from "../features/auth/LoginPage";
 import TrainingsPage from "../features/trainings/TrainingsPage";
 import { AdminRequestsPage } from "../features/admin/AdminRequestsPage";
+import { HelpPage } from "../features/help/HelpPage";
+import { ReportsPage } from "../features/reports/ReportsPage";
 import { GuestAccessBlocked } from "../components/ui/GuestAccessBlocked";
 import { GuestWaitingScreen } from "../components/ui/GuestWaitingScreen";
 import { useToastNotification } from "../shared/hooks/useToastNotification";
@@ -28,6 +28,7 @@ import { useNotifications } from "../shared/hooks/useNotifications";
 import { auditService, ENTITY_TYPES } from "../shared/services/auditService";
 import { db, supabase } from "../shared/services/supabaseClient";
 import { transformProject, transformEquipment } from "../shared/utils/dataTransform";
+import { statusHistoryService } from "../shared/services/statusHistoryService";
 import { offlineDataCache } from "../shared/services/offlineDataCache";
 import { useOfflineStatus, isNetworkError } from "../shared/hooks/useOfflineStatus";
 import { OfflineIndicator } from "../components/ui/OfflineIndicator";
@@ -50,6 +51,7 @@ function AppContent() {
     isReadOnly,
     canAccessApp,
     isAdmin,
+    canManageUsers,
     canViewData,
     displayName,
     guestAccessStatus,
@@ -66,9 +68,7 @@ function AppContent() {
   const [darkMode, setDarkMode] = useState(false);
   const [activePage, setActivePage] = useState("dashboard");
   const [activeSystem, setActiveSystem] = useState("cest");
-  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
-  const [isCollapsed, setIsCollapsed] = useState(false);
   const [auditUpdating, setAuditUpdating] = useState(false);
   const [clearedActivityIds, setClearedActivityIds] = useState(() => {
     try {
@@ -135,6 +135,8 @@ function AppContent() {
       "/archive": "archive",
       "/dataentry": "dataentry",
       "/trainings": "trainings",
+      "/reports": "reports",
+      "/help": "help",
       "/starbooks": "starbooks",
       "/admin": "admin",
       "/admin/requests": "admin",
@@ -142,7 +144,9 @@ function AppContent() {
       "/admin/declined": "admin",
       "/admin/logs": "admin",
     };
-    if (pathToPage[location.pathname]) {
+    if (location.pathname === "/starbooks") {
+      setActivePage((prev) => (prev?.startsWith("starbooks") ? prev : "starbooks"));
+    } else if (pathToPage[location.pathname]) {
       setActivePage(pathToPage[location.pathname]);
     } else if (location.pathname.startsWith("/analytics")) {
       setActivePage("analytics");
@@ -157,7 +161,7 @@ function AppContent() {
   }, [guestAccessStatus, success]);
 
   const guardData = (node) => (canViewData ? node : <GuestAccessBlocked darkMode={darkMode} />);
-  const guardAdmin = (node) => (isAdmin ? node : <Navigate to="/dashboard" replace />);
+  const guardAdmin = (node) => (canManageUsers ? node : <Navigate to="/dashboard" replace />);
 
   const uniqueComm = new Set(projects.map((p) => p.community)).size;
 
@@ -172,11 +176,27 @@ function AppContent() {
     canViewData,
     isReadOnly,
     isAdmin,
+    canManageUsers,
     displayName,
     onGuestSignIn: exitGuestMode,
     onNavigateAdmin: () => {
       setActivePage("admin");
       navigate("/admin");
+    },
+    onNavigate: (page) => {
+      const routes = {
+        dashboard: "/dashboard",
+        analytics: "/analytics",
+        monitoring: "/monitoring",
+        reports: "/reports",
+        help: "/help",
+        dataentry: "/dataentry",
+        trainings: "/trainings",
+        archive: "/archive",
+        admin: "/admin",
+      };
+      setActivePage(page);
+      navigate(routes[page] || `/${page}`);
     },
   };
 
@@ -855,11 +875,22 @@ function AppContent() {
 
   const handleUpdateProject = async (id, projectData) => {
     if (isReadOnly) { warning('View-only mode: cannot edit records'); return; }
+    const existing = projects.find((p) => String(p.id) === String(id));
+    const prevStatus = existing?.status;
     try {
       const run = async () => {
         const { components: _components, communities: _communities, ...rest } = projectData;
         await db.updateProject(id, rest);
         await loadSupabaseData();
+        if (projectData.status && prevStatus && projectData.status !== prevStatus) {
+          statusHistoryService.recordChange({
+            projectId: id,
+            projectName: projectData.project_title || projectData.project,
+            fromStatus: prevStatus,
+            toStatus: projectData.status,
+            changedBy: getUserDisplayName(user),
+          });
+        }
         auditService.logUpdate(
           ENTITY_TYPES.PROJECT,
           projectData.project_title || projectData.project,
@@ -892,6 +923,33 @@ function AppContent() {
       console.error('Error updating project:', err);
       error('Failed to update project: ' + err.message);
     }
+  };
+
+  const handleBulkImportProjects = async (rows) => {
+    if (isReadOnly) {
+      warning("View-only mode: cannot import records");
+      throw new Error("View-only mode");
+    }
+    let imported = 0;
+    for (const row of rows) {
+      const title = row.project_title || row.project || row.title;
+      if (!title) continue;
+      const projectData = {
+        project_title: title,
+        year: parseInt(row.year, 10) || new Date().getFullYear(),
+        community: row.community || row.barangay || "",
+        status: row.status || "Ongoing",
+        amount_funded: parseFloat(String(row.amount_funded || row.budget || "0").replace(/,/g, "")) || 0,
+        components: row.components
+          ? String(row.components).split(/[;,]/).map((c) => c.trim().toLowerCase()).filter(Boolean)
+          : [],
+        communities: [],
+      };
+      await handleAddProject(projectData);
+      imported += 1;
+    }
+    if (!imported) throw new Error("No valid project rows found.");
+    success(`Imported ${imported} project${imported === 1 ? "" : "s"}.`);
   };
 
   const handleUpdateEquipment = async (id, equipmentData) => {
@@ -981,12 +1039,27 @@ function AppContent() {
 
   return (
     <ErrorBoundary darkMode={darkMode}>
-      <div className="flex h-screen overflow-hidden" style={{
-        background: darkMode 
-          ? 'linear-gradient(to bottom right, #020617, #0f172a, #020617)' 
-          : 'linear-gradient(to bottom right, #f8fafc, #dbeafe, #e0e7ff)'
-      }}>
-        {}
+      <AppShell
+        darkMode={darkMode}
+        setDarkMode={setDarkMode}
+        activePage={activePage}
+        setActivePage={setActivePage}
+        activeSystem={activeSystem}
+        onSwitchSystem={handleSwitchSystem}
+        isAdmin={isAdmin}
+        canManageUsers={canManageUsers}
+        isGuestMode={isGuestMode}
+        canViewData={canViewData}
+        displayName={displayName}
+        notificationCount={totalNotificationUnread}
+        setShowNotifications={setShowNotifications}
+        projects={projects}
+        starbooksUnits={starbooksUnits}
+        onLogout={async () => {
+          await signOut();
+          navigate("/");
+        }}
+      >
         {toasts.map((toast) => (
           <Toast
             key={toast.id}
@@ -997,61 +1070,6 @@ function AppContent() {
           />
         ))}
 
-        {}
-        {activeSystem === "starbooks" ? (
-          <StarbooksSidebar
-            activePage={activePage}
-            setActivePage={setActivePage}
-            sidebarOpen={sidebarOpen}
-            setSidebarOpen={setSidebarOpen}
-            darkMode={darkMode}
-            isCollapsed={isCollapsed}
-            setIsCollapsed={setIsCollapsed}
-            onSwitchSystem={handleSwitchSystem}
-            onLogout={async () => {
-              await signOut();
-              navigate("/");
-            }}
-          />
-        ) : (
-          <Sidebar
-            activePage={activePage}
-            setActivePage={setActivePage}
-            sidebarOpen={sidebarOpen}
-            setSidebarOpen={setSidebarOpen}
-            darkMode={darkMode}
-            isCollapsed={isCollapsed}
-            setIsCollapsed={setIsCollapsed}
-            isAdmin={isAdmin}
-            isGuestMode={isGuestMode}
-            canViewData={canViewData}
-            onSwitchSystem={handleSwitchSystem}
-            onLogout={async () => {
-              await signOut();
-              navigate("/");
-            }}
-          />
-        )}
-
-        <div className="flex-1 flex flex-col overflow-hidden">
-          <TopBar
-            activePage={activePage}
-            notificationCount={totalNotificationUnread}
-            setShowNotifications={setShowNotifications}
-            setSidebarOpen={setSidebarOpen}
-            darkMode={darkMode}
-            setDarkMode={setDarkMode}
-            projects={projects}
-            onNavigateToProject={() => {
-              setActivePage("dashboard");
-            }}
-            starbooksUnits={starbooksUnits}
-            onNavigateToStarbooksUnit={() => {
-              setActivePage("starbooks");
-            }}
-          />
-
-          <main className="flex-1 overflow-auto overflow-x-hidden p-4 sm:p-6 lg:p-8 scrollbar-thin">
             {isAdmin && (isOffline || usingOfflineData) && (
               <OfflineIndicator darkMode={darkMode} cachedAt={offlineCachedAt} />
             )}
@@ -1066,7 +1084,7 @@ function AppContent() {
               />
             )}
             {isGuestMode && isReadOnly && activePage !== "dashboard" && (
-              <div className="mx-auto mb-6 max-w-[1400px]">
+              <div className="mb-6 w-full">
                 <ViewModeBanner
                   darkMode={darkMode}
                   onSignIn={exitGuestMode}
@@ -1086,6 +1104,23 @@ function AppContent() {
                     guardData(<ProvincesPage projects={projects} darkMode={darkMode} />)
                   ) : activePage === "monitoring" ? (
                     guardData(<MonitoringPage projects={projects} darkMode={darkMode} />)
+                  ) : activePage === "reports" ? (
+                    guardData(
+                      <ReportsPage
+                        projects={projects}
+                        equipment={equipment}
+                        darkMode={darkMode}
+                        readOnly={isReadOnly}
+                      />
+                    )
+                  ) : activePage === "help" ? (
+                    <HelpPage
+                      darkMode={darkMode}
+                      onNavigate={(page) => {
+                        setActivePage(page);
+                        navigate(`/${page}`);
+                      }}
+                    />
                   ) : activePage === "archive" ? (
                     guardData(
                       <ArchivePage
@@ -1111,6 +1146,7 @@ function AppContent() {
                         darkMode={darkMode}
                         isLoading={loadingData}
                         readOnly={isReadOnly}
+                        onBulkImport={handleBulkImportProjects}
                       />
                     )
                   ) : activePage === "trainings" ? (
@@ -1181,6 +1217,7 @@ function AppContent() {
                     darkMode={darkMode}
                     isLoading={loadingData}
                     readOnly={isReadOnly}
+                    onBulkImport={handleBulkImportProjects}
                   />
                 )}
               />
@@ -1194,6 +1231,29 @@ function AppContent() {
               <Route path="/admin/approved" element={<Navigate to="/admin" replace />} />
               <Route path="/admin/declined" element={<Navigate to="/admin" replace />} />
               <Route path="/admin/logs" element={<Navigate to="/admin" replace />} />
+              <Route
+                path="/reports"
+                element={guardData(
+                  <ReportsPage
+                    projects={projects}
+                    equipment={equipment}
+                    darkMode={darkMode}
+                    readOnly={isReadOnly}
+                  />
+                )}
+              />
+              <Route
+                path="/help"
+                element={
+                  <HelpPage
+                    darkMode={darkMode}
+                    onNavigate={(page) => {
+                      setActivePage(page);
+                      navigate(`/${page}`);
+                    }}
+                  />
+                }
+              />
               <Route
                 path="/starbooks"
                 element={guardData(<StarbooksPage darkMode={darkMode} activePage={activePage} readOnly={isReadOnly} />)}
@@ -1209,9 +1269,7 @@ function AppContent() {
                 )}
               />
             </Routes>
-          </main>
 
-          {}
           {showNotifications && (
             <NotificationPanel
               notifications={notifications}
@@ -1233,8 +1291,7 @@ function AppContent() {
               onAction={handleNotificationAction}
             />
           )}
-        </div>
-      </div>
+      </AppShell>
     </ErrorBoundary>
   );
 }

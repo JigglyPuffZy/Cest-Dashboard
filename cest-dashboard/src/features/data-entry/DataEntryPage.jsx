@@ -1,5 +1,8 @@
 import { useState } from "react";
-import { Plus, FileText, Package, TrendingUp, MapPin, Building2, Users, Calendar, X, Search, Filter, Eye, Trash2 } from "lucide-react";
+import { Plus, FileText, Package, TrendingUp, MapPin, Building2, Users, Calendar, X, Search, Filter, Eye, Trash2, Upload } from "lucide-react";
+import { BulkImportModal } from "../../components/ui/BulkImportModal";
+import { SavedFiltersBar } from "../../components/ui/SavedFiltersBar";
+import { useSavedFilters } from "../../shared/hooks/useSavedFilters";
 import { COMP_COLORS, COMPONENTS } from "../../shared/constants";
 import { AddProjectEquipmentModal } from "../../components/forms/AddProjectEquipmentModalFixed";
 import { transformProjects, transformEquipmentList } from "../../shared/utils/dataTransform";
@@ -8,16 +11,24 @@ import { safeProjectTitle, safeEquipmentName, safeDisplayName } from "../../shar
 import { Modal, ModalPanel } from "../../components/ui/Modal";
 import { DataEntryFilters, ProjectRecordCard, EquipmentRecordCard } from "../../components/data-entry/RecordCards";
 
-export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onSaveProjectBundle, onAddEquipment, onDeleteProject, onDeleteEquipment, onUpdateProject, onUpdateEquipment, darkMode, isLoading = false, readOnly = false }) => {
+export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onSaveProjectBundle, onAddEquipment, onDeleteProject, onDeleteEquipment, onUpdateProject, onUpdateEquipment, darkMode, isLoading = false, readOnly = false, onBulkImport }) => {
   const [showModal, setShowModal] = useState(false);
+  const [showBulkImport, setShowBulkImport] = useState(false);
   const [showDetailModal, setShowDetailModal] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null);
   const [showEditModal, setShowEditModal] = useState(false);
   const [editItem, setEditItem] = useState(null);
   const [activeView, setActiveView] = useState('combined');
-  const [searchTerm, setSearchTerm] = useState('');
-  const [filterStatus, setFilterStatus] = useState('All');
-  const [filterProvince, setFilterProvince] = useState('All');
+  const { filters, setFilters, presets, savePreset, applyPreset, deletePreset, resetFilters } = useSavedFilters(
+    "cest_dataentry_filters",
+    { searchTerm: "", filterStatus: "All", filterProvince: "All" }
+  );
+  const searchTerm = filters.searchTerm;
+  const filterStatus = filters.filterStatus;
+  const filterProvince = filters.filterProvince;
+  const setSearchTerm = (value) => setFilters({ searchTerm: value });
+  const setFilterStatus = (value) => setFilters({ filterStatus: value });
+  const setFilterProvince = (value) => setFilters({ filterProvince: value });
   const [confirmDelete, setConfirmDelete] = useState(null); 
 
   
@@ -231,39 +242,59 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
   };
 
   return (
-    <div className="max-w-[1400px] mx-auto space-y-4 sm:space-y-6 w-full min-w-0">
-      {}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-2 sm:mb-4">
-        <div className="flex items-center gap-4 min-w-0">
-          <div className="p-3 rounded-xl shrink-0" style={{ background: 'linear-gradient(135deg, #004A98 0%, #0066CC 100%)' }}>
-            <FileText className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
-          </div>
-          <div className="min-w-0">
-            <h1 className="text-xl sm:text-2xl font-bold truncate" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
-              Data Entry
-            </h1>
-            <p className="text-xs sm:text-sm" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
-              Manage CEST 2.0 projects and equipment
-            </p>
-          </div>
+    <div className="w-full min-w-0 space-y-5">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] gap-4 items-end">
+        <div className="border-l-4 pl-4" style={{ borderColor: "#004A98" }}>
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] mb-2" style={{ color: darkMode ? '#64748b' : '#94a3b8' }}>
+            Records
+          </p>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+            Data Entry
+          </h1>
+          <p className="text-sm mt-1" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+            Manage CEST 2.0 projects and equipment
+          </p>
         </div>
         {!readOnly && (
-          <button
-            onClick={() => setShowModal(true)}
-            className="flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 rounded-xl text-sm font-semibold transition-all duration-200 sm:hover:scale-[1.02] shrink-0"
-            style={{
-              background: 'linear-gradient(135deg, #004A98 0%, #0066CC 100%)',
-              color: '#ffffff',
-              boxShadow: '0 4px 14px rgba(0, 74, 152, 0.35)',
-            }}
-          >
-            <Plus className="w-4 h-4" />
+          <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto shrink-0">
+            {onBulkImport && (
+              <button
+                type="button"
+                onClick={() => setShowBulkImport(true)}
+                className="flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold border"
+                style={{
+                  borderColor: darkMode ? "#334155" : "#e2e8f0",
+                  color: darkMode ? "#e2e8f0" : "#0f172a",
+                }}
+              >
+                <Upload className="w-4 h-4" />
+                Bulk import
+              </button>
+            )}
+            <button
+              onClick={() => setShowModal(true)}
+              className="flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 rounded-2xl text-sm font-semibold shrink-0"
+              style={{
+                background: 'linear-gradient(135deg, #004A98 0%, #0066CC 100%)',
+                color: '#ffffff',
+                boxShadow: '0 4px 14px rgba(0, 74, 152, 0.35)',
+              }}
+            >
+              <Plus className="w-4 h-4" />
             Add Record
           </button>
+          </div>
         )}
       </div>
 
-      {}
+      <SavedFiltersBar
+        darkMode={darkMode}
+        presets={presets}
+        onSavePreset={savePreset}
+        onApplyPreset={applyPreset}
+        onDeletePreset={deletePreset}
+        onReset={resetFilters}
+      />
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-4 mb-4 sm:mb-6">
         {[
           { label: "Total Projects", value: totalProjects, icon: FileText, color: "#004A98" },
@@ -299,10 +330,8 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
       </div>
 
       {}
-      <div className="flex flex-col lg:flex-row gap-4 lg:gap-6">
-        {}
-        <div className="lg:w-72 shrink-0">
-          <div className="rounded-xl p-2 sm:p-3 flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible scrollbar-thin" style={cardStyle}>
+      <div className="flex flex-col gap-4">
+        <div className="rounded-[22px] p-2 flex gap-2 overflow-x-auto scrollbar-thin" style={cardStyle}>
               {[
                 { id: 'combined', label: 'Projects & Equipment', icon: TrendingUp, count: totalProjects + totalEquipment, description: 'Unified view' },
                 { id: 'overview', label: 'Overview', icon: TrendingUp, count: totalProjects + totalEquipment, description: 'All records' },
@@ -315,7 +344,7 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
                   <button
                     key={tab.id}
                     onClick={() => setActiveView(tab.id)}
-                    className={`flex-shrink-0 lg:flex-shrink lg:w-full flex items-center gap-2 sm:gap-3 p-3 sm:p-4 rounded-xl transition-all duration-200 ${
+                    className={`flex-shrink-0 flex items-center gap-2 px-4 py-3 rounded-2xl ${
                       isActive ? 'shadow-md' : 'opacity-90 hover:opacity-100'
                     }`}
                     style={{
@@ -327,20 +356,18 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
                     }}
                   >
                     <Icon className="w-5 h-5" />
-                    <div className="flex-1 text-left">
-                      <p className="font-semibold">{tab.label}</p>
-                      <p className={`text-xs ${isActive ? 'text-blue-100' : 'opacity-60'}`}>
-                        {tab.description} • {tab.count} items
+                    <div className="text-left">
+                      <p className="font-semibold text-sm whitespace-nowrap">{tab.label}</p>
+                      <p className={`text-[10px] ${isActive ? 'text-blue-100' : 'opacity-60'} whitespace-nowrap`}>
+                        {tab.count} items
                       </p>
                     </div>
                   </button>
                 );
               })}
-          </div>
         </div>
 
-        {}
-        <div className="flex-1 min-w-0">
+        <div className="min-w-0">
           <div className="rounded-xl sm:rounded-2xl p-4 sm:p-6" style={cardStyle}>
             {activeView === 'combined' && (
               <div>
@@ -660,9 +687,7 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
             )}
           </div>
         </div>
-      </div>
 
-      {}
       {confirmDelete && (
         <Modal onClose={() => setConfirmDelete(null)}>
           <ModalPanel maxWidth="max-w-sm">
@@ -1316,6 +1341,16 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
         </Modal>
         );
       })()}
+
+      {onBulkImport && (
+        <BulkImportModal
+          isOpen={showBulkImport}
+          onClose={() => setShowBulkImport(false)}
+          onImport={onBulkImport}
+          darkMode={darkMode}
+        />
+      )}
+    </div>
     </div>
   );
 };
