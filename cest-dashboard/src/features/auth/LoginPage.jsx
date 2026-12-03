@@ -228,7 +228,18 @@ export const LoginPage = ({ darkMode, setDarkMode, initialGuestStep = false }) =
       <div className="id-grid">
         {/* Badge side */}
         <aside className="id-left">
-          <p className="id-corner">CEST 2.0 · DOST Region II</p>
+          <div className="id-brand">
+            <span className="id-brand-logo">
+              <img src={dostLogo} alt="DOST logo" />
+            </span>
+            <span className="id-brand-logo">
+              <img src={cestLogo} alt="CEST logo" />
+            </span>
+            <span className="id-brand-text">
+              <strong>DOST Region II</strong>
+              <span>CEST 2.0</span>
+            </span>
+          </div>
           <div className="id-statement">
             <h2>Projects, budgets and STARBOOKS units, in one workspace.</h2>
             <p>Encode records, monitor progress and prepare reports for Region II, even with a weak connection.</p>
