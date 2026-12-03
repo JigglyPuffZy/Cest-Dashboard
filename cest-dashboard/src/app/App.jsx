@@ -16,7 +16,6 @@ import { ArchivePage } from "../features/archive/ArchivePage";
 import { DataEntryPage } from "../features/data-entry/DataEntryPage";
 import { StarbooksPage } from "../features/starbooks/StarbooksPage";
 import { LoginPage } from "../features/auth/LoginPage";
-import { LandingPage } from "../features/auth/LandingPage";
 import TrainingsPage from "../features/trainings/TrainingsPage";
 import { AdminRequestsPage } from "../features/admin/AdminRequestsPage";
 import { HelpPage } from "../features/help/HelpPage";
@@ -69,7 +68,6 @@ function AppContent() {
   const [darkMode, setDarkMode] = useState(false);
   const [activePage, setActivePage] = useState("dashboard");
   const [activeSystem, setActiveSystem] = useState("cest");
-  const [authView, setAuthView] = useState("landing");
   const [showNotifications, setShowNotifications] = useState(false);
   const [auditUpdating, setAuditUpdating] = useState(false);
   const [clearedActivityIds, setClearedActivityIds] = useState(() => {
@@ -1010,25 +1008,7 @@ function AppContent() {
   }
 
   if (!canAccessApp) {
-    if (authView === "landing") {
-      return (
-        <LandingPage
-          darkMode={darkMode}
-          setDarkMode={setDarkMode}
-          onSignIn={() => setAuthView("login")}
-          onGuest={() => setAuthView("guest")}
-        />
-      );
-    }
-    return (
-      <LoginPage
-        key={authView}
-        darkMode={darkMode}
-        setDarkMode={setDarkMode}
-        initialGuestStep={authView === "guest"}
-        onBack={() => setAuthView("landing")}
-      />
-    );
+    return <LoginPage darkMode={darkMode} setDarkMode={setDarkMode} />;
   }
 
   if (isGuestMode && guestAccessStatus !== "approved") {
