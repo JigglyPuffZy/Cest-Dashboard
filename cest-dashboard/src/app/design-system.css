@@ -161,3 +161,14 @@ main tbody tr:hover { background-color: rgba(0, 102, 204, 0.05) !important; }
 .dark main tbody tr:hover { background-color: rgba(94, 167, 255, 0.07) !important; }
 main button:not(:disabled), main [role="button"] { cursor: pointer; }
 main input:focus-visible, main select:focus-visible, main textarea:focus-visible { outline-offset: 1px; }
+
+/* Conversational login */
+.ds-big-label { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; font-size: clamp(2.25rem, 6.5vw, 4.5rem); text-wrap: balance; }
+.ds-big-input { width: 100%; background: transparent; border: 0; border-bottom: 2px solid rgba(91, 107, 130, 0.35); border-radius: 0; padding: 0.4rem 0 0.7rem; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.4rem, 4vw, 2.25rem); color: inherit; transition: border-color 0.25s ease; }
+.ds-big-input::placeholder { color: rgba(91, 107, 130, 0.5); font-weight: 500; }
+.ds-big-input:focus { outline: none; border-bottom-color: #1f6fd1; }
+.ds-big-input[aria-invalid="true"] { border-bottom-color: #dc2626; }
+.ds-orb-btn { flex-shrink: 0; width: 3.5rem; height: 3.5rem; border-radius: 999px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #004A98, #1f6fd1); box-shadow: 0 14px 28px -10px rgba(0, 74, 152, 0.7); margin-bottom: 0.35rem; transition: transform 0.3s var(--ds-ease), box-shadow 0.3s var(--ds-ease); }
+.ds-orb-btn:hover:not(:disabled) { transform: translateX(3px) scale(1.04); }
+.ds-orb-btn:disabled { opacity: 0.7; cursor: wait; }
+.ds-contour { animation: ds-drift 28s ease-in-out infinite; }
