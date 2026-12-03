@@ -6,7 +6,7 @@ class ErrorBoundary extends React.Component {
     this.state = { hasError: false, error: null, errorInfo: null };
   }
 
-  static getDerivedStateFromError(error) {
+  static getDerivedStateFromError() {
     return { hasError: true };
   }
 
@@ -25,17 +25,17 @@ class ErrorBoundary extends React.Component {
           <div 
             className="max-w-md w-full p-6 rounded-2xl shadow-xl text-center"
             style={{
-              background: this.props.darkMode ? '#1e293b' : '#ffffff',
-              border: `1px solid ${this.props.darkMode ? '#334155' : '#e2e8f0'}`
+              background: this.props.darkMode ? '#12233b' : '#ffffff',
+              border: `1px solid ${this.props.darkMode ? '#1f3350' : '#dde5f0'}`
             }}
           >
             <div className="w-16 h-16 mx-auto mb-4 rounded-xl bg-red-100 flex items-center justify-center">
               <span className="text-2xl">⚠️</span>
             </div>
-            <h2 className="text-xl font-bold mb-2" style={{ color: this.props.darkMode ? '#f8fafc' : '#0f172a' }}>
+            <h2 className="text-xl font-bold mb-2" style={{ color: this.props.darkMode ? '#f1f5f9' : '#0b1b33' }}>
               Something went wrong
             </h2>
-            <p className="text-sm mb-4" style={{ color: this.props.darkMode ? '#94a3b8' : '#64748b' }}>
+            <p className="text-sm mb-4" style={{ color: this.props.darkMode ? '#94a3b8' : '#5b6b82' }}>
               An error occurred while rendering this component. Please refresh the page or try again.
             </p>
             <button
@@ -45,14 +45,14 @@ class ErrorBoundary extends React.Component {
             >
               Refresh Page
             </button>
-            {process.env.NODE_ENV === 'development' && this.state.errorInfo && (
+            {import.meta.env.DEV && this.state.errorInfo && (
               <details className="mt-4 text-left">
                 <summary className="cursor-pointer text-sm font-medium" style={{ color: '#ef4444' }}>
                   Error Details (Development)
                 </summary>
                 <pre className="mt-2 p-2 rounded text-xs overflow-auto" style={{
-                  background: this.props.darkMode ? '#0f172a' : '#f8fafc',
-                  color: this.props.darkMode ? '#f8fafc' : '#0f172a'
+                  background: this.props.darkMode ? '#0b1b33' : '#f1f5f9',
+                  color: this.props.darkMode ? '#f1f5f9' : '#0b1b33'
                 }}>
                   {this.state.error && this.state.error.toString()}
                   {this.state.errorInfo && this.state.errorInfo.componentStack ? 

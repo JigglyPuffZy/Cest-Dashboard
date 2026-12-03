@@ -21,7 +21,6 @@ class AuditService {
     this.listeners = [];
   }
 
-  
   subscribe(callback) {
     this.listeners.push(callback);
     return () => {
@@ -29,12 +28,10 @@ class AuditService {
     };
   }
 
-  
   notify(log) {
     this.listeners.forEach(listener => listener(log));
   }
 
-  
   createLog({
     action,
     entityType,
@@ -62,7 +59,6 @@ class AuditService {
     return log;
   }
 
-  
   logCreate(entityType, entityName, details, metadata) {
     return this.createLog({
       action: AUDIT_ACTIONS.CREATE,
@@ -70,28 +66,6 @@ class AuditService {
       entityName,
       description: `Created ${entityType.toLowerCase()}: "${entityName}"`,
       details,
-      metadata
-    });
-  }
-
-  logUpload(entityType, entityName, details, metadata) {
-    return this.createLog({
-      action: AUDIT_ACTIONS.UPLOAD,
-      entityType,
-      entityName,
-      description: `Uploaded ${entityType.toLowerCase()}: "${entityName}"`,
-      details,
-      metadata
-    });
-  }
-
-  logEdit(entityType, entityName, changes, metadata) {
-    return this.createLog({
-      action: AUDIT_ACTIONS.EDIT,
-      entityType,
-      entityName,
-      description: `Edited ${entityType.toLowerCase()}: "${entityName}"`,
-      details: changes,
       metadata
     });
   }
@@ -117,16 +91,6 @@ class AuditService {
     });
   }
 
-  logArchive(entityType, entityName, metadata) {
-    return this.createLog({
-      action: AUDIT_ACTIONS.ARCHIVE,
-      entityType,
-      entityName,
-      description: `Archived ${entityType.toLowerCase()}: "${entityName}"`,
-      metadata
-    });
-  }
-
   logRestore(entityType, entityName, metadata) {
     return this.createLog({
       action: AUDIT_ACTIONS.RESTORE,
@@ -137,6 +101,5 @@ class AuditService {
     });
   }
 }
-
 
 export const auditService = new AuditService();

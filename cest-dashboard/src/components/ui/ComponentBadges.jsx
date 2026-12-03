@@ -21,9 +21,9 @@ export function ComponentBadges({ components, darkMode, limit = 3 }) {
             <span
               className="text-[10px] font-semibold uppercase tracking-wide px-2 py-1 rounded-md cursor-help"
               style={{
-                background: `${COMP_COLORS[key] || "#64748b"}18`,
-                color: COMP_COLORS[key] || "#64748b",
-                border: `1px solid ${COMP_COLORS[key] || "#64748b"}35`,
+                background: `${COMP_COLORS[key] || "#5b6b82"}18`,
+                color: COMP_COLORS[key] || "#5b6b82",
+                border: `1px solid ${COMP_COLORS[key] || "#5b6b82"}35`,
               }}
             >
               {String(key)?.toUpperCase() || "N/A"}
@@ -34,7 +34,7 @@ export function ComponentBadges({ components, darkMode, limit = 3 }) {
       {components.length > limit && (
         <span
           className="text-[10px] px-2 py-1 rounded-md font-medium"
-          style={{ color: darkMode ? "#94a3b8" : "#64748b" }}
+          style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}
         >
           +{components.length - limit}
         </span>

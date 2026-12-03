@@ -13,10 +13,10 @@ export function GuestAccessBlocked({ darkMode }) {
         >
           <ShieldAlert className="w-7 h-7" style={{ color: "#ef4444" }} />
         </div>
-        <h2 className="text-lg font-bold mb-2" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
+        <h2 className="text-lg font-bold mb-2" style={{ color: darkMode ? "#f1f5f9" : "#0b1b33" }}>
           Records are not available yet
         </h2>
-        <p className="text-sm mb-6" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+        <p className="text-sm mb-6" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}>
           Your guest access request must be approved before you can view project files and detailed data.
         </p>
         <button

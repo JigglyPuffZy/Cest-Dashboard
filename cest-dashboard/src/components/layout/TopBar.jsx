@@ -50,8 +50,8 @@ export const TopBar = ({
   const [searchQuery, setSearchQuery] = useState("");
 
   const headerStyles = {
-    backgroundColor: darkMode ? 'rgba(15, 23, 42, 0.95)' : 'rgba(255, 255, 255, 0.95)',
-    borderColor: darkMode ? '#1e293b' : '#e2e8f0',
+    backgroundColor: darkMode ? 'rgba(11, 27, 51, 0.95)' : 'rgba(255, 255, 255, 0.95)',
+    borderColor: darkMode ? '#12233b' : '#dde5f0',
     boxShadow: darkMode 
       ? '0 4px 24px rgba(0, 0, 0, 0.3)' 
       : '0 4px 24px rgba(0, 74, 152, 0.08)'
@@ -63,12 +63,8 @@ export const TopBar = ({
   };
 
   const themeButtonStyles = {
-    backgroundColor: darkMode ? '#422006' : '#fef3c7',
-    borderColor: darkMode ? '#92400e' : '#fcd34d',
-    color: darkMode ? '#fbbf24' : '#d97706',
-    boxShadow: darkMode 
-      ? '0 4px 12px rgba(251, 191, 36, 0.3)' 
-      : '0 4px 12px rgba(217, 119, 6, 0.3)'
+    ...buttonStyles,
+    borderColor: 'transparent',
   };
 
   const isStarbooksPage = activePage?.startsWith('starbooks');
@@ -181,10 +177,10 @@ export const TopBar = ({
           </button>
 
           <div className="min-w-0">
-            <h1 className="text-lg sm:text-xl font-bold tracking-tight truncate" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
+            <h1 className="text-lg sm:text-xl font-bold tracking-tight truncate" style={{ color: darkMode ? "#f1f5f9" : "#0b1b33" }}>
               {NAV_LABELS[activePage] || "CEST 2.0"}
             </h1>
-            <p className="text-xs font-medium truncate" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+            <p className="text-xs font-medium truncate" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}>
               {NAV_HINTS[activePage] || "DOST Region II · CEST Dashboard"}
             </p>
           </div>
@@ -197,7 +193,7 @@ export const TopBar = ({
             className="hidden sm:inline-flex items-center gap-2 pl-3 pr-2 py-2 rounded-2xl text-xs font-medium border min-w-0 flex-1 max-w-md"
             style={{
               ...buttonStyles,
-              borderColor: darkMode ? "#1e293b" : "#e2e8f0",
+              borderColor: darkMode ? "#12233b" : "#dde5f0",
               minWidth: 180,
             }}
             title="Search (Ctrl+K)"
@@ -221,6 +217,7 @@ export const TopBar = ({
             className="hidden sm:flex p-2.5 rounded-xl"
             style={buttonStyles}
             title="Keyboard shortcuts (?)"
+            aria-label="Keyboard shortcuts"
           >
             <Keyboard className="w-5 h-5" />
           </button>
@@ -230,6 +227,7 @@ export const TopBar = ({
             className="p-2.5 rounded-xl border"
             style={themeButtonStyles}
             title={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+            aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
           >
             {darkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
           </button>
@@ -243,6 +241,7 @@ export const TopBar = ({
             className="relative p-2.5 rounded-xl"
             style={buttonStyles}
             title="Notifications & Activity"
+            aria-label={notificationCount > 0 ? `Notifications, ${notificationCount} unread` : "Notifications"}
           >
             <Bell className="w-5 h-5" />
             {notificationCount > 0 && (
@@ -260,8 +259,8 @@ export const TopBar = ({
             <div 
               className="rounded-3xl shadow-2xl overflow-hidden"
               style={{
-                backgroundColor: darkMode ? '#0f172a' : '#ffffff',
-                border: `2px solid ${darkMode ? '#1e293b' : '#e5e7eb'}`,
+                backgroundColor: darkMode ? '#0b1b33' : '#ffffff',
+                border: `2px solid ${darkMode ? '#12233b' : '#e5e7eb'}`,
                 maxHeight: '80vh'
               }}
             >
@@ -305,8 +304,8 @@ export const TopBar = ({
                       placeholder={searchPlaceholder}
                       className="w-full px-6 py-4 rounded-2xl text-base font-medium outline-none transition-all duration-300 shadow-xl"
                       style={{
-                        backgroundColor: darkMode ? 'rgba(30, 41, 59, 0.8)' : 'rgba(255, 255, 255, 0.95)',
-                        color: darkMode ? '#f8fafc' : '#0f172a',
+                        backgroundColor: darkMode ? 'rgba(18, 35, 59, 0.8)' : 'rgba(255, 255, 255, 0.95)',
+                        color: darkMode ? '#f1f5f9' : '#0b1b33',
                         border: `2px solid ${darkMode ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 74, 152, 0.2)'}`
                       }}
                       onFocus={(e) => {
@@ -324,7 +323,7 @@ export const TopBar = ({
                         onClick={() => setSearchQuery("")}
                         className="absolute right-4 top-1/2 -translate-y-1/2 p-1.5 rounded-lg hover:bg-black/10 transition-colors"
                       >
-                        <X className="w-4 h-4" style={{ color: darkMode ? '#94a3b8' : '#64748b' }} />
+                        <X className="w-4 h-4" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }} />
                       </button>
                     )}
                   </div>
@@ -353,10 +352,10 @@ export const TopBar = ({
                     >
                       <Search className="w-10 h-10" style={{ color: darkMode ? '#475569' : '#cbd5e1' }} />
                     </div>
-                    <p className="text-base font-semibold mb-2" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                    <p className="text-base font-semibold mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                       Start searching
                     </p>
-                    <p className="text-sm" style={{ color: darkMode ? '#64748b' : '#94a3b8' }}>
+                    <p className="text-sm" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }}>
                       {isStarbooksPage ? 'Type location, municipality, serial number, or status' : 'Type project name, municipality, community, or year'}
                     </p>
                   </div>
@@ -368,10 +367,10 @@ export const TopBar = ({
                     >
                       <Search className="w-10 h-10" style={{ color: darkMode ? '#ef4444' : '#f87171' }} />
                     </div>
-                    <p className="text-base font-semibold mb-2" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                    <p className="text-base font-semibold mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                       No results found
                     </p>
-                    <p className="text-sm" style={{ color: darkMode ? '#64748b' : '#94a3b8' }}>
+                    <p className="text-sm" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }}>
                       Try different keywords or check spelling
                     </p>
                   </div>
@@ -389,8 +388,8 @@ export const TopBar = ({
                           }}
                           className="w-full p-4 rounded-2xl text-left transition-all duration-300 hover:scale-[1.02] group relative overflow-hidden"
                           style={{
-                            background: darkMode ? 'linear-gradient(135deg, #1e293b 0%, #334155 100%)' : 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
-                            border: `2px solid ${darkMode ? '#334155' : '#e2e8f0'}`,
+                            background: darkMode ? 'linear-gradient(135deg, #12233b 0%, #1f3350 100%)' : 'linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%)',
+                            border: `2px solid ${darkMode ? '#1f3350' : '#dde5f0'}`,
                             boxShadow: darkMode ? '0 2px 8px rgba(0, 0, 0, 0.2)' : '0 2px 8px rgba(0, 0, 0, 0.05)',
                             animationDelay: `${index * 50}ms`
                           }}
@@ -399,7 +398,7 @@ export const TopBar = ({
                             e.currentTarget.style.boxShadow = darkMode ? '0 8px 24px rgba(16, 185, 129, 0.3)' : '0 8px 24px rgba(16, 185, 129, 0.15)';
                           }}
                           onMouseLeave={(e) => {
-                            e.currentTarget.style.borderColor = darkMode ? '#334155' : '#e2e8f0';
+                            e.currentTarget.style.borderColor = darkMode ? '#1f3350' : '#dde5f0';
                             e.currentTarget.style.boxShadow = darkMode ? '0 2px 8px rgba(0, 0, 0, 0.2)' : '0 2px 8px rgba(0, 0, 0, 0.05)';
                           }}
                         >
@@ -409,7 +408,7 @@ export const TopBar = ({
                             <div className="flex-1 min-w-0">
                               <h4 
                                 className="text-base font-bold mb-2 line-clamp-2 group-hover:text-green-600 transition-colors"
-                                style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}
+                                style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}
                               >
                                 {unit.location}
                               </h4>
@@ -448,7 +447,7 @@ export const TopBar = ({
                             <div className="text-right flex-shrink-0">
                               <p 
                                 className="text-xs font-semibold mb-1 uppercase tracking-wide"
-                                style={{ color: darkMode ? '#64748b' : '#94a3b8' }}
+                                style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }}
                               >
                                 Users
                               </p>
@@ -474,8 +473,8 @@ export const TopBar = ({
                         }}
                         className="w-full p-4 rounded-2xl text-left transition-all duration-300 hover:scale-[1.02] group relative overflow-hidden"
                         style={{
-                          background: darkMode ? 'linear-gradient(135deg, #1e293b 0%, #334155 100%)' : 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)',
-                          border: `2px solid ${darkMode ? '#334155' : '#e2e8f0'}`,
+                          background: darkMode ? 'linear-gradient(135deg, #12233b 0%, #1f3350 100%)' : 'linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%)',
+                          border: `2px solid ${darkMode ? '#1f3350' : '#dde5f0'}`,
                           boxShadow: darkMode ? '0 2px 8px rgba(0, 0, 0, 0.2)' : '0 2px 8px rgba(0, 0, 0, 0.05)',
                           animationDelay: `${index * 50}ms`
                         }}
@@ -484,7 +483,7 @@ export const TopBar = ({
                           e.currentTarget.style.boxShadow = darkMode ? '0 8px 24px rgba(0, 74, 152, 0.3)' : '0 8px 24px rgba(0, 74, 152, 0.15)';
                         }}
                         onMouseLeave={(e) => {
-                          e.currentTarget.style.borderColor = darkMode ? '#334155' : '#e2e8f0';
+                          e.currentTarget.style.borderColor = darkMode ? '#1f3350' : '#dde5f0';
                           e.currentTarget.style.boxShadow = darkMode ? '0 2px 8px rgba(0, 0, 0, 0.2)' : '0 2px 8px rgba(0, 0, 0, 0.05)';
                         }}
                       >
@@ -494,7 +493,7 @@ export const TopBar = ({
                           <div className="flex-1 min-w-0">
                             <h4 
                               className="text-base font-bold mb-2 line-clamp-2 group-hover:text-blue-600 transition-colors"
-                              style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}
+                              style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}
                             >
                               {project.project}
                             </h4>
@@ -520,7 +519,7 @@ export const TopBar = ({
                                   <span style={{ color: darkMode ? '#475569' : '#cbd5e1' }}>•</span>
                                   <span 
                                     className="text-sm"
-                                    style={{ color: darkMode ? '#94a3b8' : '#64748b' }}
+                                    style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}
                                   >
                                     {project.community}
                                   </span>
@@ -534,7 +533,7 @@ export const TopBar = ({
                                   background: project.status === 'Ongoing' ? 'rgba(16, 185, 129, 0.15)' : 
                                              project.status === 'Finished' ? 'rgba(59, 130, 246, 0.15)' : 'rgba(245, 158, 11, 0.15)',
                                   color: project.status === 'Ongoing' ? '#10b981' : 
-                                         project.status === 'Finished' ? '#3b82f6' : '#f59e0b'
+                                         project.status === 'Finished' ? '#1f6fd1' : '#f59e0b'
                                 }}
                               >
                                 {project.status}
@@ -544,7 +543,7 @@ export const TopBar = ({
                           <div className="text-right flex-shrink-0">
                             <p 
                               className="text-xs font-semibold mb-1 uppercase tracking-wide"
-                              style={{ color: darkMode ? '#64748b' : '#94a3b8' }}
+                              style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }}
                             >
                               Budget
                             </p>

@@ -14,8 +14,7 @@ export const safeString = (value, fallback = '') => {
     if (typeof value.project_title === 'string') return value.project_title;
     if (typeof value.equipment_name === 'string') return value.equipment_name;
     if (typeof value.id === 'string') return value.id;
-    
-    
+
     if (Array.isArray(value)) {
       return value.map(v => safeString(v)).filter(Boolean).join(', ');
     }
@@ -23,7 +22,6 @@ export const safeString = (value, fallback = '') => {
   
   return fallback;
 };
-
 
 export const safeProjectTitle = (item) => {
   if (!item) return '';
@@ -35,7 +33,6 @@ export const safeProjectTitle = (item) => {
          '';
 };
 
-
 export const safeEquipmentName = (item) => {
   if (!item) return '';
   
@@ -44,17 +41,6 @@ export const safeEquipmentName = (item) => {
          safeString(item.name) ||
          '';
 };
-
-
-export const safeMunicipalityName = (item) => {
-  if (!item) return '';
-  
-  if (typeof item === 'string') return item;
-  if (typeof item === 'object' && item.name) return safeString(item.name);
-  
-  return '';
-};
-
 
 export const safeDisplayName = (item) => {
   if (!item) return 'Unknown Item';

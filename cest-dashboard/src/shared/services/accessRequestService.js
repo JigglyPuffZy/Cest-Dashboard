@@ -273,14 +273,6 @@ export const accessRequestService = {
     if (error) console.error("logEvent:", error);
   },
 
-  async recordFileAccess(userName = "Guest") {
-    await this.logEvent({
-      type: "file_access",
-      message: "Viewed project or equipment record",
-      userName,
-    });
-  },
-
   async recordPageVisit(userName = "Guest") {
     await this.logEvent({
       type: "page_visit",

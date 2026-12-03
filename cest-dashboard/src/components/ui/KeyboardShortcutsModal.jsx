@@ -9,9 +9,9 @@ const SHORTCUTS = [
 
 export function KeyboardShortcutsModal({ isOpen, onClose, darkMode }) {
   if (!isOpen) return null;
-  const ink = darkMode ? "#f8fafc" : "#0f172a";
-  const muted = darkMode ? "#94a3b8" : "#64748b";
-  const line = darkMode ? "#334155" : "#e2e8f0";
+  const ink = darkMode ? "#f1f5f9" : "#0b1b33";
+  const muted = darkMode ? "#94a3b8" : "#5b6b82";
+  const line = darkMode ? "#1f3350" : "#dde5f0";
 
   return (
     <Modal isOpen={isOpen} onClose={onClose}>
@@ -34,7 +34,7 @@ export function KeyboardShortcutsModal({ isOpen, onClose, darkMode }) {
                   <kbd
                     key={key}
                     className="px-2 py-0.5 rounded text-[10px] font-bold border"
-                    style={{ background: darkMode ? "#1e293b" : "#f1f5f9", borderColor: line, color: ink }}
+                    style={{ background: darkMode ? "#12233b" : "#f1f5f9", borderColor: line, color: ink }}
                   >
                     {key}
                   </kbd>

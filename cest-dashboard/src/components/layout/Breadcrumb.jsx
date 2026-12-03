@@ -7,13 +7,13 @@ export const Breadcrumb = ({ items, darkMode }) => {
 
   
   const theme = useMemo(() => ({
-    textColor: darkMode ? "#94a3b8" : "#64748b",
-    textHover: darkMode ? "#e2e8f0" : "#1e293a",
-    bgColor: darkMode ? "rgba(30, 41, 59, 0.6)" : "rgba(255, 255, 255, 0.8)",
+    textColor: darkMode ? "#94a3b8" : "#5b6b82",
+    textHover: darkMode ? "#dde5f0" : "#1e293a",
+    bgColor: darkMode ? "rgba(18, 35, 59, 0.6)" : "rgba(255, 255, 255, 0.8)",
     bgHover: darkMode ? "rgba(51, 65, 85, 0.8)" : "rgba(241, 245, 249, 0.95)",
-    activeGradient: "linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)",
+    activeGradient: "linear-gradient(135deg, #1f6fd1 0%, #2563eb 100%)",
     borderColor: darkMode ? "rgba(59, 130, 246, 0.2)" : "rgba(59, 130, 246, 0.15)",
-    chevronColor: darkMode ? "#64748b" : "#94a3b8",
+    chevronColor: darkMode ? "#5b6b82" : "#94a3b8",
     shadow: darkMode 
       ? "0 4px 12px rgba(0, 0, 0, 0.3)" 
       : "0 2px 8px rgba(0, 0, 0, 0.08)",
@@ -46,7 +46,7 @@ export const Breadcrumb = ({ items, darkMode }) => {
           e.currentTarget.style.backgroundColor = theme.bgHover;
           e.currentTarget.style.color = theme.textHover;
           e.currentTarget.style.boxShadow = theme.shadowHover;
-          e.currentTarget.style.borderColor = "#3b82f6";
+          e.currentTarget.style.borderColor = "#1f6fd1";
         }}
         onMouseLeave={(e) => {
           e.currentTarget.style.backgroundColor = theme.bgColor;
@@ -93,7 +93,7 @@ export const Breadcrumb = ({ items, darkMode }) => {
                 e.currentTarget.style.backgroundColor = theme.bgHover;
                 e.currentTarget.style.color = theme.textHover;
                 e.currentTarget.style.boxShadow = theme.shadowHover;
-                e.currentTarget.style.borderColor = "#3b82f6";
+                e.currentTarget.style.borderColor = "#1f6fd1";
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.backgroundColor = theme.bgColor;

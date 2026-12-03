@@ -54,13 +54,11 @@ export const db = {
         console.error('Database error in getProjects:', error);
         throw error;
       }
-      
-      
+
       const transformedData = data?.map(project => {
         const provinceId = project.municipality?.province_id;
         let provinceName = '';
-        
-        
+
         if (provinceId) {
           const provinceMap = {
             'batanes': 'Batanes',
@@ -87,15 +85,13 @@ export const db = {
 
   async createProject(project) {
     const { components, communities, ...projectData } = project
-    
-    
+
     const { data, error } = await supabase.from('projects').insert([projectData]).select()
     if (error) throw error
     
     const newProject = data[0]
     const projectId = newProject.id
-    
-    
+
     if (components && components.length > 0) {
       for (const componentCode of components) {
         try {
@@ -116,8 +112,7 @@ export const db = {
         }
       }
     }
-    
-    
+
     if (communities && communities.length > 0) {
       for (const communityType of communities) {
         try {
@@ -148,7 +143,6 @@ export const db = {
     return data[0]
   },
 
-  
   async deleteProject(id) {
     const now = new Date().toISOString()
     const { error } = await supabase.from('projects')
@@ -157,7 +151,6 @@ export const db = {
     if (error) throw error
   },
 
-  
   async restoreProject(id) {
     const { error } = await supabase.from('projects')
       .update({ is_archived: false, archived_at: null, deleted_at: null })
@@ -172,13 +165,11 @@ export const db = {
       .eq('is_archived', true)
       .order('archived_at', { ascending: false })
     if (error) return []
-    
-    
+
     const transformedData = data?.map(project => {
       const provinceId = project.municipality?.province_id;
       let provinceName = '';
-      
-      
+
       if (provinceId) {
         const provinceMap = {
           'batanes': 'Batanes',
@@ -204,7 +195,6 @@ export const db = {
     if (error) throw error
   },
 
-  
   async addProjectComponent(projectId, componentCode) {
     try {
       
@@ -302,8 +292,7 @@ export const db = {
       
       project_id: equipment.project_id || null
     }
-    
-    
+
     if (equipmentData.project_title && !equipmentData.project_id) {
       try {
         const { data: matchingProjects, error: queryError } = await supabase
@@ -317,7 +306,7 @@ export const db = {
           equipmentData.project_id = matchingProjects[0].id
         }
       } catch {
-        
+        // Keep the supplied project title if automatic linking fails.
       }
     }
     
@@ -337,8 +326,7 @@ export const db = {
       component_id: updates.component_id,
       project_title: updates.project_title || null
     };
-    
-    
+
     if (updateData.project_title && !updates.project_id) {
       try {
         const { data: matchingProjects, error: queryError } = await supabase
@@ -391,25 +379,6 @@ export const db = {
   async permanentDeleteEquipment(id) {
     const { error } = await supabase.from('equipment').delete().eq('id', id)
     if (error) throw error
-  },
-
-  async getComponents() {
-    const { data, error } = await supabase.from('components').select('*').order('name')
-    if (error) throw error
-    return data
-  },
-
-  async getCommunityTypes() {
-    const { data, error } = await supabase.from('community_types').select('*').order('name')
-    if (error) throw error
-    return data
-  },
-
-  async getMunicipalities() {
-    const { data, error } = await supabase.from('municipalities')
-      .select(`*, province:provinces(*)`).order('name')
-    if (error) throw error
-    return data
   },
 
   async getAuditLogs(limit = 50) {
@@ -467,22 +436,6 @@ export const db = {
     }
   },
 
-  async getUnreadAuditLogsCount() {
-    try {
-      const { count, error } = await supabase.from('audit_logs')
-        .select('*', { count: 'exact', head: true })
-        .eq('is_read', false)
-      if (error) {
-        console.warn('Error getting unread count:', error);
-        return 0;
-      }
-      return count || 0;
-    } catch (err) {
-      console.warn('Could not get unread count:', err);
-      return 0;
-    }
-  },
-
   async getActiveStarbooksUnits() {
     try {
       const { data, error } = await supabase
@@ -510,21 +463,6 @@ export const db = {
     } catch (error) {
       console.error('Error fetching archived STARBOOKS units:', error);
       return [];
-    }
-  },
-
-  async archiveStarbooksUnit(unitId, archivedBy = 'Admin User', reason = null) {
-    try {
-      const { data, error } = await supabase.rpc('archive_starbooks_unit', {
-        p_unit_id: unitId,
-        p_archived_by: archivedBy,
-        p_reason: reason
-      });
-      if (error) throw error;
-      return data;
-    } catch (error) {
-      console.error('Error archiving STARBOOKS unit:', error);
-      throw error;
     }
   },
 
@@ -633,22 +571,6 @@ export const db = {
     return { imageId, publicUrl, storagePath };
   },
 
-  async getStarbooksImages(unitId) {
-    try {
-      const { data, error } = await supabase
-        .from('starbooks_images')
-        .select('*')
-        .eq('unit_id', unitId)
-        .order('is_primary', { ascending: false })
-        .order('uploaded_at', { ascending: false });
-      if (error) throw error;
-      return data || [];
-    } catch (error) {
-      console.error('Error fetching STARBOOKS images:', error);
-      return [];
-    }
-  },
-
   async deleteStarbooksImage(imageId) {
     try {
       const { data: row, error: fetchError } = await supabase
@@ -673,21 +595,6 @@ export const db = {
     }
   },
 
-  async updateStarbooksUnit(unitId, updates) {
-    try {
-      const { data, error } = await supabase
-        .from('starbooks_units')
-        .update(updates)
-        .eq('id', unitId)
-        .select()
-        .single();
-      if (error) throw error;
-      return data;
-    } catch (error) {
-      console.error('Error updating STARBOOKS unit:', error);
-      throw error;
-    }
-  }
 };
 
 export const auth = {
@@ -714,20 +621,6 @@ export const auth = {
       }
     } catch (error) {
       console.error('Error in signOut:', error);
-      throw error;
-    }
-  },
-
-  async getUser() {
-    try {
-      const { data: { user }, error } = await supabase.auth.getUser()
-      if (error) {
-        console.error('Get user error:', error);
-        throw error;
-      }
-      return user
-    } catch (error) {
-      console.error('Error in getUser:', error);
       throw error;
     }
   },

@@ -206,7 +206,7 @@ const SHORTCUTS = [
   { keys: "Esc", action: "Close modals or search" },
 ];
 
-function SectionCard({ title, icon: Icon, children, darkMode, ink, line, card, className = "" }) {
+function SectionCard({ title, icon: Icon, children, ink, line, card, className = "" }) {
   return (
     <div className={`rounded-3xl border p-5 sm:p-6 ${className}`} style={{ background: card, borderColor: line }}>
       <div className="flex items-center gap-2 mb-4">
@@ -219,10 +219,10 @@ function SectionCard({ title, icon: Icon, children, darkMode, ink, line, card, c
 }
 
 export function HelpPage({ darkMode, onNavigate }) {
-  const ink = darkMode ? "#f8fafc" : "#0f172a";
-  const muted = darkMode ? "#94a3b8" : "#64748b";
-  const card = darkMode ? "rgba(30, 41, 59, 0.55)" : "#ffffff";
-  const line = darkMode ? "#334155" : "#e2e8f0";
+  const ink = darkMode ? "#f1f5f9" : "#0b1b33";
+  const muted = darkMode ? "#94a3b8" : "#5b6b82";
+  const card = darkMode ? "rgba(18, 35, 59, 0.55)" : "#ffffff";
+  const line = darkMode ? "#1f3350" : "#dde5f0";
 
   return (
     <div className="w-full min-w-0 space-y-6">
@@ -269,7 +269,7 @@ export function HelpPage({ darkMode, onNavigate }) {
               <div
                 key={feature.name}
                 className="rounded-2xl border p-4"
-                style={{ borderColor: line, background: darkMode ? "rgba(15,23,42,0.4)" : "#f8fafc" }}
+                style={{ borderColor: line, background: darkMode ? "rgba(11, 27, 51,0.4)" : "#f1f5f9" }}
               >
                 <div className="flex items-start gap-3 mb-2">
                   <span
@@ -303,7 +303,7 @@ export function HelpPage({ darkMode, onNavigate }) {
             <div
               key={guide.title}
               className="rounded-2xl border p-4"
-              style={{ borderColor: line, background: darkMode ? "rgba(15,23,42,0.4)" : "#f8fafc" }}
+              style={{ borderColor: line, background: darkMode ? "rgba(11, 27, 51,0.4)" : "#f1f5f9" }}
             >
               <h3 className="text-sm font-bold mb-3" style={{ color: ink }}>{guide.title}</h3>
               <ol className="space-y-2">
@@ -336,7 +336,7 @@ export function HelpPage({ darkMode, onNavigate }) {
             ))}
             <p className="text-xs leading-relaxed pt-1" style={{ color: muted }}>
               Set the role in Supabase Auth → User → Metadata →{" "}
-              <code className="text-[11px] px-1 py-0.5 rounded" style={{ background: darkMode ? "#1e293b" : "#f1f5f9" }}>
+              <code className="text-[11px] px-1 py-0.5 rounded" style={{ background: darkMode ? "#12233b" : "#f1f5f9" }}>
                 role
               </code>
               : admin, encoder, or viewer.
@@ -352,7 +352,7 @@ export function HelpPage({ darkMode, onNavigate }) {
                 {SHORTCUTS.map((s) => (
                   <li key={s.action} className="flex items-center justify-between gap-2 text-sm" style={{ color: ink }}>
                     <span style={{ color: muted }}>{s.action}</span>
-                    <kbd className="px-2 py-0.5 rounded text-[10px] font-bold border shrink-0" style={{ borderColor: line, background: darkMode ? "#1e293b" : "#f1f5f9" }}>
+                    <kbd className="px-2 py-0.5 rounded text-[10px] font-bold border shrink-0" style={{ borderColor: line, background: darkMode ? "#12233b" : "#f1f5f9" }}>
                       {s.keys}
                     </kbd>
                   </li>

@@ -8,10 +8,10 @@ export function StarbooksReportsPage({ darkMode }) {
   const [archived, setArchived] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const ink = darkMode ? "#f8fafc" : "#0f172a";
-  const muted = darkMode ? "#94a3b8" : "#64748b";
-  const card = darkMode ? "rgba(30, 41, 59, 0.55)" : "#ffffff";
-  const line = darkMode ? "#334155" : "#e2e8f0";
+  const ink = darkMode ? "#f1f5f9" : "#0b1b33";
+  const muted = darkMode ? "#94a3b8" : "#5b6b82";
+  const card = darkMode ? "rgba(18, 35, 59, 0.55)" : "#ffffff";
+  const line = darkMode ? "#1f3350" : "#dde5f0";
 
   useEffect(() => {
     let mounted = true;
@@ -65,7 +65,7 @@ export function StarbooksReportsPage({ darkMode }) {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {[
           { label: "Active units", value: units.length, icon: Package, color: "#10b981" },
-          { label: "Archived units", value: archived.length, icon: Archive, color: "#64748b" },
+          { label: "Archived units", value: archived.length, icon: Archive, color: "#5b6b82" },
           { label: "Provinces covered", value: Object.keys(byProvince).length, icon: MapPin, color: "#004A98" },
         ].map((item) => {
           const Icon = item.icon;

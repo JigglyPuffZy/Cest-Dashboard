@@ -9,11 +9,13 @@ import {
   Shield,
   Package,
   LogOut,
-  ChevronRight,
   Activity,
   FileSpreadsheet,
   HelpCircle,
   MapPin,
+  Grid2x2,
+  X,
+  ArrowLeftRight,
 } from "lucide-react";
 import cestLogo from "../../Cest Logo.png";
 import starbooksLogo from "../../starbooks logo.png";
@@ -72,23 +74,17 @@ const STARBOOKS_NAV = [
   },
 ];
 
-function NavButton({ item, active, muted, ink, onGo }) {
+function RailItem({ item, active, onGo }) {
   const Icon = item.icon;
   return (
     <button
       type="button"
       onClick={() => onGo(item)}
-      className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-sm font-semibold transition-all group ${active ? "cest-nav-pill is-active" : ""}`}
-      style={{
-        background: active ? "linear-gradient(135deg,#004A98,#0066CC)" : "transparent",
-        color: active ? "#fff" : muted,
-      }}
+      aria-current={active ? "page" : undefined}
+      className="ds-rail-item"
     >
-      <Icon className="w-[18px] h-[18px] shrink-0" strokeWidth={2.25} />
+      <Icon className="w-[18px] h-[18px] shrink-0" strokeWidth={2} aria-hidden="true" />
       <span className="flex-1 truncate">{item.label}</span>
-      {!active && (
-        <ChevronRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-60 transition-opacity shrink-0" />
-      )}
     </button>
   );
 }
@@ -101,7 +97,6 @@ export function AppShell({
   setActivePage,
   activeSystem,
   onSwitchSystem,
-  isAdmin,
   canManageUsers = false,
   isGuestMode,
   canViewData,
@@ -119,6 +114,7 @@ export function AppShell({
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [showSwitchModal, setShowSwitchModal] = useState(false);
   const [showShortcuts, setShowShortcuts] = useState(false);
+  const [showMore, setShowMore] = useState(false);
   const isStarbooks = activeSystem === "starbooks";
 
   const navGroups = isStarbooks
@@ -130,7 +126,10 @@ export function AppShell({
         ...(canManageUsers ? [ADMIN_NAV] : [HELP_NAV]),
       ];
 
-  const mobileItems = navGroups.flatMap((g) => g.items);
+  const allItems = navGroups.flatMap((g) => g.items);
+  const needsMore = allItems.length > 5;
+  const dockItems = needsMore ? allItems.slice(0, 4) : allItems;
+  const moreActive = needsMore && !dockItems.some((i) => i.id === activePage);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -138,12 +137,14 @@ export function AppShell({
         e.preventDefault();
         setShowShortcuts(true);
       }
+      if (e.key === "Escape") setShowMore(false);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
   const go = (item) => {
+    setShowMore(false);
     setActivePage(item.id);
     if (item.id.startsWith("starbooks")) {
       navigate("/starbooks");
@@ -154,119 +155,101 @@ export function AppShell({
     }
   };
 
-  const ink = darkMode ? "#f8fafc" : "#0f172a";
-  const muted = darkMode ? "#94a3b8" : "#64748b";
-  const surface = darkMode ? "#0f172a" : "#ffffff";
-  const sidebarBg = darkMode ? "#0b1220" : "#ffffff";
-  const line = darkMode ? "#1e293b" : "#e2e8f0";
+  const ink = darkMode ? "#f1f5f9" : "#0b1b33";
+  const muted = darkMode ? "#94a3b8" : "#5b6b82";
+  const logo = isStarbooks ? starbooksLogo : cestLogo;
+  const systemName = isStarbooks ? "STARBOOKS" : "CEST 2.0";
 
   return (
-    <div className={`h-dvh w-full overflow-hidden flex ${darkMode ? "dark app-canvas" : "app-canvas"}`}>
-      {/* Desktop sidebar */}
+    <div className={`h-dvh w-full overflow-hidden flex gap-3 p-0 lg:p-4 ds-app-bg ${darkMode ? "dark" : ""}`}>
+      <a href="#main-content" className="ds-skip">
+        Skip to content
+      </a>
+
+      {/* Desktop floating rail */}
       <aside
-        className="hidden lg:flex flex-col w-[240px] xl:w-[260px] shrink-0 border-r"
-        style={{ background: sidebarBg, borderColor: line }}
+        className="hidden lg:flex flex-col w-[248px] xl:w-[264px] shrink-0 rounded-[1.5rem] ds-rail text-white"
+        aria-label="Primary"
       >
-        <div className="p-5 border-b" style={{ borderColor: line }}>
+        <div className="p-5 pb-4">
           <div className="flex items-center gap-3">
-            <div
-              className="w-11 h-11 rounded-xl flex items-center justify-center p-1.5 shrink-0"
-              style={{ background: "#fff", border: "1px solid rgba(0,74,152,0.12)" }}
-            >
-              <img src={isStarbooks ? starbooksLogo : cestLogo} alt="" className="w-full h-full object-contain" />
+            <div className="w-11 h-11 rounded-2xl bg-white flex items-center justify-center p-1.5 shrink-0 shadow-lg shadow-black/20">
+              <img src={logo} alt="" className="w-full h-full object-contain" />
             </div>
             <div className="min-w-0">
-              <p className="text-sm font-bold truncate" style={{ color: ink }}>
-                {isStarbooks ? "STARBOOKS" : "CEST 2.0"}
+              <p className="text-[15px] font-extrabold truncate" style={{ fontFamily: "var(--font-display)" }}>
+                {systemName}
               </p>
-              <p className="text-[10px] truncate" style={{ color: muted }}>
+              <p className="text-[11px] truncate" style={{ color: "#9db3cf" }}>
                 DOST Region II
               </p>
             </div>
           </div>
-          <p className="text-[11px] mt-3 truncate" style={{ color: muted }}>
-            Signed in as <span style={{ color: ink }}>{displayName}</span>
-          </p>
         </div>
 
-        <nav className="flex-1 overflow-y-auto scrollbar-thin p-3 space-y-5">
+        <nav className="flex-1 overflow-y-auto scrollbar-thin px-3 pb-3 space-y-5" aria-label="Main navigation">
           {navGroups.map((group) => (
             <div key={group.group}>
-              <p
-                className="px-3 mb-2 text-[10px] font-bold uppercase tracking-[0.16em]"
-                style={{ color: muted }}
-              >
+              <p className="px-3 mb-1.5 ds-eyebrow" style={{ color: "#6f88aa", fontSize: "0.625rem" }}>
                 {group.group}
               </p>
-              <div className="space-y-1">
+              <div className="space-y-0.5">
                 {group.items.map((item) => (
-                  <NavButton
-                    key={item.id}
-                    item={item}
-                    active={activePage === item.id}
-                    muted={muted}
-                    ink={ink}
-                    onGo={go}
-                  />
+                  <RailItem key={item.id} item={item} active={activePage === item.id} onGo={go} />
                 ))}
               </div>
             </div>
           ))}
         </nav>
 
-        <div className="p-3 border-t space-y-2" style={{ borderColor: line }}>
+        <div className="p-3 space-y-2" style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}>
           <button
             type="button"
             onClick={() => setShowSwitchModal(true)}
-            className="w-full rounded-xl p-1 border text-[10px] font-bold uppercase tracking-wide flex"
-            style={{
-              background: darkMode ? "#1e293b" : "#f8fafc",
-              borderColor: line,
-            }}
+            className="ds-rail-item justify-between"
+            aria-label={`Switch workspace. Current: ${systemName}`}
           >
-            {["cest", "starbooks"].map((sys) => (
-              <span
-                key={sys}
-                className="flex-1 py-2 rounded-lg text-center transition-all"
-                style={{
-                  background: activeSystem === sys ? "linear-gradient(135deg,#004A98,#0066CC)" : "transparent",
-                  color: activeSystem === sys ? "#fff" : muted,
-                }}
-              >
-                {sys === "cest" ? "CEST" : "STARBOOKS"}
-              </span>
-            ))}
+            <span className="flex items-center gap-3 min-w-0">
+              <ArrowLeftRight className="w-[18px] h-[18px] shrink-0" aria-hidden="true" />
+              <span className="truncate">{isStarbooks ? "Go to CEST" : "Go to STARBOOKS"}</span>
+            </span>
           </button>
-          <button
-            type="button"
-            onClick={() => setShowLogoutModal(true)}
-            className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold"
-            style={{
-              background: darkMode ? "rgba(239,68,68,0.12)" : "rgba(239,68,68,0.08)",
-              color: "#dc2626",
-            }}
-          >
-            <LogOut className="w-4 h-4" />
-            Log out
-          </button>
+          <div className="flex items-center gap-3 px-3 py-2">
+            <span
+              className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0"
+              style={{ background: "rgba(242,181,68,0.18)", color: "#f2b544" }}
+              aria-hidden="true"
+            >
+              {(displayName || "?").trim().charAt(0).toUpperCase()}
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-semibold truncate">{displayName}</p>
+              <p className="text-[10px]" style={{ color: "#9db3cf" }}>
+                {isGuestMode ? "Guest" : canManageUsers ? "Administrator" : "Staff"}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowLogoutModal(true)}
+              className="p-2 rounded-lg hover:bg-white/10 transition-colors"
+              aria-label="Log out"
+              title="Log out"
+            >
+              <LogOut className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </aside>
 
       {/* Main column */}
-      <div className="flex-1 min-w-0 flex flex-col pb-[4.5rem] lg:pb-0">
-        <header
-          className="shrink-0 flex items-center gap-3 px-4 py-3 lg:px-6 border-b"
-          style={{ background: surface, borderColor: line }}
-        >
+      <div className="flex-1 min-w-0 flex flex-col gap-3">
+        <header className="shrink-0 ds-topbar flex items-center gap-3 px-3 py-2.5 mx-3 mt-3 lg:mx-0 lg:mt-0 rounded-2xl">
           <div className="lg:hidden flex items-center gap-2 shrink-0 min-w-0">
-            <div
-              className="w-9 h-9 rounded-lg flex items-center justify-center p-1 shrink-0"
-              style={{ background: "#fff", border: "1px solid rgba(0,74,152,0.12)" }}
-            >
-              <img src={isStarbooks ? starbooksLogo : cestLogo} alt="" className="w-full h-full object-contain" />
+            <div className="w-9 h-9 rounded-xl flex items-center justify-center p-1 shrink-0 bg-white border border-slate-200">
+              <img src={logo} alt="" className="w-full h-full object-contain" />
             </div>
-            <span className="text-sm font-bold truncate" style={{ color: ink }}>
-              {isStarbooks ? "STARBOOKS" : "CEST 2.0"}
+            <span className="text-sm font-extrabold truncate" style={{ color: ink, fontFamily: "var(--font-display)" }}>
+              {systemName}
             </span>
           </div>
           <div className="flex-1 min-w-0">
@@ -294,13 +277,18 @@ export function AppShell({
             type="button"
             onClick={() => setShowLogoutModal(true)}
             className="lg:hidden p-2.5 rounded-xl shrink-0"
-            style={{ background: darkMode ? "rgba(239,68,68,0.12)" : "rgba(239,68,68,0.08)", color: "#dc2626" }}
+            style={{ background: darkMode ? "rgba(239,68,68,0.14)" : "rgba(220,38,38,0.08)", color: darkMode ? "#fca5a5" : "#b91c1c" }}
+            aria-label="Log out"
           >
-            <LogOut className="w-4 h-4" />
+            <LogOut className="w-4 h-4" aria-hidden="true" />
           </button>
         </header>
 
-        <main className="flex-1 min-h-0 overflow-auto overflow-x-hidden px-4 py-4 sm:px-6 lg:px-8 lg:py-6 scrollbar-thin">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex-1 min-h-0 overflow-auto overflow-x-hidden px-3 sm:px-4 lg:px-1 pb-28 lg:pb-2 scrollbar-thin outline-none"
+        >
           {showWorkspaceStrip && (
             <WorkspaceStrip activePage={activePage} darkMode={darkMode} isStarbooks={isStarbooks} />
           )}
@@ -309,38 +297,120 @@ export function AppShell({
         </main>
       </div>
 
-      {/* Mobile bottom nav */}
+      {/* Mobile floating dock */}
       <nav
-        className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t px-1 py-1.5"
-        style={{ background: surface, borderColor: line }}
+        className="lg:hidden fixed bottom-3 inset-x-3 z-40 rounded-[1.5rem] ds-dock px-2 py-1.5"
+        aria-label="Primary"
+        style={{ paddingBottom: "max(0.375rem, env(safe-area-inset-bottom))" }}
       >
-        <div className="flex items-center justify-around max-w-lg mx-auto">
-          {mobileItems.slice(0, 5).map((item) => {
+        <div className="flex items-center justify-around max-w-lg mx-auto gap-1">
+          {dockItems.map((item) => {
             const Icon = item.icon;
-            const active = activePage === item.id;
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => go(item)}
-                className="flex-1 flex flex-col items-center gap-0.5 py-1 rounded-lg min-w-0"
-                style={{ color: active ? "#004A98" : muted }}
+                aria-current={activePage === item.id ? "page" : undefined}
+                className="ds-dock-item"
               >
-                <span
-                  className="p-1.5 rounded-lg"
-                  style={{
-                    background: active ? "linear-gradient(135deg,#004A98,#0066CC)" : "transparent",
-                    color: active ? "#fff" : "inherit",
-                  }}
-                >
-                  <Icon className="w-[17px] h-[17px]" strokeWidth={2.25} />
-                </span>
-                <span className="text-[8px] font-bold truncate w-full text-center">{item.label}</span>
+                <Icon className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+                <span className="truncate w-full text-center">{item.label}</span>
               </button>
             );
           })}
+          {needsMore && (
+            <button
+              type="button"
+              onClick={() => setShowMore(true)}
+              aria-current={moreActive ? "page" : undefined}
+              aria-haspopup="dialog"
+              className="ds-dock-item"
+            >
+              <Grid2x2 className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
+              <span>More</span>
+            </button>
+          )}
         </div>
       </nav>
+
+      {/* Mobile "More" sheet */}
+      {showMore && (
+        <div className="lg:hidden fixed inset-0 z-50 flex items-end" role="dialog" aria-modal="true" aria-label="All sections">
+          <button
+            type="button"
+            className="absolute inset-0 w-full h-full ds-fade"
+            style={{ background: "rgba(3,12,28,0.55)" }}
+            onClick={() => setShowMore(false)}
+            aria-label="Close menu"
+          />
+          <div
+            className="relative w-full rounded-t-[1.75rem] p-5 ds-rise"
+            style={{
+              background: darkMode ? "#0d1a2e" : "#ffffff",
+              paddingBottom: "max(1.25rem, env(safe-area-inset-bottom))",
+            }}
+          >
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-lg font-extrabold" style={{ color: ink }}>
+                Navigate
+              </h2>
+              <button
+                type="button"
+                onClick={() => setShowMore(false)}
+                className="p-2 rounded-xl"
+                style={{ color: muted, background: darkMode ? "rgba(148,163,184,0.12)" : "#f1f5f9" }}
+                aria-label="Close"
+              >
+                <X className="w-5 h-5" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="space-y-4 max-h-[60dvh] overflow-y-auto">
+              {navGroups.map((group) => (
+                <div key={group.group}>
+                  <p className="ds-eyebrow mb-2" style={{ color: muted }}>
+                    {group.group}
+                  </p>
+                  <div className="grid grid-cols-3 gap-2">
+                    {group.items.map((item) => {
+                      const Icon = item.icon;
+                      const active = activePage === item.id;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => go(item)}
+                          aria-current={active ? "page" : undefined}
+                          className="flex flex-col items-center gap-2 py-3 px-2 rounded-2xl text-xs font-semibold"
+                          style={{
+                            background: active ? "linear-gradient(135deg,#004A98,#0a63c4)" : darkMode ? "#12233b" : "#f3f6fb",
+                            color: active ? "#fff" : ink,
+                          }}
+                        >
+                          <Icon className="w-5 h-5" aria-hidden="true" />
+                          <span className="text-center leading-tight">{item.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+              <button
+                type="button"
+                onClick={() => {
+                  setShowMore(false);
+                  setShowSwitchModal(true);
+                }}
+                className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl text-sm font-semibold"
+                style={{ background: darkMode ? "#12233b" : "#f3f6fb", color: ink }}
+              >
+                <ArrowLeftRight className="w-4 h-4" aria-hidden="true" />
+                {isStarbooks ? "Switch to CEST" : "Switch to STARBOOKS"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <ConfirmModal
         isOpen={showLogoutModal}

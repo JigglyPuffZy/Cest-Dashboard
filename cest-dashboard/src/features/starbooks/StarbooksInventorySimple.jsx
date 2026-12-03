@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
-import { Package, MapPin, Plus, Eye, Edit, Trash2, CheckCircle, AlertCircle, Clock, Download, X, Mail, Phone, User, Calendar, Building } from "lucide-react";
+import { Package, MapPin, Plus, Eye, Edit, Trash2, CheckCircle, AlertCircle, Clock, X, Mail, Phone, User, Building } from "lucide-react";
 import { supabase } from "../../shared/services/supabaseClient";
 import { Modal, ModalPanel } from "../../components/ui/Modal";
 import { FilterBar, FilterSelect } from "../../components/ui/FilterBar";
@@ -62,8 +62,7 @@ export const StarbooksInventorySimple = ({ darkMode, readOnly = false }) => {
         .eq('id', selectedUnit.id);
       
       if (error) throw error;
-      
-      
+
       setUnits(units.map(u => u.id === selectedUnit.id ? { ...u, ...editForm } : u));
       setSelectedUnit({ ...selectedUnit, ...editForm });
       setIsEditing(false);
@@ -82,8 +81,7 @@ export const StarbooksInventorySimple = ({ darkMode, readOnly = false }) => {
         .eq('id', selectedUnit.id);
       
       if (error) throw error;
-      
-      
+
       setUnits(units.filter(u => u.id !== selectedUnit.id));
       setSelectedUnit(null);
       setShowDeleteConfirm(false);
@@ -94,7 +92,6 @@ export const StarbooksInventorySimple = ({ darkMode, readOnly = false }) => {
     }
   };
 
-  
   const filteredUnits = units.filter(unit => {
     const matchesSearch = !searchQuery || 
       (unit.institution_name || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -111,21 +108,17 @@ export const StarbooksInventorySimple = ({ darkMode, readOnly = false }) => {
     return matchesSearch && matchesStatus && matchesYear;
   });
 
-  
   const availableYears = [...new Set(units.map(u => u.deployment_year).filter(Boolean))].sort((a, b) => b - a);
 
-  
   const totalPages = Math.ceil(filteredUnits.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
   const paginatedUnits = filteredUnits.slice(startIndex, endIndex);
 
-  
   useEffect(() => {
     setCurrentPage(1);
   }, [searchQuery, statusFilter, yearFilter]);
 
-  
   const stats = useMemo(() => ({
     total: units.length,
     functional: units.filter(u => (u.status || '').toLowerCase() === 'functional').length,
@@ -133,25 +126,23 @@ export const StarbooksInventorySimple = ({ darkMode, readOnly = false }) => {
     maintenance: units.filter(u => (u.status || '').toLowerCase().includes('maintenance')).length,
   }), [units]);
 
-  
   const getStatusColor = (status) => {
     const s = (status || '').toLowerCase();
-    if (s === 'functional') return { bg: '#3b82f6', text: '#ffffff' };
+    if (s === 'functional') return { bg: '#1f6fd1', text: '#ffffff' };
     if (s.includes('non')) return { bg: '#ef4444', text: '#ffffff' };
     if (s.includes('maintenance')) return { bg: '#f59e0b', text: '#ffffff' };
-    if (s.includes('inactive')) return { bg: '#6b7280', text: '#ffffff' };
-    return { bg: '#3b82f6', text: '#ffffff' };
+    if (s.includes('inactive')) return { bg: '#5b6b82', text: '#ffffff' };
+    return { bg: '#1f6fd1', text: '#ffffff' };
   };
 
-  
   const theme = useMemo(() => ({
-    cardBg: darkMode ? 'rgba(30, 41, 59, 0.95)' : 'rgba(255, 255, 255, 0.98)',
+    cardBg: darkMode ? 'rgba(18, 35, 59, 0.95)' : 'rgba(255, 255, 255, 0.98)',
     borderColor: darkMode ? 'rgba(148, 163, 184, 0.1)' : 'rgba(226, 232, 240, 0.8)',
-    textPrimary: darkMode ? '#f8fafc' : '#0f172a',
+    textPrimary: darkMode ? '#f1f5f9' : '#0b1b33',
     textSecondary: darkMode ? '#94a3b8' : '#475569',
     hoverBg: darkMode ? 'rgba(51, 65, 85, 0.8)' : 'rgba(241, 245, 249, 0.9)',
-    inputBg: darkMode ? 'rgba(15, 23, 42, 0.95)' : 'rgba(248, 250, 252, 0.98)',
-    sectionBg: darkMode ? 'rgba(15, 23, 42, 0.95)' : 'rgba(241, 245, 249, 0.95)',
+    inputBg: darkMode ? 'rgba(11, 27, 51, 0.95)' : 'rgba(248, 250, 252, 0.98)',
+    sectionBg: darkMode ? 'rgba(11, 27, 51, 0.95)' : 'rgba(241, 245, 249, 0.95)',
   }), [darkMode]);
 
   return (
@@ -187,7 +178,7 @@ export const StarbooksInventorySimple = ({ darkMode, readOnly = false }) => {
         }}>
           <div className="flex items-center gap-3">
             <div className="p-3 rounded-lg" style={{ background: 'rgba(59, 130, 246, 0.15)' }}>
-              <Package className="w-6 h-6" style={{ color: '#3b82f6' }} />
+              <Package className="w-6 h-6" style={{ color: '#1f6fd1' }} />
             </div>
             <div>
               <div className="text-2xl font-bold" style={{ color: theme.textPrimary }}>{stats.total}</div>
@@ -321,8 +312,8 @@ export const StarbooksInventorySimple = ({ darkMode, readOnly = false }) => {
                 key={unit.id}
                 className="rounded-xl border transition-all duration-200 cursor-pointer min-w-0 overflow-hidden sm:hover:shadow-md active:scale-[0.99]"
                 style={{
-                  background: darkMode ? "#0f172a" : "#ffffff",
-                  borderColor: darkMode ? "#1e293b" : "#e2e8f0",
+                  background: darkMode ? "#0b1b33" : "#ffffff",
+                  borderColor: darkMode ? "#12233b" : "#dde5f0",
                   borderLeftWidth: "3px",
                   borderLeftColor: statusColors.text,
                 }}
@@ -349,7 +340,7 @@ export const StarbooksInventorySimple = ({ darkMode, readOnly = false }) => {
                         setSelectedUnit(unit);
                       }}
                       className="p-2 rounded-lg transition-colors hover:bg-blue-500/10 shrink-0"
-                      style={{ color: "#3b82f6" }}
+                      style={{ color: "#1f6fd1" }}
                       aria-label="View details"
                     >
                       <Eye className="w-4 h-4" />
@@ -358,14 +349,14 @@ export const StarbooksInventorySimple = ({ darkMode, readOnly = false }) => {
                   <h3 className="font-sans text-sm sm:text-base font-semibold leading-snug mb-3 break-words" style={{ color: theme.textPrimary }}>
                     {unit.institution_name || unit.location || "Unnamed Unit"}
                   </h3>
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pt-3 border-t text-xs sm:text-sm" style={{ borderColor: darkMode ? "#1e293b" : "#e2e8f0", color: theme.textSecondary }}>
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pt-3 border-t text-xs sm:text-sm" style={{ borderColor: darkMode ? "#12233b" : "#dde5f0", color: theme.textSecondary }}>
                     <div className="flex items-start gap-2 min-w-0">
                       <MapPin className="w-4 h-4 shrink-0 mt-0.5" />
                       <span className="break-words">
                         {unit.municipality}, {unit.province}
                       </span>
                     </div>
-                    <div className="flex items-center gap-1.5 font-semibold shrink-0 font-mono text-xs" style={{ color: "#3b82f6" }}>
+                    <div className="flex items-center gap-1.5 font-semibold shrink-0 font-mono text-xs" style={{ color: "#1f6fd1" }}>
                       <Package className="w-3.5 h-3.5" />
                       <span>{unit.unit_code}</span>
                     </div>
@@ -395,7 +386,7 @@ export const StarbooksInventorySimple = ({ darkMode, readOnly = false }) => {
           <ModalPanel maxWidth="max-w-3xl" className="rounded-3xl">
           <div
             style={{
-              background: darkMode ? 'rgba(30, 41, 59, 0.95)' : 'rgba(255, 255, 255, 0.95)',
+              background: darkMode ? 'rgba(18, 35, 59, 0.95)' : 'rgba(255, 255, 255, 0.95)',
               boxShadow: darkMode 
                 ? '0 25px 50px -12px rgba(0, 0, 0, 0.5)' 
                 : '0 25px 50px -12px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05)',
@@ -405,7 +396,7 @@ export const StarbooksInventorySimple = ({ darkMode, readOnly = false }) => {
           >
             {}
             <div className="sticky top-0 p-8 border-b" style={{ 
-              background: darkMode ? 'rgba(15, 23, 42, 0.9)' : 'rgba(255, 255, 255, 0.95)',
+              background: darkMode ? 'rgba(11, 27, 51, 0.9)' : 'rgba(255, 255, 255, 0.95)',
               WebkitborderColor: theme.borderColor,
               boxShadow: darkMode 
                 ? 'none' 
@@ -414,7 +405,7 @@ export const StarbooksInventorySimple = ({ darkMode, readOnly = false }) => {
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-4 flex-1">
                   <div className="p-3 rounded-xl" style={{ background: 'rgba(59, 130, 246, 0.15)' }}>
-                    <Package className="w-8 h-8" style={{ color: '#3b82f6' }} />
+                    <Package className="w-8 h-8" style={{ color: '#1f6fd1' }} />
                   </div>
                   <div className="flex-1">
                     <h2 className="text-2xl font-bold mb-1" style={{ color: theme.textPrimary }}>
@@ -434,7 +425,7 @@ export const StarbooksInventorySimple = ({ darkMode, readOnly = false }) => {
                         className="p-2.5 rounded-xl transition-all hover:scale-110"
                         style={{
                           background: 'rgba(59, 130, 246, 0.1)',
-                          color: '#3b82f6'
+                          color: '#1f6fd1'
                         }}
                         title="Edit Unit"
                       >
@@ -458,7 +449,7 @@ export const StarbooksInventorySimple = ({ darkMode, readOnly = false }) => {
                         onClick={handleSaveEdit}
                         className="px-4 py-2 rounded-xl font-semibold transition-all hover:scale-105"
                         style={{
-                          background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
+                          background: 'linear-gradient(135deg, #1f6fd1 0%, #2563eb 100%)',
                           color: '#ffffff'
                         }}
                       >
@@ -515,7 +506,7 @@ export const StarbooksInventorySimple = ({ darkMode, readOnly = false }) => {
               {}
               <div className="space-y-4">
                 <h3 className="text-lg font-bold flex items-center gap-2" style={{ color: theme.textPrimary }}>
-                  <MapPin className="w-5 h-5" style={{ color: '#3b82f6' }} />
+                  <MapPin className="w-5 h-5" style={{ color: '#1f6fd1' }} />
                   Location Information
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -545,7 +536,7 @@ export const StarbooksInventorySimple = ({ darkMode, readOnly = false }) => {
               {}
               <div className="space-y-4">
                 <h3 className="text-lg font-bold flex items-center gap-2" style={{ color: theme.textPrimary }}>
-                  <User className="w-5 h-5" style={{ color: '#3b82f6' }} />
+                  <User className="w-5 h-5" style={{ color: '#1f6fd1' }} />
                   Contact Information
                 </h3>
                 {isEditing ? (
@@ -638,7 +629,7 @@ export const StarbooksInventorySimple = ({ darkMode, readOnly = false }) => {
                         : '0 1px 2px rgba(0, 0, 0, 0.05)'
                     }}>
                       <div className="p-2 rounded-lg" style={{ background: 'rgba(59, 130, 246, 0.15)' }}>
-                        <Mail className="w-5 h-5" style={{ color: '#3b82f6' }} />
+                        <Mail className="w-5 h-5" style={{ color: '#1f6fd1' }} />
                       </div>
                       <div className="flex-1">
                         <p className="text-xs font-bold uppercase" style={{ color: theme.textSecondary }}>Email Address</p>
@@ -655,7 +646,7 @@ export const StarbooksInventorySimple = ({ darkMode, readOnly = false }) => {
                         : '0 1px 2px rgba(0, 0, 0, 0.05)'
                     }}>
                       <div className="p-2 rounded-lg" style={{ background: 'rgba(59, 130, 246, 0.15)' }}>
-                        <Phone className="w-5 h-5" style={{ color: '#3b82f6' }} />
+                        <Phone className="w-5 h-5" style={{ color: '#1f6fd1' }} />
                       </div>
                       <div className="flex-1">
                         <p className="text-xs font-bold uppercase" style={{ color: theme.textSecondary }}>Contact Number</p>
@@ -791,7 +782,7 @@ export const StarbooksInventorySimple = ({ darkMode, readOnly = false }) => {
           <div
             className="p-8 rounded-2xl"
             style={{
-              background: darkMode ? 'rgba(30, 41, 59, 0.95)' : 'rgba(255, 255, 255, 0.95)',
+              background: darkMode ? 'rgba(18, 35, 59, 0.95)' : 'rgba(255, 255, 255, 0.95)',
               boxShadow: darkMode 
                 ? '0 25px 50px -12px rgba(0, 0, 0, 0.5)' 
                 : '0 25px 50px -12px rgba(0, 0, 0, 0.15)',

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Plus, FileText, Package, TrendingUp, MapPin, Building2, Users, Calendar, X, Search, Filter, Eye, Trash2, Upload } from "lucide-react";
+import { Plus, FileText, Package, TrendingUp, MapPin, Building2, Users, X, Search, Eye, Trash2, Upload } from "lucide-react";
 import { BulkImportModal } from "../../components/ui/BulkImportModal";
 import { SavedFiltersBar } from "../../components/ui/SavedFiltersBar";
 import { useSavedFilters } from "../../shared/hooks/useSavedFilters";
@@ -31,7 +31,6 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
   const setFilterProvince = (value) => setFilters({ filterProvince: value });
   const [confirmDelete, setConfirmDelete] = useState(null); 
 
-  
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-full">
@@ -41,10 +40,10 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
           }}>
             <FileText className="w-8 h-8" style={{ color: '#004A98' }} />
           </div>
-          <h3 className="text-lg font-semibold mb-2" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+          <h3 className="text-lg font-semibold mb-2" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
             Loading Data...
           </h3>
-          <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+          <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
             Please wait while we fetch your projects and equipment
           </p>
         </div>
@@ -52,7 +51,6 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
     );
   }
 
-  
   const transformedProjects = transformProjects(projects || []);
   const transformedEquipment = transformEquipmentList(equipment || []);
 
@@ -65,13 +63,11 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
     setShowDetailModal(true);
   };
 
-  
   const getProvinceFromMunicipality = (municipality) => {
     
     const municipalityName = typeof municipality === 'string' ? municipality : municipality?.name;
     if (!municipalityName) return 'Cagayan';
-    
-    
+
     const provinceMapping = {
       
       'Abulug': 'Cagayan', 'Alcala': 'Cagayan', 'Allacapan': 'Cagayan', 'Amulung': 'Cagayan', 
@@ -82,8 +78,7 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
       'Rizal': 'Cagayan', 'Sanchez-Mira': 'Cagayan', 'Santa Ana': 'Cagayan', 'Santa Praxedes': 'Cagayan', 
       'Santa Teresita': 'Cagayan', 'Santo Niño': 'Cagayan', 'Solana': 'Cagayan', 'Tuao': 'Cagayan', 
       'Tuguegarao City': 'Cagayan',
-      
-      
+
       'Alicia': 'Isabela', 'Angadanan': 'Isabela', 'Aurora': 'Isabela', 'Benito Soliven': 'Isabela', 
       'Burgos': 'Isabela', 'Cabagan': 'Isabela', 'Cabatuan': 'Isabela', 'City of Cauayan': 'Isabela', 
       'Cordon': 'Isabela', 'Delfin Albano': 'Isabela', 'Dinapigue': 'Isabela', 'Divilacan': 'Isabela', 
@@ -94,19 +89,15 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
       'San Isidro': 'Isabela', 'San Manuel': 'Isabela', 'San Mariano': 'Isabela', 'San Mateo': 'Isabela', 
       'San Pablo': 'Isabela', 'Santa Maria': 'Isabela', 'City of Santiago': 'Isabela', 'Santo Tomas': 'Isabela', 
       'Tumauini': 'Isabela',
-      
-      
-      
+
     };
     
     return provinceMapping[municipalityName] || 'Cagayan'; 
   };
 
-  
   const createCombinedGroups = () => {
     const groups = [];
-    
-    
+
     const filteredProjectsForCombined = transformedProjects.filter(p => {
       if (!p) return false;
       const matchesSearch = !searchTerm || 
@@ -115,15 +106,13 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
         (p.municipality && p.municipality.toLowerCase().includes(searchTerm.toLowerCase())) ||
         (p.community && p.community.toLowerCase().includes(searchTerm.toLowerCase()));
       const matchesStatus = filterStatus === 'All' || p.status === filterStatus;
-      
-      
+
       let itemProvince = p.province || getProvinceFromMunicipality(p.municipality);
       const matchesProvince = filterProvince === 'All' || itemProvince === filterProvince;
       
       return matchesSearch && matchesStatus && matchesProvince;
     });
-    
-    
+
     filteredProjectsForCombined.forEach((project, projectIndex) => {
       const projectEquipment = transformedEquipment.filter(eq => {
         
@@ -143,8 +132,7 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
         );
         
         if (!isLinkedToProject) return false;
-        
-        
+
         const matchesSearch = !searchTerm || 
           (eq.equipmentName && eq.equipmentName.toLowerCase().includes(searchTerm.toLowerCase())) ||
           (eq.equipment_name && eq.equipment_name.toLowerCase().includes(searchTerm.toLowerCase())) ||
@@ -167,7 +155,6 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
 
   const combinedGroups = createCombinedGroups();
 
-  
   const totalProjects = transformedProjects.length;
   const totalEquipment = transformedEquipment.length;
   const uniqueCommunities = new Set(transformedProjects.map(p => p.community)).size;
@@ -177,7 +164,6 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
   ]).size;
   const totalBudget = transformedProjects.reduce((sum, p) => sum + (parseFloat(p.amountFunded) || 0), 0);
 
-  
   const filteredProjects = transformedProjects.filter(p => {
     if (!p) return false;
     const matchesSearch = !searchTerm || 
@@ -186,8 +172,7 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
       (p.municipality && p.municipality.toLowerCase().includes(searchTerm.toLowerCase())) ||
       (p.community && p.community.toLowerCase().includes(searchTerm.toLowerCase()));
     const matchesStatus = filterStatus === 'All' || p.status === filterStatus;
-    
-    
+
     let itemProvince = p.province || getProvinceFromMunicipality(p.municipality);
     const matchesProvince = filterProvince === 'All' || itemProvince === filterProvince;
     
@@ -201,8 +186,7 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
       (e.equipment_name && e.equipment_name.toLowerCase().includes(searchTerm.toLowerCase())) ||
       (e.municipality && e.municipality.toLowerCase().includes(searchTerm.toLowerCase())) ||
       (e.community && e.community.toLowerCase().includes(searchTerm.toLowerCase()));
-    
-    
+
     let itemProvince = e.province || getProvinceFromMunicipality(e.municipality);
     const matchesProvince = filterProvince === 'All' || itemProvince === filterProvince;
     
@@ -221,8 +205,8 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
 
   const cardStyle = {
     background: darkMode 
-      ? 'linear-gradient(145deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%)'
-      : 'linear-gradient(145deg, #ffffff 0%, #f8fafc 100%)',
+      ? 'linear-gradient(145deg, rgba(18, 35, 59, 0.95) 0%, rgba(11, 27, 51, 0.98) 100%)'
+      : 'linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%)',
     border: `1px solid ${darkMode ? 'rgba(148, 163, 184, 0.2)' : 'rgba(226, 232, 240, 0.8)'}`,
     boxShadow: darkMode 
       ? '0 20px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1)'
@@ -245,13 +229,13 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
     <div className="w-full min-w-0 space-y-5">
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] gap-4 items-end">
         <div className="border-l-4 pl-4" style={{ borderColor: "#004A98" }}>
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] mb-2" style={{ color: darkMode ? '#64748b' : '#94a3b8' }}>
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] mb-2" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }}>
             Records
           </p>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
             Data Entry
           </h1>
-          <p className="text-sm mt-1" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+          <p className="text-sm mt-1" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
             Manage CEST 2.0 projects and equipment
           </p>
         </div>
@@ -263,8 +247,8 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
                 onClick={() => setShowBulkImport(true)}
                 className="flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold border"
                 style={{
-                  borderColor: darkMode ? "#334155" : "#e2e8f0",
-                  color: darkMode ? "#e2e8f0" : "#0f172a",
+                  borderColor: darkMode ? "#1f3350" : "#dde5f0",
+                  color: darkMode ? "#dde5f0" : "#0b1b33",
                 }}
               >
                 <Upload className="w-4 h-4" />
@@ -318,10 +302,10 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
                   <Icon className="w-4 h-4 sm:w-5 sm:h-5" style={{ color: stat.color }} />
                 </div>
               </div>
-              <p className="text-[11px] sm:text-sm font-medium mb-0.5 sm:mb-1 leading-tight" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+              <p className="text-[11px] sm:text-sm font-medium mb-0.5 sm:mb-1 leading-tight" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                 {stat.label}
               </p>
-              <p className="text-lg sm:text-2xl font-bold truncate" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+              <p className="text-lg sm:text-2xl font-bold truncate" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                 {stat.value}
               </p>
             </div>
@@ -350,9 +334,9 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
                     style={{
                       background: isActive 
                         ? 'linear-gradient(135deg, #004A98 0%, #0066CC 100%)'
-                        : darkMode ? 'rgba(30, 41, 59, 0.5)' : 'rgba(248, 250, 252, 0.5)',
-                      color: isActive ? '#ffffff' : (darkMode ? '#f8fafc' : '#0f172a'),
-                      border: `1px solid ${isActive ? '#004A98' : (darkMode ? '#334155' : '#e2e8f0')}`
+                        : darkMode ? 'rgba(18, 35, 59, 0.5)' : 'rgba(248, 250, 252, 0.5)',
+                      color: isActive ? '#ffffff' : (darkMode ? '#f1f5f9' : '#0b1b33'),
+                      border: `1px solid ${isActive ? '#004A98' : (darkMode ? '#1f3350' : '#dde5f0')}`
                     }}
                   >
                     <Icon className="w-5 h-5" />
@@ -372,10 +356,10 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
             {activeView === 'combined' && (
               <div>
                 <div className="mb-4 sm:mb-5">
-                  <h2 className="text-lg sm:text-xl font-bold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                  <h2 className="text-lg sm:text-xl font-bold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                     Projects & Equipment
                   </h2>
-                  <p className="text-xs sm:text-sm mt-1" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                  <p className="text-xs sm:text-sm mt-1" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                     {combinedGroups.length} group{combinedGroups.length !== 1 ? 's' : ''} · projects with linked equipment
                   </p>
                 </div>
@@ -428,7 +412,7 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
                         <div className="sm:ml-4 p-3 rounded-lg text-center text-xs" style={{
                           background: darkMode ? 'rgba(107, 114, 128, 0.08)' : 'rgba(107, 114, 128, 0.04)',
                           border: `1px dashed ${darkMode ? '#475569' : '#cbd5e1'}`,
-                          color: darkMode ? '#94a3b8' : '#64748b',
+                          color: darkMode ? '#94a3b8' : '#5b6b82',
                         }}>
                           No equipment linked to this project
                         </div>
@@ -443,18 +427,18 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
                         background: darkMode ? 'rgba(156, 163, 175, 0.1)' : 'rgba(156, 163, 175, 0.05)'
                       }}>
                         {searchTerm || filterStatus !== 'All' || filterProvince !== 'All' ? (
-                          <Search className="w-8 h-8" style={{ color: darkMode ? '#9ca3af' : '#6b7280' }} />
+                          <Search className="w-8 h-8" style={{ color: darkMode ? '#9ca3af' : '#5b6b82' }} />
                         ) : (
-                          <FileText className="w-8 h-8" style={{ color: darkMode ? '#9ca3af' : '#6b7280' }} />
+                          <FileText className="w-8 h-8" style={{ color: darkMode ? '#9ca3af' : '#5b6b82' }} />
                         )}
                       </div>
-                      <h3 className="text-lg font-semibold mb-2" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                      <h3 className="text-lg font-semibold mb-2" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                         {searchTerm || filterStatus !== 'All' || filterProvince !== 'All' ? 
                           'No results found' : 
                           'No projects or equipment yet'
                         }
                       </h3>
-                      <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                      <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                         {searchTerm || filterStatus !== 'All' || filterProvince !== 'All' ? 
                           'Try adjusting your search or filter criteria' : 
                           'No records available to display'
@@ -470,10 +454,10 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
               <div>
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4 sm:mb-5">
                   <div className="min-w-0">
-                    <h2 className="text-lg sm:text-xl font-bold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                    <h2 className="text-lg sm:text-xl font-bold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                       Database Overview
                     </h2>
-                    <p className="text-xs sm:text-sm mt-1" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                    <p className="text-xs sm:text-sm mt-1" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                       {filteredProjects.length} projects · {filteredEquipment.length} equipment · {totalProjects + totalEquipment} total records
                     </p>
                   </div>
@@ -495,10 +479,10 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
                     }}>
                       <FileText className="w-8 h-8 sm:w-12 sm:h-12 text-white" />
                     </div>
-                    <h3 className="text-lg sm:text-xl font-bold mb-2" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                    <h3 className="text-lg sm:text-xl font-bold mb-2" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                       No Data Available
                     </h3>
-                    <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                    <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                       There are no records to display at this time
                     </p>
                   </div>
@@ -517,7 +501,7 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
 
                     {filteredProjects.length > 0 && (
                       <div>
-                        <h3 className="text-sm sm:text-base font-bold mb-3 flex items-center gap-2" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                        <h3 className="text-sm sm:text-base font-bold mb-3 flex items-center gap-2" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                           <FileText className="w-4 h-4 sm:w-5 sm:h-5" style={{ color: '#004A98' }} />
                           Projects ({filteredProjects.length})
                         </h3>
@@ -541,7 +525,7 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
 
                     {filteredEquipment.length > 0 && (
                       <div>
-                        <h3 className="text-sm sm:text-base font-bold mb-3 flex items-center gap-2" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                        <h3 className="text-sm sm:text-base font-bold mb-3 flex items-center gap-2" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                           <Package className="w-4 h-4 sm:w-5 sm:h-5" style={{ color: '#10b981' }} />
                           Equipment ({filteredEquipment.length})
                         </h3>
@@ -566,12 +550,12 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
                         <div className="w-16 h-16 mx-auto mb-4 rounded-xl flex items-center justify-center" style={{
                           background: darkMode ? 'rgba(156, 163, 175, 0.1)' : 'rgba(156, 163, 175, 0.05)'
                         }}>
-                          <Search className="w-8 h-8" style={{ color: darkMode ? '#9ca3af' : '#6b7280' }} />
+                          <Search className="w-8 h-8" style={{ color: darkMode ? '#9ca3af' : '#5b6b82' }} />
                         </div>
-                        <h3 className="text-lg font-semibold mb-2" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                        <h3 className="text-lg font-semibold mb-2" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                           No results found
                         </h3>
-                        <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                        <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                           Try adjusting your search or filter criteria
                         </p>
                       </div>
@@ -585,10 +569,10 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
             {activeView === 'projects' && (
               <div>
                 <div className="mb-4 sm:mb-5">
-                  <h2 className="text-lg sm:text-xl font-bold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                  <h2 className="text-lg sm:text-xl font-bold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                     Projects ({filteredProjects.length})
                   </h2>
-                  <p className="text-xs sm:text-sm mt-1" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                  <p className="text-xs sm:text-sm mt-1" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                     Manage all CEST 2.0 project records
                   </p>
                 </div>
@@ -622,11 +606,11 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
                   </div>
                 ) : (
                   <div className="text-center py-12">
-                    <FileText className="w-16 h-16 mx-auto mb-4" style={{ color: darkMode ? '#64748b' : '#9ca3af' }} />
-                    <h3 className="text-lg font-semibold mb-2" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                    <FileText className="w-16 h-16 mx-auto mb-4" style={{ color: darkMode ? '#5b6b82' : '#9ca3af' }} />
+                    <h3 className="text-lg font-semibold mb-2" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                       No projects found
                     </h3>
-                    <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                    <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                       {searchTerm || filterStatus !== 'All' ? 'Try adjusting your search or filter' : 'No project records available'}
                     </p>
                   </div>
@@ -638,10 +622,10 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
             {activeView === 'equipment' && (
               <div>
                 <div className="mb-4 sm:mb-5">
-                  <h2 className="text-lg sm:text-xl font-bold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                  <h2 className="text-lg sm:text-xl font-bold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                     Equipment ({filteredEquipment.length})
                   </h2>
-                  <p className="text-xs sm:text-sm mt-1" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                  <p className="text-xs sm:text-sm mt-1" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                     Manage all equipment inventory
                   </p>
                 </div>
@@ -674,11 +658,11 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
                   </div>
                 ) : (
                   <div className="text-center py-12">
-                    <Package className="w-16 h-16 mx-auto mb-4" style={{ color: darkMode ? '#64748b' : '#9ca3af' }} />
-                    <h3 className="text-lg font-semibold mb-2" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                    <Package className="w-16 h-16 mx-auto mb-4" style={{ color: darkMode ? '#5b6b82' : '#9ca3af' }} />
+                    <h3 className="text-lg font-semibold mb-2" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                       No equipment found
                     </h3>
-                    <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                    <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                       {searchTerm ? 'Try adjusting your search' : 'No equipment records available'}
                     </p>
                   </div>
@@ -692,25 +676,25 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
         <Modal onClose={() => setConfirmDelete(null)}>
           <ModalPanel maxWidth="max-w-sm">
           <div className="rounded-2xl p-6 shadow-2xl" style={{
-            background: darkMode ? '#1e293b' : '#ffffff',
-            border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}`
+            background: darkMode ? '#12233b' : '#ffffff',
+            border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}`
           }}>
             <div className="flex items-center gap-3 mb-4">
               <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ background: 'rgba(239,68,68,0.1)' }}>
                 <Trash2 className="w-6 h-6" style={{ color: '#ef4444' }} />
               </div>
               <div>
-                <h3 className="font-bold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>Move to Archive?</h3>
-                <p className="text-xs" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>This can be restored from the Archive page</p>
+                <h3 className="font-bold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>Move to Archive?</h3>
+                <p className="text-xs" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>This can be restored from the Archive page</p>
               </div>
             </div>
-            <p className="text-sm mb-6 p-3 rounded-xl" style={{ background: darkMode ? '#0f172a' : '#f8fafc', color: darkMode ? '#94a3b8' : '#64748b' }}>
+            <p className="text-sm mb-6 p-3 rounded-xl" style={{ background: darkMode ? '#0b1b33' : '#f1f5f9', color: darkMode ? '#94a3b8' : '#5b6b82' }}>
               "{safeDisplayName(confirmDelete.item)}"
             </p>
             <div className="flex gap-3">
               <button onClick={() => setConfirmDelete(null)}
                 className="flex-1 py-2.5 rounded-xl font-semibold text-sm transition-all hover:scale-105"
-                style={{ background: darkMode ? '#334155' : '#f1f5f9', color: darkMode ? '#94a3b8' : '#64748b' }}>
+                style={{ background: darkMode ? '#1f3350' : '#f1f5f9', color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                 Cancel
               </button>
               <button
@@ -776,8 +760,8 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
             <div
               style={{
                 background: darkMode 
-                  ? 'linear-gradient(145deg, #1e293b 0%, #0f172a 100%)' 
-                  : 'linear-gradient(145deg, #ffffff 0%, #f8fafc 100%)',
+                  ? 'linear-gradient(145deg, #12233b 0%, #0b1b33 100%)' 
+                  : 'linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%)',
                 border: `1px solid ${darkMode ? 'rgba(96, 165, 250, 0.2)' : 'rgba(96, 165, 250, 0.15)'}`,
                 boxShadow: '0 50px 100px -20px rgba(0, 0, 0, 0.8)'
               }}
@@ -786,7 +770,7 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
               {}
               <div className="relative p-8 rounded-t-3xl overflow-hidden"
                 style={{ 
-                  background: 'linear-gradient(135deg, #3B82F6 0%, #2DD4BF 50%, #10B981 100%)',
+                  background: 'linear-gradient(135deg, #1f6fd1 0%, #2DD4BF 50%, #10B981 100%)',
                   boxShadow: 'inset 0 -1px 0 rgba(255, 255, 255, 0.2)'
                 }}>
                 {}
@@ -860,8 +844,8 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
                 {isProject && (
                   <div className="space-y-6">
                     {}
-                    <div className="pb-3 border-b" style={{ borderColor: darkMode ? '#334155' : '#e2e8f0' }}>
-                      <h3 className="text-lg font-bold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                    <div className="pb-3 border-b" style={{ borderColor: darkMode ? '#1f3350' : '#dde5f0' }}>
+                      <h3 className="text-lg font-bold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                         Project Information
                       </h3>
                     </div>
@@ -870,14 +854,14 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
                     <div className="space-y-4">
                       {}
                       <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                        <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                           Year
                         </label>
                         <div className="px-4 py-3 rounded-lg" style={{ 
-                          background: darkMode ? 'rgba(30, 41, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
-                          border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}`
+                          background: darkMode ? 'rgba(18, 35, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
+                          border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}`
                         }}>
-                          <p className="text-base font-semibold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                          <p className="text-base font-semibold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                             {selectedItem.year || 'N/A'}
                           </p>
                         </div>
@@ -885,14 +869,14 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
 
                       {}
                       <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                        <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                           Province
                         </label>
                         <div className="px-4 py-3 rounded-lg" style={{ 
-                          background: darkMode ? 'rgba(30, 41, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
-                          border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}`
+                          background: darkMode ? 'rgba(18, 35, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
+                          border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}`
                         }}>
-                          <p className="text-base font-semibold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                          <p className="text-base font-semibold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                             {province || 'Unknown'}
                           </p>
                         </div>
@@ -900,14 +884,14 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
 
                       {}
                       <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                        <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                           Municipality
                         </label>
                         <div className="px-4 py-3 rounded-lg" style={{ 
-                          background: darkMode ? 'rgba(30, 41, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
-                          border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}`
+                          background: darkMode ? 'rgba(18, 35, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
+                          border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}`
                         }}>
-                          <p className="text-base font-semibold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                          <p className="text-base font-semibold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                             {municipality || 'Unknown'}
                           </p>
                         </div>
@@ -915,14 +899,14 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
 
                       {}
                       <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                        <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                           Community / Beneficiaries
                         </label>
                         <div className="px-4 py-3 rounded-lg" style={{ 
-                          background: darkMode ? 'rgba(30, 41, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
-                          border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}`
+                          background: darkMode ? 'rgba(18, 35, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
+                          border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}`
                         }}>
-                          <p className="text-base font-semibold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                          <p className="text-base font-semibold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                             {selectedItem.community || 'Not specified'}
                           </p>
                         </div>
@@ -931,14 +915,14 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
                       {}
                       {selectedItem.moa && (
                         <div>
-                          <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                          <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                             MOA
                           </label>
                           <div className="px-4 py-3 rounded-lg" style={{ 
-                            background: darkMode ? 'rgba(30, 41, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
-                            border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}`
+                            background: darkMode ? 'rgba(18, 35, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
+                            border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}`
                           }}>
-                            <p className="text-base font-semibold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                            <p className="text-base font-semibold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                               {selectedItem.moa}
                             </p>
                           </div>
@@ -952,8 +936,8 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
                 {isProject && (
                   <div className="space-y-6">
                     {}
-                    <div className="pb-3 border-b" style={{ borderColor: darkMode ? '#334155' : '#e2e8f0' }}>
-                      <h3 className="text-lg font-bold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                    <div className="pb-3 border-b" style={{ borderColor: darkMode ? '#1f3350' : '#dde5f0' }}>
+                      <h3 className="text-lg font-bold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                         Project Status & Partners
                       </h3>
                     </div>
@@ -961,12 +945,12 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
                     <div className="space-y-4">
                       {}
                       <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                        <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                           Status
                         </label>
                         <div className="px-4 py-3 rounded-lg" style={{ 
-                          background: darkMode ? 'rgba(30, 41, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
-                          border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}`
+                          background: darkMode ? 'rgba(18, 35, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
+                          border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}`
                         }}>
                           <span className={`text-sm font-bold px-3 py-1.5 rounded-lg border-2 inline-block ${getStatusColor(selectedItem.status)}`}>
                             {selectedItem.status || 'Unknown'}
@@ -976,37 +960,37 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
 
                       {}
                       <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                        <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                           Partner Agencies
                         </label>
                         <div className="px-4 py-3 rounded-lg" style={{ 
-                          background: darkMode ? 'rgba(30, 41, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
-                          border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}`
+                          background: darkMode ? 'rgba(18, 35, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
+                          border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}`
                         }}>
                           <div className="flex flex-wrap gap-2">
                             {selectedItem.has_lgu && (
                               <span className="px-3 py-1.5 rounded-lg text-xs font-bold" style={{ 
                                 background: 'rgba(59, 130, 246, 0.15)', 
-                                color: '#3B82F6',
+                                color: '#1f6fd1',
                                 border: '1px solid rgba(59, 130, 246, 0.3)'
                               }}>LGU</span>
                             )}
                             {selectedItem.has_pnp && (
                               <span className="px-3 py-1.5 rounded-lg text-xs font-bold" style={{ 
                                 background: 'rgba(59, 130, 246, 0.15)', 
-                                color: '#3B82F6',
+                                color: '#1f6fd1',
                                 border: '1px solid rgba(59, 130, 246, 0.3)'
                               }}>PNP</span>
                             )}
                             {selectedItem.has_suc && (
                               <span className="px-3 py-1.5 rounded-lg text-xs font-bold" style={{ 
                                 background: 'rgba(59, 130, 246, 0.15)', 
-                                color: '#3B82F6',
+                                color: '#1f6fd1',
                                 border: '1px solid rgba(59, 130, 246, 0.3)'
                               }}>SUC</span>
                             )}
                             {!selectedItem.has_lgu && !selectedItem.has_pnp && !selectedItem.has_suc && (
-                              <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                              <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                                 No partner data available
                               </p>
                             )}
@@ -1021,8 +1005,8 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
                 {isProject && (
                   <div className="space-y-6">
                     {}
-                    <div className="pb-3 border-b" style={{ borderColor: darkMode ? '#334155' : '#e2e8f0' }}>
-                      <h3 className="text-lg font-bold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                    <div className="pb-3 border-b" style={{ borderColor: darkMode ? '#1f3350' : '#dde5f0' }}>
+                      <h3 className="text-lg font-bold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                         Budget Information
                       </h3>
                     </div>
@@ -1030,12 +1014,12 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
                     <div className="space-y-4">
                       {}
                       <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                        <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                           Amount Funded
                         </label>
                         <div className="px-4 py-3 rounded-lg" style={{ 
-                          background: darkMode ? 'rgba(30, 41, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
-                          border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}`
+                          background: darkMode ? 'rgba(18, 35, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
+                          border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}`
                         }}>
                           <p className="text-2xl font-bold" style={{ color: '#10b981' }}>
                             {(selectedItem.amountFunded || selectedItem.amount_funded) 
@@ -1047,14 +1031,14 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
 
                       {}
                       <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                        <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                           Amount Per Year
                         </label>
                         <div className="px-4 py-3 rounded-lg" style={{ 
-                          background: darkMode ? 'rgba(30, 41, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
-                          border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}`
+                          background: darkMode ? 'rgba(18, 35, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
+                          border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}`
                         }}>
-                          <p className="text-2xl font-bold" style={{ color: '#3B82F6' }}>
+                          <p className="text-2xl font-bold" style={{ color: '#1f6fd1' }}>
                             {(selectedItem.amountPerYear || selectedItem.amount_per_year) 
                               ? fmt(selectedItem.amountPerYear || selectedItem.amount_per_year) 
                               : 'Not Specified'}
@@ -1069,8 +1053,8 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
                 {!isProject && (
                   <div className="space-y-6">
                     {}
-                    <div className="pb-3 border-b" style={{ borderColor: darkMode ? '#334155' : '#e2e8f0' }}>
-                      <h3 className="text-lg font-bold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                    <div className="pb-3 border-b" style={{ borderColor: darkMode ? '#1f3350' : '#dde5f0' }}>
+                      <h3 className="text-lg font-bold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                         Equipment Information
                       </h3>
                     </div>
@@ -1078,12 +1062,12 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
                     <div className="space-y-4">
                       {}
                       <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                        <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                           Total Units
                         </label>
                         <div className="px-4 py-3 rounded-lg" style={{ 
-                          background: darkMode ? 'rgba(30, 41, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
-                          border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}`
+                          background: darkMode ? 'rgba(18, 35, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
+                          border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}`
                         }}>
                           <p className="text-2xl font-bold" style={{ color: '#10b981' }}>
                             {selectedItem.units || 0}
@@ -1093,14 +1077,14 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
 
                       {}
                       <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                        <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                           Units Per Year
                         </label>
                         <div className="px-4 py-3 rounded-lg" style={{ 
-                          background: darkMode ? 'rgba(30, 41, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
-                          border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}`
+                          background: darkMode ? 'rgba(18, 35, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
+                          border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}`
                         }}>
-                          <p className="text-2xl font-bold" style={{ color: '#3B82F6' }}>
+                          <p className="text-2xl font-bold" style={{ color: '#1f6fd1' }}>
                             {selectedItem.units_per_year || selectedItem.unitsPerYear || 'Not Specified'}
                           </p>
                         </div>
@@ -1134,10 +1118,10 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
                             <span 
                               className="px-4 py-2 rounded-2xl text-xs font-bold cursor-help transition-all duration-300 hover:scale-110 hover:shadow-xl relative overflow-hidden group"
                               style={{ 
-                                background: `linear-gradient(135deg, ${COMP_COLORS[componentKey] || '#64748b'}15, ${COMP_COLORS[componentKey] || '#64748b'}25)`, 
-                                color: COMP_COLORS[componentKey] || '#64748b', 
-                                border: `2px solid ${COMP_COLORS[componentKey] || '#64748b'}40`,
-                                boxShadow: `0 4px 15px ${COMP_COLORS[componentKey] || '#64748b'}20`
+                                background: `linear-gradient(135deg, ${COMP_COLORS[componentKey] || '#5b6b82'}15, ${COMP_COLORS[componentKey] || '#5b6b82'}25)`, 
+                                color: COMP_COLORS[componentKey] || '#5b6b82', 
+                                border: `2px solid ${COMP_COLORS[componentKey] || '#5b6b82'}40`,
+                                boxShadow: `0 4px 15px ${COMP_COLORS[componentKey] || '#5b6b82'}20`
                               }}
                             >
                               {}
@@ -1176,8 +1160,8 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
                   if (linkedEquipment.length === 0) return null;
 
                   return (
-                    <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}` }}>
-                      <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: darkMode ? '#64748b' : '#94a3b8' }}>
+                    <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}` }}>
+                      <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }}>
                         Equipment Details <span className="ml-2 px-2 py-0.5 rounded-full text-xs" style={{ background: '#10b98120', color: '#10b981' }}>
                           {linkedEquipment.length} item{linkedEquipment.length !== 1 ? 's' : ''}
                         </span>
@@ -1203,10 +1187,10 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
                                     Equipment #{index + 1}
                                   </span>
                                 </div>
-                                <h5 className="text-sm font-semibold mb-1" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                                <h5 className="text-sm font-semibold mb-1" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                                   {safeEquipmentName(eq) || 'Untitled Equipment'}
                                 </h5>
-                                <div className="flex items-center gap-3 text-xs mb-2" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                                <div className="flex items-center gap-3 text-xs mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                                   <div className="flex items-center gap-1">
                                     <MapPin className="w-3 h-3" />
                                     <span className="font-semibold">{eq.municipality || 'Unknown Location'}</span>
@@ -1225,9 +1209,9 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
                                     <span 
                                       className="text-xs font-medium px-2 py-1 rounded-lg"
                                       style={{
-                                        background: `${COMP_COLORS[eq.component_id] || '#64748b'}20`,
-                                        color: COMP_COLORS[eq.component_id] || '#64748b',
-                                        border: `1px solid ${COMP_COLORS[eq.component_id] || '#64748b'}40`
+                                        background: `${COMP_COLORS[eq.component_id] || '#5b6b82'}20`,
+                                        color: COMP_COLORS[eq.component_id] || '#5b6b82',
+                                        border: `1px solid ${COMP_COLORS[eq.component_id] || '#5b6b82'}40`
                                       }}
                                     >
                                       {String(eq.component_id)?.toUpperCase() || 'N/A'}
@@ -1236,14 +1220,14 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
                                 )}
                               </div>
                               <div className="text-right">
-                                <p className="text-xs font-medium mb-1" style={{ color: darkMode ? '#64748b' : '#94a3b8' }}>
+                                <p className="text-xs font-medium mb-1" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }}>
                                   Total Units
                                 </p>
                                 <p className="text-lg font-bold" style={{ color: '#10b981' }}>
                                   {eq.units || 0}
                                 </p>
                                 {eq.units_per_year && (
-                                  <p className="text-xs mt-1" style={{ color: darkMode ? '#64748b' : '#94a3b8' }}>
+                                  <p className="text-xs mt-1" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }}>
                                     {eq.units_per_year}/year
                                   </p>
                                 )}
@@ -1258,15 +1242,15 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
 
                 {}
                 {isProject && benefTotal > 0 && (
-                  <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}` }}>
-                    <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: darkMode ? '#64748b' : '#94a3b8' }}>
+                  <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}` }}>
+                    <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }}>
                       No. of Beneficiaries <span className="ml-2 px-2 py-0.5 rounded-full text-xs" style={{ background: '#004A9820', color: '#004A98' }}>Total: {benefTotal}</span>
                     </p>
                     <div className="grid grid-cols-3 md:grid-cols-6 gap-3">
                       {[['Male', benef.male], ['Female', benef.female], ['IPs', benef.ips], ['4Ps', benef.fourps], ['PWD', benef.pwd], ['Senior', benef.senior]].map(([label, val]) => (
-                        <div key={label} className="text-center p-2 rounded-xl" style={{ background: darkMode ? '#1e293b' : '#f1f5f9' }}>
-                          <p className="text-lg font-bold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>{val || 0}</p>
-                          <p className="text-xs" style={{ color: darkMode ? '#64748b' : '#94a3b8' }}>{label}</p>
+                        <div key={label} className="text-center p-2 rounded-xl" style={{ background: darkMode ? '#12233b' : '#f1f5f9' }}>
+                          <p className="text-lg font-bold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>{val || 0}</p>
+                          <p className="text-xs" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }}>{label}</p>
                         </div>
                       ))}
                     </div>
@@ -1275,12 +1259,12 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
 
                 {}
                 {isProject && communities.length > 0 && (
-                  <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}` }}>
-                    <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: darkMode ? '#64748b' : '#94a3b8' }}>Community Types</p>
+                  <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}` }}>
+                    <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }}>Community Types</p>
                     <div className="flex flex-wrap gap-2">
                       {communities.map((c, i) => (
                         <span key={i} className="px-3 py-1.5 rounded-xl text-xs font-bold capitalize"
-                          style={{ background: darkMode ? '#334155' : '#e2e8f0', color: darkMode ? '#94a3b8' : '#475569' }}>
+                          style={{ background: darkMode ? '#1f3350' : '#dde5f0', color: darkMode ? '#94a3b8' : '#475569' }}>
                           🏘️ {c}
                         </span>
                       ))}
@@ -1290,13 +1274,13 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
 
                 {}
                 {selectedItem.file_name && selectedItem.file_data && (
-                  <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}` }}>
-                    <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: darkMode ? '#64748b' : '#94a3b8' }}>Attachment</p>
-                    <div className="flex items-center gap-3 p-3 rounded-xl" style={{ background: darkMode ? '#1e293b' : '#f1f5f9' }}>
+                  <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}` }}>
+                    <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }}>Attachment</p>
+                    <div className="flex items-center gap-3 p-3 rounded-xl" style={{ background: darkMode ? '#12233b' : '#f1f5f9' }}>
                       <FileText className="w-8 h-8 flex-shrink-0" style={{ color: '#ef4444' }} />
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-semibold truncate" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>{selectedItem.file_name}</p>
-                        <p className="text-xs" style={{ color: darkMode ? '#64748b' : '#94a3b8' }}>PDF Document</p>
+                        <p className="text-sm font-semibold truncate" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>{selectedItem.file_name}</p>
+                        <p className="text-xs" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }}>PDF Document</p>
                       </div>
                       <button
                         onClick={() => window.open(selectedItem.file_data, '_blank')}
@@ -1313,13 +1297,13 @@ export const DataEntryPage = ({ projects = [], equipment = [], onAddProject, onS
               {}
               <div className="px-6 pb-6 pt-4 flex justify-end gap-3 border-t sticky bottom-0"
                 style={{
-                  borderColor: darkMode ? '#334155' : '#e2e8f0',
-                  background: darkMode ? 'linear-gradient(145deg, #1e293b, #0f172a)' : 'linear-gradient(145deg, #ffffff, #f8fafc)'
+                  borderColor: darkMode ? '#1f3350' : '#dde5f0',
+                  background: darkMode ? 'linear-gradient(145deg, #12233b, #0b1b33)' : 'linear-gradient(145deg, #ffffff, #f1f5f9)'
                 }}>
                 <button
                   onClick={() => setShowDetailModal(false)}
                   className="px-5 py-2.5 rounded-xl text-sm font-bold transition-all hover:scale-105"
-                  style={{ background: darkMode ? '#334155' : '#f1f5f9', color: darkMode ? '#94a3b8' : '#64748b' }}>
+                  style={{ background: darkMode ? '#1f3350' : '#f1f5f9', color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                   Close
                 </button>
                 {!readOnly && (

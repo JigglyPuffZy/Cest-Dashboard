@@ -34,8 +34,8 @@ export const ArchivePage = ({ archivedProjects, onRestore, onPermanentDelete, da
   });
 
   const cardStyle = {
-    background: darkMode ? "#0f172a" : "#ffffff",
-    border: `1px solid ${darkMode ? "#1e293b" : "#e5e7eb"}`,
+    background: darkMode ? "#0b1b33" : "#ffffff",
+    border: `1px solid ${darkMode ? "#12233b" : "#e5e7eb"}`,
     boxShadow: darkMode ? "0 1px 3px rgba(0,0,0,0.5)" : "0 1px 3px rgba(0,0,0,0.05)",
   };
 
@@ -50,7 +50,7 @@ export const ArchivePage = ({ archivedProjects, onRestore, onPermanentDelete, da
         }}
       >
         <AlertTriangle className="w-5 h-5 flex-shrink-0" style={{ color: "#f59e0b" }} />
-        <p className="text-xs" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+        <p className="text-xs" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}>
           Records here can be <strong>restored</strong> back to the database or <strong>permanently deleted</strong>.
           Permanent deletion cannot be undone.
         </p>
@@ -60,7 +60,7 @@ export const ArchivePage = ({ archivedProjects, onRestore, onPermanentDelete, da
         <div className="relative">
           <Search
             className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4"
-            style={{ color: darkMode ? "#94a3b8" : "#64748b" }}
+            style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}
           />
           <input
             value={searchTerm}
@@ -68,13 +68,13 @@ export const ArchivePage = ({ archivedProjects, onRestore, onPermanentDelete, da
             placeholder="Search archived records..."
             className="w-full pl-10 pr-4 py-2.5 rounded-lg text-sm outline-none transition-all"
             style={{
-              background: darkMode ? "#1e293b" : "#f8fafc",
-              color: darkMode ? "#f8fafc" : "#0f172a",
-              border: `1px solid ${darkMode ? "#334155" : "#e2e8f0"}`,
+              background: darkMode ? "#12233b" : "#f1f5f9",
+              color: darkMode ? "#f1f5f9" : "#0b1b33",
+              border: `1px solid ${darkMode ? "#1f3350" : "#dde5f0"}`,
             }}
           />
         </div>
-        <p className="text-xs mt-2" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+        <p className="text-xs mt-2" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}>
           {filtered.length} archived record{filtered.length !== 1 ? "s" : ""}
         </p>
       </div>
@@ -82,10 +82,10 @@ export const ArchivePage = ({ archivedProjects, onRestore, onPermanentDelete, da
       {filtered.length === 0 ? (
         <div className="rounded-3xl p-12 text-center" style={cardStyle}>
           <Archive className="w-16 h-16 mx-auto mb-4" style={{ color: darkMode ? "#475569" : "#cbd5e1" }} />
-          <p className="text-lg font-semibold mb-1" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
+          <p className="text-lg font-semibold mb-1" style={{ color: darkMode ? "#f1f5f9" : "#0b1b33" }}>
             {searchTerm ? "No results found" : "Archive is empty"}
           </p>
-          <p className="text-sm" style={{ color: darkMode ? "#64748b" : "#94a3b8" }}>
+          <p className="text-sm" style={{ color: darkMode ? "#5b6b82" : "#94a3b8" }}>
             {searchTerm ? "Try a different search term" : "Deleted records will appear here"}
           </p>
         </div>
@@ -138,28 +138,28 @@ export const ArchivePage = ({ archivedProjects, onRestore, onPermanentDelete, da
                           <span
                             className="text-xs font-semibold px-2 py-0.5 rounded"
                             style={{
-                              background: darkMode ? "#334155" : "#f1f5f9",
-                              color: darkMode ? "#94a3b8" : "#64748b",
+                              background: darkMode ? "#1f3350" : "#f1f5f9",
+                              color: darkMode ? "#94a3b8" : "#5b6b82",
                             }}
                           >
                             {item.year}
                           </span>
                         )}
                         {archivedDate && (
-                          <span className="text-xs" style={{ color: darkMode ? "#64748b" : "#94a3b8" }}>
+                          <span className="text-xs" style={{ color: darkMode ? "#5b6b82" : "#94a3b8" }}>
                             Archived {new Date(archivedDate).toLocaleDateString()}
                           </span>
                         )}
                       </div>
 
-                      <h3 className="text-sm font-bold mb-1" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
+                      <h3 className="text-sm font-bold mb-1" style={{ color: darkMode ? "#f1f5f9" : "#0b1b33" }}>
                         {title}
                       </h3>
 
                       {muni && (
                         <div
                           className="flex items-center gap-1 text-xs mb-2"
-                          style={{ color: darkMode ? "#94a3b8" : "#64748b" }}
+                          style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}
                         >
                           <MapPin className="w-3 h-3" />
                           <span>
@@ -174,7 +174,7 @@ export const ArchivePage = ({ archivedProjects, onRestore, onPermanentDelete, da
                       )}
 
                       {isEquipment && item.units && (
-                        <p className="text-xs mt-2" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+                        <p className="text-xs mt-2" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}>
                           {item.units} units
                         </p>
                       )}
@@ -228,8 +228,8 @@ export const ArchivePage = ({ archivedProjects, onRestore, onPermanentDelete, da
             <div
               className="rounded-2xl p-6 shadow-2xl"
               style={{
-                background: darkMode ? "#1e293b" : "#ffffff",
-                border: `1px solid ${darkMode ? "#334155" : "#e2e8f0"}`,
+                background: darkMode ? "#12233b" : "#ffffff",
+                border: `1px solid ${darkMode ? "#1f3350" : "#dde5f0"}`,
               }}
             >
               <div className="flex items-center gap-3 mb-4">
@@ -240,10 +240,10 @@ export const ArchivePage = ({ archivedProjects, onRestore, onPermanentDelete, da
                   <AlertTriangle className="w-6 h-6" style={{ color: "#ef4444" }} />
                 </div>
                 <div>
-                  <h3 className="font-bold" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
+                  <h3 className="font-bold" style={{ color: darkMode ? "#f1f5f9" : "#0b1b33" }}>
                     Permanent Delete
                   </h3>
-                  <p className="text-xs" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+                  <p className="text-xs" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}>
                     This cannot be undone
                   </p>
                 </div>
@@ -251,8 +251,8 @@ export const ArchivePage = ({ archivedProjects, onRestore, onPermanentDelete, da
               <p
                 className="text-sm p-3 rounded-xl mb-4"
                 style={{
-                  background: darkMode ? "#0f172a" : "#f8fafc",
-                  color: darkMode ? "#94a3b8" : "#64748b",
+                  background: darkMode ? "#0b1b33" : "#f1f5f9",
+                  color: darkMode ? "#94a3b8" : "#5b6b82",
                 }}
               >
                 &quot;{safeDisplayName(showDeleteConfirm)}&quot;
@@ -262,8 +262,8 @@ export const ArchivePage = ({ archivedProjects, onRestore, onPermanentDelete, da
                   onClick={() => setShowDeleteConfirm(null)}
                   className="flex-1 py-2.5 rounded-xl font-semibold text-sm"
                   style={{
-                    background: darkMode ? "#334155" : "#f1f5f9",
-                    color: darkMode ? "#94a3b8" : "#64748b",
+                    background: darkMode ? "#1f3350" : "#f1f5f9",
+                    color: darkMode ? "#94a3b8" : "#5b6b82",
                   }}
                 >
                   Cancel

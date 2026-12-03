@@ -91,13 +91,13 @@ export const StarbooksArchivePage = ({ darkMode, readOnly = false }) => {
 
   
   const theme = useMemo(() => ({
-    cardBg: darkMode ? 'rgba(30, 41, 59, 0.95)' : 'rgba(255, 255, 255, 0.98)',
+    cardBg: darkMode ? 'rgba(18, 35, 59, 0.95)' : 'rgba(255, 255, 255, 0.98)',
     borderColor: darkMode ? 'rgba(148, 163, 184, 0.1)' : 'rgba(226, 232, 240, 0.8)',
-    textPrimary: darkMode ? '#f8fafc' : '#0f172a',
+    textPrimary: darkMode ? '#f1f5f9' : '#0b1b33',
     textSecondary: darkMode ? '#94a3b8' : '#475569',
     hoverBg: darkMode ? 'rgba(51, 65, 85, 0.8)' : 'rgba(241, 245, 249, 0.9)',
-    inputBg: darkMode ? 'rgba(15, 23, 42, 0.95)' : 'rgba(248, 250, 252, 0.98)',
-    sectionBg: darkMode ? 'rgba(15, 23, 42, 0.95)' : 'rgba(241, 245, 249, 0.95)',
+    inputBg: darkMode ? 'rgba(11, 27, 51, 0.95)' : 'rgba(248, 250, 252, 0.98)',
+    sectionBg: darkMode ? 'rgba(11, 27, 51, 0.95)' : 'rgba(241, 245, 249, 0.95)',
   }), [darkMode]);
 
   const formatDate = (dateString) => {
@@ -197,7 +197,7 @@ export const StarbooksArchivePage = ({ darkMode, readOnly = false }) => {
           }}>
             <div className="flex items-center gap-3">
               <div className="p-3 rounded-lg" style={{ background: 'rgba(59, 130, 246, 0.15)' }}>
-                <Calendar className="w-6 h-6" style={{ color: '#3b82f6' }} />
+                <Calendar className="w-6 h-6" style={{ color: '#1f6fd1' }} />
               </div>
               <div>
                 <div className="text-2xl font-bold" style={{ color: theme.textPrimary }}>{stats.archived_this_month || 0}</div>
@@ -323,7 +323,7 @@ export const StarbooksArchivePage = ({ darkMode, readOnly = false }) => {
                         className="px-4 py-2 rounded-lg transition-all hover:scale-105 flex items-center gap-2 text-sm font-semibold"
                         style={{
                           background: theme.inputBg,
-                          color: '#3b82f6',
+                          color: '#1f6fd1',
                           border: `1px solid ${theme.borderColor}`
                         }}
                         title="View Details"
@@ -337,7 +337,7 @@ export const StarbooksArchivePage = ({ darkMode, readOnly = false }) => {
                         onClick={() => setConfirmAction({ type: 'restore', unit })}
                         className="px-4 py-2 rounded-lg transition-all hover:scale-105 flex items-center gap-2 text-sm font-semibold"
                         style={{
-                          background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
+                          background: 'linear-gradient(135deg, #1f6fd1 0%, #2563eb 100%)',
                           color: '#ffffff'
                         }}
                         title="Restore Unit"
@@ -390,7 +390,7 @@ export const StarbooksArchivePage = ({ darkMode, readOnly = false }) => {
           itemName={confirmAction.unit.location}
           confirmText="Restore Unit"
           confirmButtonStyle={{
-            background: 'linear-gradient(135deg, #3b82f6 0%, #059669 100%)',
+            background: 'linear-gradient(135deg, #1f6fd1 0%, #059669 100%)',
             color: '#ffffff'
           }}
           darkMode={darkMode}
@@ -416,8 +416,8 @@ export const StarbooksArchivePage = ({ darkMode, readOnly = false }) => {
           <ModalPanel maxWidth="max-w-3xl" className="rounded-3xl overflow-hidden">
           <div 
             style={{
-              background: darkMode ? '#0f172a' : '#ffffff',
-              color: darkMode ? '#f8fafc' : '#0f172a',
+              background: darkMode ? '#0b1b33' : '#ffffff',
+              color: darkMode ? '#f1f5f9' : '#0b1b33',
               boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)'
             }}
           >
@@ -425,7 +425,7 @@ export const StarbooksArchivePage = ({ darkMode, readOnly = false }) => {
             <div 
               className="relative p-8 border-b overflow-hidden"
               style={{ 
-                borderColor: darkMode ? '#334155' : '#e2e8f0',
+                borderColor: darkMode ? '#1f3350' : '#dde5f0',
                 background: darkMode 
                   ? 'linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(217, 119, 6, 0.05) 100%)'
                   : 'linear-gradient(135deg, rgba(245, 158, 11, 0.05) 0%, rgba(217, 119, 6, 0.02) 100%)'
@@ -447,7 +447,7 @@ export const StarbooksArchivePage = ({ darkMode, readOnly = false }) => {
                     <Archive className="w-8 h-8 text-white" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h2 className="text-3xl font-bold mb-2" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                    <h2 className="text-3xl font-bold mb-2" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                       {selectedUnit.location}
                     </h2>
                     <div className="flex flex-wrap items-center gap-3">
@@ -465,7 +465,7 @@ export const StarbooksArchivePage = ({ darkMode, readOnly = false }) => {
                         className="px-3 py-1.5 rounded-full text-xs font-bold"
                         style={{ 
                           background: darkMode ? 'rgba(100, 116, 139, 0.2)' : 'rgba(148, 163, 184, 0.1)',
-                          color: darkMode ? '#94a3b8' : '#64748b'
+                          color: darkMode ? '#94a3b8' : '#5b6b82'
                         }}
                       >
                         {selectedUnit.status || 'N/A'}
@@ -498,26 +498,26 @@ export const StarbooksArchivePage = ({ darkMode, readOnly = false }) => {
                       className="p-2 rounded-lg"
                       style={{ background: 'rgba(59, 130, 246, 0.2)' }}
                     >
-                      <MapPin className="w-5 h-5" style={{ color: '#3b82f6' }} />
+                      <MapPin className="w-5 h-5" style={{ color: '#1f6fd1' }} />
                     </div>
-                    <h3 className="text-lg font-bold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                    <h3 className="text-lg font-bold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                       Location Details
                     </h3>
                   </div>
                   <div className="space-y-3">
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-wide mb-1" style={{ color: darkMode ? '#64748b' : '#94a3b8' }}>
+                      <p className="text-xs font-bold uppercase tracking-wide mb-1" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }}>
                         Location Name
                       </p>
-                      <p className="text-sm font-semibold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                      <p className="text-sm font-semibold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                         {selectedUnit.location || 'N/A'}
                       </p>
                     </div>
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-wide mb-1" style={{ color: darkMode ? '#64748b' : '#94a3b8' }}>
+                      <p className="text-xs font-bold uppercase tracking-wide mb-1" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }}>
                         Municipality
                       </p>
-                      <p className="text-sm font-semibold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                      <p className="text-sm font-semibold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                         {selectedUnit.municipality || 'N/A'}, {selectedUnit.province || 'Cagayan'}
                       </p>
                     </div>
@@ -539,25 +539,25 @@ export const StarbooksArchivePage = ({ darkMode, readOnly = false }) => {
                     >
                       <Calendar className="w-5 h-5" style={{ color: '#f59e0b' }} />
                     </div>
-                    <h3 className="text-lg font-bold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                    <h3 className="text-lg font-bold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                       Archive Info
                     </h3>
                   </div>
                   <div className="space-y-3">
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-wide mb-1" style={{ color: darkMode ? '#64748b' : '#94a3b8' }}>
+                      <p className="text-xs font-bold uppercase tracking-wide mb-1" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }}>
                         Archived Date
                       </p>
-                      <p className="text-sm font-semibold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                      <p className="text-sm font-semibold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                         {formatDate(selectedUnit.archived_at)}
                       </p>
                     </div>
                     {selectedUnit.archived_by && (
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-wide mb-1" style={{ color: darkMode ? '#64748b' : '#94a3b8' }}>
+                        <p className="text-xs font-bold uppercase tracking-wide mb-1" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }}>
                           Archived By
                         </p>
-                        <p className="text-sm font-semibold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                        <p className="text-sm font-semibold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                           {selectedUnit.archived_by}
                         </p>
                       </div>
@@ -579,17 +579,17 @@ export const StarbooksArchivePage = ({ darkMode, readOnly = false }) => {
                         className="p-2 rounded-lg"
                         style={{ background: 'rgba(59, 130, 246, 0.2)' }}
                       >
-                        <CheckCircle className="w-5 h-5" style={{ color: '#3b82f6' }} />
+                        <CheckCircle className="w-5 h-5" style={{ color: '#1f6fd1' }} />
                       </div>
-                      <h3 className="text-lg font-bold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                      <h3 className="text-lg font-bold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                         Installation
                       </h3>
                     </div>
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-wide mb-1" style={{ color: darkMode ? '#64748b' : '#94a3b8' }}>
+                      <p className="text-xs font-bold uppercase tracking-wide mb-1" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }}>
                         Installed On
                       </p>
-                      <p className="text-sm font-semibold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                      <p className="text-sm font-semibold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                         {new Date(selectedUnit.installation_date).toLocaleDateString('en-US', { 
                           year: 'numeric', 
                           month: 'long', 
@@ -616,27 +616,27 @@ export const StarbooksArchivePage = ({ darkMode, readOnly = false }) => {
                       >
                         <Users className="w-5 h-5" style={{ color: '#8b5cf6' }} />
                       </div>
-                      <h3 className="text-lg font-bold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                      <h3 className="text-lg font-bold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                         Usage Stats
                       </h3>
                     </div>
                     <div className="space-y-3">
                       {selectedUnit.total_users > 0 && (
                         <div>
-                          <p className="text-xs font-bold uppercase tracking-wide mb-1" style={{ color: darkMode ? '#64748b' : '#94a3b8' }}>
+                          <p className="text-xs font-bold uppercase tracking-wide mb-1" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }}>
                             Total Users
                           </p>
-                          <p className="text-2xl font-bold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                          <p className="text-2xl font-bold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                             {selectedUnit.total_users.toLocaleString()}
                           </p>
                         </div>
                       )}
                       {selectedUnit.total_sessions > 0 && (
                         <div>
-                          <p className="text-xs font-bold uppercase tracking-wide mb-1" style={{ color: darkMode ? '#64748b' : '#94a3b8' }}>
+                          <p className="text-xs font-bold uppercase tracking-wide mb-1" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }}>
                             Total Sessions
                           </p>
-                          <p className="text-2xl font-bold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                          <p className="text-2xl font-bold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                             {selectedUnit.total_sessions.toLocaleString()}
                           </p>
                         </div>
@@ -663,7 +663,7 @@ export const StarbooksArchivePage = ({ darkMode, readOnly = false }) => {
                       <AlertCircle className="w-5 h-5" style={{ color: '#ef4444' }} />
                     </div>
                     <div className="flex-1">
-                      <h3 className="text-lg font-bold mb-2" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                      <h3 className="text-lg font-bold mb-2" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                         Archive Reason
                       </h3>
                       <p className="text-sm leading-relaxed" style={{ color: darkMode ? '#cbd5e1' : '#475569' }}>
@@ -688,10 +688,10 @@ export const StarbooksArchivePage = ({ darkMode, readOnly = false }) => {
                       className="p-2 rounded-lg flex-shrink-0"
                       style={{ background: darkMode ? 'rgba(100, 116, 139, 0.2)' : 'rgba(148, 163, 184, 0.2)' }}
                     >
-                      <Package className="w-5 h-5" style={{ color: darkMode ? '#94a3b8' : '#64748b' }} />
+                      <Package className="w-5 h-5" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }} />
                     </div>
                     <div className="flex-1">
-                      <h3 className="text-lg font-bold mb-2" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                      <h3 className="text-lg font-bold mb-2" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                         Additional Information
                       </h3>
                       <p className="text-sm leading-relaxed" style={{ color: darkMode ? '#cbd5e1' : '#475569' }}>
@@ -707,8 +707,8 @@ export const StarbooksArchivePage = ({ darkMode, readOnly = false }) => {
             <div 
               className="p-6 border-t"
               style={{ 
-                borderColor: darkMode ? '#334155' : '#e2e8f0',
-                background: darkMode ? 'rgba(15, 23, 42, 0.8)' : 'rgba(248, 250, 252, 0.8)'
+                borderColor: darkMode ? '#1f3350' : '#dde5f0',
+                background: darkMode ? 'rgba(11, 27, 51, 0.8)' : 'rgba(248, 250, 252, 0.8)'
               }}
             >
               <div className="flex gap-3 justify-end">
@@ -716,9 +716,9 @@ export const StarbooksArchivePage = ({ darkMode, readOnly = false }) => {
                   onClick={() => setShowDetailModal(false)}
                   className="px-6 py-3 rounded-xl font-bold transition-all duration-300 hover:scale-105"
                   style={{
-                    background: darkMode ? '#1e293b' : '#f1f5f9',
-                    color: darkMode ? '#f8fafc' : '#0f172a',
-                    border: `2px solid ${darkMode ? '#334155' : '#e2e8f0'}`
+                    background: darkMode ? '#12233b' : '#f1f5f9',
+                    color: darkMode ? '#f1f5f9' : '#0b1b33',
+                    border: `2px solid ${darkMode ? '#1f3350' : '#dde5f0'}`
                   }}
                 >
                   Close
@@ -731,7 +731,7 @@ export const StarbooksArchivePage = ({ darkMode, readOnly = false }) => {
                   }}
                   className="px-6 py-3 rounded-xl font-bold transition-all duration-300 hover:scale-105 flex items-center gap-2"
                   style={{
-                    background: 'linear-gradient(135deg, #3b82f6 0%, #059669 100%)',
+                    background: 'linear-gradient(135deg, #1f6fd1 0%, #059669 100%)',
                     color: '#ffffff',
                     boxShadow: '0 4px 12px rgba(59, 130, 246, 0.4)'
                   }}

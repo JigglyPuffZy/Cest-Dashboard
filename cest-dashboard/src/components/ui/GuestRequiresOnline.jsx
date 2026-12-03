@@ -7,7 +7,7 @@ export function GuestRequiresOnline({ darkMode, onStaffSignIn }) {
       className="min-h-dvh flex items-center justify-center p-4"
       style={{
         background: darkMode
-          ? "linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%)"
+          ? "linear-gradient(135deg, #0b1b33 0%, #12233b 50%, #0b1b33 100%)"
           : "linear-gradient(135deg, #004A98 0%, #0066CC 50%, #004A98 100%)",
       }}
     >
@@ -18,10 +18,10 @@ export function GuestRequiresOnline({ darkMode, onStaffSignIn }) {
         >
           <WifiOff className="w-7 h-7" style={{ color: "#f59e0b" }} />
         </div>
-        <h2 className="text-lg font-bold mb-2" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
+        <h2 className="text-lg font-bold mb-2" style={{ color: darkMode ? "#f1f5f9" : "#0b1b33" }}>
           Internet connection required
         </h2>
-        <p className="text-sm mb-6 leading-relaxed" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+        <p className="text-sm mb-6 leading-relaxed" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}>
           Guest access needs an active connection to view project records. Offline viewing is only available for administrators.
         </p>
         {onStaffSignIn && (

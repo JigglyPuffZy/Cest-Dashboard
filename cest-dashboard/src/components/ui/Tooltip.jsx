@@ -118,9 +118,9 @@ export const HoverTooltip = ({
           className={`absolute z-[9999] px-3 py-2 text-xs font-medium rounded-lg transition-all duration-200 whitespace-nowrap pointer-events-none ${getPositionClasses()}`}
           style={{
             background: darkMode 
-              ? 'linear-gradient(145deg, #1e293b 0%, #334155 100%)'
-              : 'linear-gradient(145deg, #ffffff 0%, #f8fafc 100%)',
-            color: darkMode ? '#e2e8f0' : '#1e293b',
+              ? 'linear-gradient(145deg, #12233b 0%, #1f3350 100%)'
+              : 'linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%)',
+            color: darkMode ? '#dde5f0' : '#12233b',
             border: darkMode 
               ? '1px solid rgba(148, 163, 184, 0.3)' 
               : '1px solid rgba(226, 232, 240, 0.8)',
@@ -149,8 +149,8 @@ export const HoverTooltip = ({
                 borderLeft: '5px solid transparent',
                 borderRight: '5px solid transparent',
                 borderTop: darkMode 
-                  ? '5px solid #334155' 
-                  : '5px solid #f8fafc'
+                  ? '5px solid #1f3350' 
+                  : '5px solid #f1f5f9'
               }),
               ...(actualPosition === 'bottom' && {
                 bottom: '100%',
@@ -161,8 +161,8 @@ export const HoverTooltip = ({
                 borderLeft: '5px solid transparent',
                 borderRight: '5px solid transparent',
                 borderBottom: darkMode 
-                  ? '5px solid #334155' 
-                  : '5px solid #f8fafc'
+                  ? '5px solid #1f3350' 
+                  : '5px solid #f1f5f9'
               }),
               ...(actualPosition === 'left' && {
                 left: '100%',
@@ -173,8 +173,8 @@ export const HoverTooltip = ({
                 borderTop: '5px solid transparent',
                 borderBottom: '5px solid transparent',
                 borderLeft: darkMode 
-                  ? '5px solid #334155' 
-                  : '5px solid #f8fafc'
+                  ? '5px solid #1f3350' 
+                  : '5px solid #f1f5f9'
               }),
               ...(actualPosition === 'right' && {
                 right: '100%',
@@ -185,8 +185,8 @@ export const HoverTooltip = ({
                 borderTop: '5px solid transparent',
                 borderBottom: '5px solid transparent',
                 borderRight: darkMode 
-                  ? '5px solid #334155' 
-                  : '5px solid #f8fafc'
+                  ? '5px solid #1f3350' 
+                  : '5px solid #f1f5f9'
               })
             }}
           />

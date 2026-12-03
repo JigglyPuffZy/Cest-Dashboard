@@ -52,14 +52,14 @@ export const ConfirmModal = ({
         <div
           className="rounded-2xl shadow-2xl overflow-hidden"
           style={{
-            background: darkMode ? '#0f172a' : '#ffffff',
-            border: `1px solid ${darkMode ? '#1e293b' : '#e5e7eb'}`,
+            background: darkMode ? '#0b1b33' : '#ffffff',
+            border: `1px solid ${darkMode ? '#12233b' : '#e5e7eb'}`,
             boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1)',
           }}
         >
           <div
             className="p-6 border-b"
-            style={{ borderColor: darkMode ? '#1e293b' : '#e5e7eb' }}
+            style={{ borderColor: darkMode ? '#12233b' : '#e5e7eb' }}
           >
             <div className="flex items-start gap-4">
               <div
@@ -72,12 +72,12 @@ export const ConfirmModal = ({
                 <h3
                   id={titleId}
                   className="text-lg font-bold"
-                  style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}
+                  style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}
                 >
                   {title}
                 </h3>
                 {subtitle && (
-                  <p className="text-sm mt-1" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                  <p className="text-sm mt-1" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                     {subtitle}
                   </p>
                 )}
@@ -87,8 +87,8 @@ export const ConfirmModal = ({
                 onClick={onClose}
                 className="p-2 rounded-lg flex-shrink-0 transition-colors"
                 style={{
-                  background: darkMode ? '#1e293b' : '#f1f5f9',
-                  color: darkMode ? '#94a3b8' : '#64748b',
+                  background: darkMode ? '#12233b' : '#f1f5f9',
+                  color: darkMode ? '#94a3b8' : '#5b6b82',
                 }}
                 aria-label="Close"
               >
@@ -122,9 +122,9 @@ export const ConfirmModal = ({
                 onClick={onClose}
                 className="flex-1 px-4 py-3 rounded-xl text-sm font-bold transition-all duration-200 hover:scale-[1.02]"
                 style={{
-                  background: darkMode ? '#1e293b' : '#f1f5f9',
-                  color: darkMode ? '#f8fafc' : '#0f172a',
-                  border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}`,
+                  background: darkMode ? '#12233b' : '#f1f5f9',
+                  color: darkMode ? '#f1f5f9' : '#0b1b33',
+                  border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}`,
                 }}
               >
                 {cancelText}

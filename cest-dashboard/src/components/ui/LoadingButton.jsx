@@ -19,8 +19,8 @@ export const LoadingButton = ({
       boxShadow: '0 4px 12px rgba(0, 74, 152, 0.3)'
     },
     secondary: {
-      background: '#e2e8f0',
-      color: '#0f172a',
+      background: '#dde5f0',
+      color: '#0b1b33',
       boxShadow: 'none'
     },
     danger: {

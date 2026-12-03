@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+@import './design-system.css';
 
 @tailwind base;
 @tailwind components;
@@ -22,6 +23,18 @@
   --cest-line: #e2e8f0;
   --cest-surface: #ffffff;
   --cest-canvas: #f4f7fb;
+
+  /* Design system tokens */
+  --font-display: 'Manrope', 'Inter', system-ui, sans-serif;
+  --ds-brand: #004A98;
+  --ds-brand-2: #0066CC;
+  --ds-navy: #061a33;
+  --ds-navy-2: #0a2a52;
+  --ds-accent: #f2b544;
+  --ds-focus: #2f7de1;
+  --ds-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ds-radius-card: 1.25rem;
+  --ds-radius-control: 0.75rem;
 }
 
 @layer base {
@@ -34,9 +47,14 @@
   }
   
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ds-focus);
+    outline-offset: 2px;
   }
 
   
@@ -194,8 +212,6 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    background-size: 200% auto;
-    animation: gradient-shift 3s ease infinite;
   }
 
   
@@ -220,7 +236,7 @@
 
   .card-hover:hover {
     box-shadow: 0 20px 40px -12px rgba(0, 74, 152, 0.3);
-    transform: translateY(-6px) scale(1.01);
+    transform: translateY(-3px);
   }
 
   .card-hover:hover::before {
@@ -602,8 +618,8 @@
   }
 
   .hover-lift:hover {
-    transform: translateY(-4px) scale(1.01);
-    box-shadow: 0 20px 40px rgba(0, 74, 152, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(0, 74, 152, 0.14);
   }
 
   .dark .hover-lift:hover {
@@ -685,8 +701,8 @@
   }
 
   .kpi-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 16px 36px rgba(0, 74, 152, 0.14);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0, 74, 152, 0.12);
   }
 
   .dark .kpi-card:hover {
@@ -953,8 +969,6 @@
 
   .cest-hero-panel {
     background: linear-gradient(135deg, #004A98 0%, #0066CC 45%, #003d7a 100%);
-    background-size: 200% 200%;
-    animation: cest-gradient-shift 10s ease infinite;
   }
 
   @keyframes cest-gradient-shift {

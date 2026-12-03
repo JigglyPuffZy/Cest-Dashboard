@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { X, Upload, Check, FileText, Eye } from "lucide-react";
 import { COMPONENTS, COMP_COLORS, COMMUNITY_TYPES, COMMUNITY_COLORS, STATUS_OPTIONS } from "../../shared/constants";
 import { supabase } from "../../shared/services/supabaseClient";
-import { LoadingButton } from "../ui/LoadingButton";
 import { useKeyboardShortcuts } from "../../shared/hooks/useKeyboardShortcuts";
 import { HoverTooltip } from "../ui/Tooltip";
 import { Modal, ModalPanel } from "../ui/Modal";
@@ -22,9 +21,8 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
       equipmentList: [{ equipment: "", units: "", unitsPerYear: "", component: "", projectTitle: "" }]
     };
 
-    
     const d = initialData;
-    const isProject = !!(d.project_title || d.project);
+
     return {
       year: d.year || new Date().getFullYear(),
       province: d.province_id || (typeof d.province === 'object' ? d.province?.id : d.province) || "",
@@ -60,7 +58,6 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [loadingMunicipalities, setLoadingMunicipalities] = useState(false);
 
-  
   useEffect(() => {
     loadProvincesFromSupabase();
     
@@ -78,7 +75,7 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
       
       if (error) throw error;
       setProvinces(data || []);
-    } catch (err) {
+    } catch {
       setProvinces([]);
     }
   };
@@ -101,14 +98,13 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
         .order('name');
       if (error) throw error;
       setMunicipalities(data || []);
-    } catch (err) {
+    } catch {
       setMunicipalities([]);
     } finally {
       setLoadingMunicipalities(false);
     }
   };
 
-  
   useKeyboardShortcuts({
     'escape': onClose,
     'ctrl+s': (e) => {
@@ -196,7 +192,6 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
     if (!formData.year) newErrors.year = "Year is required";
     if (!formData.community) newErrors.community = "Community is required";
 
-    
     if (!isEditMode) {
       if (!formData.province) newErrors.province = "Province is required";
       if (!formData.municipality) newErrors.municipality = "Municipality is required";
@@ -224,8 +219,7 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
           if (!eq.component) newErrors[`component_${index}`] = "Component is required";
         }
       });
-      
-      
+
       const hasValidEquipment = (formData.equipmentList || []).some(eq => eq.equipment && eq.units && eq.component);
       if (!hasValidEquipment && hasEquipmentFields) {
         newErrors.equipmentGeneral = "Please complete at least one equipment entry";
@@ -249,8 +243,7 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
 
     if (hasProjectFields) {
       const total = (parseInt(formData.beneficiaries.male) || 0) + (parseInt(formData.beneficiaries.female) || 0);
-      
-      
+
       const amountFunded = parseFloat(formData.amountFunded) || 0;
       const amountPerYear = parseFloat(formData.amountPerYear) || 0;
       
@@ -348,7 +341,6 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
       }
     }
 
-    
     if (hasEquipmentFields && !hasProjectFields) {
       
       const equipmentPromises = [];
@@ -356,8 +348,7 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
         if (eq.equipment && eq.units && eq.component) {
           const units = parseInt(eq.units) || 0;
           const unitsPerYear = parseInt(eq.unitsPerYear) || 0;
-          
-          
+
           if (units >= 1000000) {
             alert(`Equipment entry ${equipmentIndex + 1}: Number of units is too large. Please enter a smaller number.`);
             setIsSubmitting(false);
@@ -394,14 +385,14 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
   };
 
   const modalStyle = {
-    background: darkMode ? '#1e293b' : '#ffffff',
-    border: `1px solid ${darkMode ? '#334155' : '#e5e7eb'}`
+    background: darkMode ? '#12233b' : '#ffffff',
+    border: `1px solid ${darkMode ? '#1f3350' : '#e5e7eb'}`
   };
 
   const inputStyle = {
-    background: darkMode ? '#0f172a' : '#ffffff',
-    color: darkMode ? '#f8fafc' : '#0f172a',
-    border: `2px solid ${darkMode ? '#334155' : '#e2e8f0'}`,
+    background: darkMode ? '#0b1b33' : '#ffffff',
+    color: darkMode ? '#f1f5f9' : '#0b1b33',
+    border: `2px solid ${darkMode ? '#1f3350' : '#dde5f0'}`,
   };
 
   return (
@@ -412,7 +403,7 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
         style={modalStyle}
       >
         {}
-        <div className="p-6 border-b" style={{ borderColor: darkMode ? '#334155' : '#e5e7eb' }}>
+        <div className="p-6 border-b" style={{ borderColor: darkMode ? '#1f3350' : '#e5e7eb' }}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="p-3 rounded-xl" style={{ background: 'linear-gradient(135deg, #004A98, #10b981)' }}>
@@ -421,10 +412,10 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
                 </div>
               </div>
               <div>
-                <h2 className="text-xl font-bold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                <h2 className="text-xl font-bold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                   {isEditMode ? 'Edit Project & Equipment' : 'Add Project & Equipment'}
                 </h2>
-                <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                   {isEditMode ? 'Update the details below' : 'Fill in project and/or equipment details below'}
                 </p>
               </div>
@@ -443,13 +434,13 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
           <div className="space-y-4">
             {}
             <div>
-              <h3 className="text-lg font-bold mb-3" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+              <h3 className="text-lg font-bold mb-3" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                 📍 Basic Information
               </h3>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-sm font-bold mb-2" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                  <label className="block text-sm font-bold mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                     Year <span style={{ color: '#dc2626' }}>*</span>
                   </label>
                   <input
@@ -465,7 +456,7 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold mb-2" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                  <label className="block text-sm font-bold mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                     Province <span style={{ color: '#dc2626' }}>*</span>
                   </label>
                   <select
@@ -483,7 +474,7 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold mb-2" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                  <label className="block text-sm font-bold mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                     Municipality <span style={{ color: '#dc2626' }}>*</span>
                   </label>
                   <select
@@ -504,7 +495,7 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold mb-2" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                  <label className="block text-sm font-bold mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                     Community <span style={{ color: '#dc2626' }}>*</span>
                   </label>
                   <input
@@ -522,13 +513,13 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
 
             {}
             <div>
-              <h3 className="text-lg font-bold mb-3" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+              <h3 className="text-lg font-bold mb-3" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                 📋 Project Details (Optional)
               </h3>
               
               <div className="space-y-3">
                 <div>
-                  <label className="block text-sm font-bold mb-2" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                  <label className="block text-sm font-bold mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                     Project Title
                   </label>
                   <input
@@ -544,7 +535,7 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-sm font-bold mb-2" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                    <label className="block text-sm font-bold mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                       Amount Funded (₱)
                     </label>
                     <input
@@ -565,7 +556,7 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
                   </div>
 
                   <div>
-                    <label className="block text-sm font-bold mb-2" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                    <label className="block text-sm font-bold mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                       Amount Per Year (₱)
                     </label>
                     <input
@@ -585,7 +576,7 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
                   </div>
 
                   <div>
-                    <label className="block text-sm font-bold mb-2" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                    <label className="block text-sm font-bold mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                       Status
                     </label>
                     <select
@@ -601,7 +592,7 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
                   </div>
 
                   <div>
-                    <label className="block text-sm font-bold mb-2" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                    <label className="block text-sm font-bold mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                       Stakeholders
                     </label>
                     <select
@@ -619,7 +610,7 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
 
                 {formData.stakeholders === "Others (Specify)" && (
                   <div>
-                    <label className="block text-sm font-bold mb-2" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                    <label className="block text-sm font-bold mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                       Specify Stakeholder
                     </label>
                     <input
@@ -635,7 +626,7 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
 
                 {}
                 <div>
-                  <label className="block text-sm font-bold mb-2 text-center" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                  <label className="block text-sm font-bold mb-2 text-center" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                     CEST Components
                   </label>
                   <div className="flex flex-wrap gap-2 justify-center">
@@ -654,13 +645,13 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
                           style={{
                             background: formData.components.includes(key) 
                               ? `linear-gradient(135deg, ${COMP_COLORS[key]}25, ${COMP_COLORS[key]}35)` 
-                              : darkMode ? 'linear-gradient(135deg, #334155, #475569)' : 'linear-gradient(135deg, #f1f5f9, #e2e8f0)',
+                              : darkMode ? 'linear-gradient(135deg, #1f3350, #475569)' : 'linear-gradient(135deg, #f1f5f9, #dde5f0)',
                             color: formData.components.includes(key) 
                               ? COMP_COLORS[key] 
-                              : darkMode ? '#94a3b8' : '#64748b',
+                              : darkMode ? '#94a3b8' : '#5b6b82',
                             border: `2px solid ${formData.components.includes(key) 
                               ? COMP_COLORS[key] 
-                              : darkMode ? '#475569' : '#e2e8f0'}`,
+                              : darkMode ? '#475569' : '#dde5f0'}`,
                             boxShadow: formData.components.includes(key)
                               ? `0 8px 25px ${COMP_COLORS[key]}30, 0 4px 12px ${COMP_COLORS[key]}20`
                               : darkMode ? '0 4px 12px rgba(0, 0, 0, 0.3)' : '0 4px 12px rgba(0, 0, 0, 0.1)'
@@ -692,8 +683,8 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
                 </div>
 
                 {}
-                <div className="p-4 rounded-xl" style={{ background: darkMode ? '#0f172a' : '#f8fafc', border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}` }}>
-                  <label className="block text-sm font-bold mb-3" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                <div className="p-4 rounded-xl" style={{ background: darkMode ? '#0b1b33' : '#f1f5f9', border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}` }}>
+                  <label className="block text-sm font-bold mb-3" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                     👥 No. of Beneficiaries
                   </label>
                   <div className="grid grid-cols-3 md:grid-cols-6 gap-3">
@@ -706,7 +697,7 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
                       { key: 'senior', label: 'Senior' },
                     ].map(({ key, label }) => (
                       <div key={key} className="text-center">
-                        <label className="block text-xs font-semibold mb-1" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>{label}</label>
+                        <label className="block text-xs font-semibold mb-1" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>{label}</label>
                         <input
                           type="number"
                           min="0"
@@ -719,15 +710,15 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
                     ))}
                   </div>
                   <div className="mt-2 text-right">
-                    <span className="text-xs font-bold" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                    <span className="text-xs font-bold" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                       Total: <span style={{ color: '#004A98' }}>{formData.beneficiaries.total}</span>
                     </span>
                   </div>
                 </div>
 
                 {}
-                <div className="p-4 rounded-xl" style={{ background: darkMode ? '#0f172a' : '#f8fafc', border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}` }}>
-                  <label className="block text-sm font-bold mb-3" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                <div className="p-4 rounded-xl" style={{ background: darkMode ? '#0b1b33' : '#f1f5f9', border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}` }}>
+                  <label className="block text-sm font-bold mb-3" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                     🏘️ Community Types
                   </label>
                   <div className="flex flex-wrap gap-2">
@@ -740,13 +731,13 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
                         style={{
                           background: formData.communities.includes(key)
                             ? `${COMMUNITY_COLORS[key]}20`
-                            : darkMode ? '#334155' : '#f1f5f9',
+                            : darkMode ? '#1f3350' : '#f1f5f9',
                           color: formData.communities.includes(key)
                             ? COMMUNITY_COLORS[key]
-                            : darkMode ? '#94a3b8' : '#64748b',
+                            : darkMode ? '#94a3b8' : '#5b6b82',
                           border: `1px solid ${formData.communities.includes(key)
                             ? COMMUNITY_COLORS[key]
-                            : darkMode ? '#475569' : '#e2e8f0'}`
+                            : darkMode ? '#475569' : '#dde5f0'}`
                         }}
                       >
                         {formData.communities.includes(key) && <Check className="w-3 h-3" />}
@@ -758,20 +749,20 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
 
                 {}
                 <div>
-                  <label className="block text-sm font-bold mb-2" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                  <label className="block text-sm font-bold mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                     📎 Attachment (PDF only)
                   </label>
                   <div
                     className="w-full rounded-xl border-2 border-dashed p-4 flex flex-col items-center justify-center gap-2 cursor-pointer transition-all duration-200"
-                    style={{ borderColor: darkMode ? '#334155' : '#cbd5e1', background: darkMode ? '#0f172a' : '#f8fafc' }}
+                    style={{ borderColor: darkMode ? '#1f3350' : '#cbd5e1', background: darkMode ? '#0b1b33' : '#f1f5f9' }}
                     onClick={() => document.getElementById('pdf-upload').click()}
                   >
                     {formData.fileName ? (
                       <div className="flex items-center gap-3 w-full">
                         <FileText className="w-8 h-8 flex-shrink-0" style={{ color: '#ef4444' }} />
                         <div className="flex-1 min-w-0">
-                          <p className="text-sm font-semibold truncate" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>{formData.fileName}</p>
-                          <p className="text-xs" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>PDF attached</p>
+                          <p className="text-sm font-semibold truncate" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>{formData.fileName}</p>
+                          <p className="text-xs" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>PDF attached</p>
                         </div>
                         <button
                           type="button"
@@ -792,8 +783,8 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
                       </div>
                     ) : (
                       <>
-                        <Upload className="w-6 h-6" style={{ color: darkMode ? '#94a3b8' : '#64748b' }} />
-                        <p className="text-sm font-medium" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>Click to upload PDF</p>
+                        <Upload className="w-6 h-6" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }} />
+                        <p className="text-sm font-medium" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>Click to upload PDF</p>
                         <p className="text-xs" style={{ color: darkMode ? '#475569' : '#94a3b8' }}>PDF files only</p>
                       </>
                     )}
@@ -807,16 +798,16 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
             <div>
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h3 className="text-lg font-bold flex items-center gap-2" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                  <h3 className="text-lg font-bold flex items-center gap-2" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                     📦 Equipment Details
                     <span className="text-xs px-2 py-1 rounded-full" style={{ 
-                      background: darkMode ? '#334155' : '#e2e8f0', 
-                      color: darkMode ? '#94a3b8' : '#64748b' 
+                      background: darkMode ? '#1f3350' : '#dde5f0', 
+                      color: darkMode ? '#94a3b8' : '#5b6b82' 
                     }}>
                       Optional
                     </span>
                   </h3>
-                  <p className="text-sm mt-1" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                  <p className="text-sm mt-1" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                     Add equipment and technology items for this project
                   </p>
                 </div>
@@ -843,8 +834,8 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
                     key={`equipment-${index}-stable`}
                     className="relative rounded-lg p-4 border"
                     style={{
-                      background: darkMode ? '#1e293b' : '#ffffff',
-                      borderColor: darkMode ? '#334155' : '#e2e8f0',
+                      background: darkMode ? '#12233b' : '#ffffff',
+                      borderColor: darkMode ? '#1f3350' : '#dde5f0',
                       boxShadow: darkMode 
                         ? '0 4px 12px rgba(0, 0, 0, 0.2)' 
                         : '0 4px 12px rgba(0, 0, 0, 0.05)'
@@ -863,10 +854,10 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
                           {index + 1}
                         </div>
                         <div>
-                          <h4 className="text-sm font-semibold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                          <h4 className="text-sm font-semibold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                             Equipment Entry {index + 1}
                           </h4>
-                          <p className="text-xs" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                          <p className="text-xs" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                             Fill in the details below
                           </p>
                         </div>
@@ -890,7 +881,7 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
                     {}
                     <div className="space-y-4">
                       <div>
-                        <label className="block text-sm font-medium mb-2" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                        <label className="block text-sm font-medium mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                           Project Title/Label
                         </label>
                         <input
@@ -900,18 +891,18 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
                           placeholder="e.g., Computer Industry Equipment, Digital Literacy Program"
                           className="w-full py-3 px-4 rounded-lg text-sm transition-all duration-200 focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                           style={{
-                            background: darkMode ? '#0f172a' : '#f8fafc',
-                            color: darkMode ? '#f8fafc' : '#0f172a',
-                            border: `1px solid ${darkMode ? '#334155' : '#d1d5db'}`,
+                            background: darkMode ? '#0b1b33' : '#f1f5f9',
+                            color: darkMode ? '#f1f5f9' : '#0b1b33',
+                            border: `1px solid ${darkMode ? '#1f3350' : '#d1d5db'}`,
                           }}
                         />
-                        <p className="text-xs mt-1" style={{ color: darkMode ? '#64748b' : '#94a3b8' }}>
+                        <p className="text-xs mt-1" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }}>
                           💡 Tip: Use the same title as an existing project to automatically link them together
                         </p>
                       </div>
                       
                       <div>
-                        <label className="block text-sm font-medium mb-2" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                        <label className="block text-sm font-medium mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                           Equipment/Technology Name
                         </label>
                         <input
@@ -921,9 +912,9 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
                           placeholder="e.g., Desktop Computer, Printer, Projector"
                           className="w-full py-3 px-4 rounded-lg text-sm transition-all duration-200 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                           style={{
-                            background: darkMode ? '#0f172a' : '#f8fafc',
-                            color: darkMode ? '#f8fafc' : '#0f172a',
-                            border: `1px solid ${darkMode ? '#334155' : '#d1d5db'}`,
+                            background: darkMode ? '#0b1b33' : '#f1f5f9',
+                            color: darkMode ? '#f1f5f9' : '#0b1b33',
+                            border: `1px solid ${darkMode ? '#1f3350' : '#d1d5db'}`,
                           }}
                         />
                         {errors[`equipment_${index}`] && (
@@ -933,7 +924,7 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-sm font-medium mb-2" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                          <label className="block text-sm font-medium mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                             Number of Units
                           </label>
                           <input
@@ -950,9 +941,9 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
                             max="999999"
                             className="w-full py-3 px-4 rounded-lg text-sm transition-all duration-200 focus:ring-2 focus:ring-green-500 focus:border-transparent"
                             style={{
-                              background: darkMode ? '#0f172a' : '#f8fafc',
-                              color: darkMode ? '#f8fafc' : '#0f172a',
-                              border: `1px solid ${darkMode ? '#334155' : '#d1d5db'}`,
+                              background: darkMode ? '#0b1b33' : '#f1f5f9',
+                              color: darkMode ? '#f1f5f9' : '#0b1b33',
+                              border: `1px solid ${darkMode ? '#1f3350' : '#d1d5db'}`,
                             }}
                           />
                           {errors[`units_${index}`] && (
@@ -961,7 +952,7 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
                         </div>
 
                         <div>
-                          <label className="block text-sm font-medium mb-2" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                          <label className="block text-sm font-medium mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                             CEST Component
                           </label>
                           <div className="relative">
@@ -970,9 +961,9 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
                               onChange={(e) => updateEquipmentEntry(index, 'component', e.target.value)}
                               className="w-full py-3 px-4 pr-10 rounded-lg text-sm appearance-none cursor-pointer transition-all duration-200 focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                               style={{
-                                background: darkMode ? '#0f172a' : '#f8fafc',
-                                color: darkMode ? '#f8fafc' : '#0f172a',
-                                border: `1px solid ${darkMode ? '#334155' : '#d1d5db'}`,
+                                background: darkMode ? '#0b1b33' : '#f1f5f9',
+                                color: darkMode ? '#f1f5f9' : '#0b1b33',
+                                border: `1px solid ${darkMode ? '#1f3350' : '#d1d5db'}`,
                               }}
                             >
                               <option value="">Choose a component...</option>
@@ -983,7 +974,7 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
                               ))}
                             </select>
                             <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-                              <svg className="w-4 h-4" style={{ color: darkMode ? '#94a3b8' : '#64748b' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <svg className="w-4 h-4" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                               </svg>
                             </div>
@@ -996,7 +987,7 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
                       
                       {}
                       <div className="flex items-center gap-3 pt-2">
-                        <div className="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden" style={{ backgroundColor: darkMode ? '#334155' : '#e5e7eb' }}>
+                        <div className="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden" style={{ backgroundColor: darkMode ? '#1f3350' : '#e5e7eb' }}>
                           <div 
                             className="h-full rounded-full transition-all duration-300"
                             style={{ 
@@ -1005,7 +996,7 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
                             }}
                           />
                         </div>
-                        <span className="text-xs font-medium" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                        <span className="text-xs font-medium" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                           {((equipment.projectTitle ? 1 : 0) + (equipment.equipment ? 1 : 0) + (equipment.units ? 1 : 0) + (equipment.component ? 1 : 0))} of 4 completed
                         </span>
                       </div>
@@ -1021,7 +1012,7 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
                 
                 {}
                 <div className="text-center py-4">
-                  <p className="text-xs" style={{ color: darkMode ? '#64748b' : '#94a3b8' }}>
+                  <p className="text-xs" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }}>
                     💡 Tip: You can add multiple equipment entries for projects with various technology components
                   </p>
                 </div>
@@ -1049,10 +1040,10 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
                   <span className="text-white text-sm">💾</span>
                 </div>
                 <div>
-                  <p className="text-sm font-semibold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                  <p className="text-sm font-semibold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                     Ready to save?
                   </p>
-                  <p className="text-xs" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                  <p className="text-xs" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                     Fill in project and/or equipment details, then click the save button below
                   </p>
                 </div>
@@ -1063,8 +1054,8 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
 
         {}
         <div className="sticky bottom-0 flex-shrink-0 p-4 border-t" style={{ 
-          borderColor: darkMode ? '#334155' : '#e5e7eb',
-          background: darkMode ? '#1e293b' : '#ffffff',
+          borderColor: darkMode ? '#1f3350' : '#e5e7eb',
+          background: darkMode ? '#12233b' : '#ffffff',
           boxShadow: '0 -4px 6px rgba(0, 0, 0, 0.1)'
         }}>
           <div className="flex justify-end gap-3">
@@ -1084,7 +1075,7 @@ export const AddProjectEquipmentModal = ({ onClose, onSaveProject, onSaveProject
               className="px-8 py-3 rounded-xl font-bold text-sm text-white transition-all duration-200 hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
               style={{
                 background: isSubmitting 
-                  ? '#6b7280' 
+                  ? '#5b6b82' 
                   : 'linear-gradient(135deg, #004A98 0%, #10b981 100%)',
                 boxShadow: isSubmitting 
                   ? 'none' 

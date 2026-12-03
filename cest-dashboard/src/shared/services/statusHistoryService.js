@@ -18,7 +18,7 @@ function saveAll(data) {
 }
 
 export const statusHistoryService = {
-  recordChange({ projectId, projectName, fromStatus, toStatus, changedBy }) {
+  recordChange({ projectId, fromStatus, toStatus, changedBy }) {
     if (!projectId || !toStatus || fromStatus === toStatus) return;
     const all = loadAll();
     const key = String(projectId);
@@ -32,11 +32,6 @@ export const statusHistoryService = {
     all[key] = [entry, ...(all[key] || [])].slice(0, 20);
     saveAll(all);
     return entry;
-  },
-
-  getHistory(projectId) {
-    if (!projectId) return [];
-    return loadAll()[String(projectId)] || [];
   },
 
   getRecent(limit = 10) {

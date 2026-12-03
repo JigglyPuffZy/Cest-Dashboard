@@ -2,9 +2,9 @@ import { Search, RefreshCw } from "lucide-react";
 
 export function getFilterInputStyle(darkMode) {
   return {
-    background: darkMode ? "#1e293b" : "#f8fafc",
-    color: darkMode ? "#f8fafc" : "#0f172a",
-    border: `1px solid ${darkMode ? "#334155" : "#e2e8f0"}`,
+    background: darkMode ? "#12233b" : "#f1f5f9",
+    color: darkMode ? "#f1f5f9" : "#0b1b33",
+    border: `1px solid ${darkMode ? "#1f3350" : "#dde5f0"}`,
   };
 }
 
@@ -41,7 +41,7 @@ export function FilterBar({
         <div className="relative flex-1 min-w-0 w-full">
           <Search
             className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none"
-            style={{ color: darkMode ? "#64748b" : "#94a3b8" }}
+            style={{ color: darkMode ? "#5b6b82" : "#94a3b8" }}
           />
           <input
             type="search"
@@ -61,13 +61,13 @@ export function FilterBar({
             style={inputStyle}
             title={refreshLabel}
           >
-            <RefreshCw className="w-4 h-4 shrink-0" style={{ color: "#3b82f6" }} />
+            <RefreshCw className="w-4 h-4 shrink-0" style={{ color: "#1f6fd1" }} />
             <span style={{ color: darkMode ? "#cbd5e1" : "#475569" }}>{refreshLabel}</span>
           </button>
         )}
       </div>
       {resultText && (
-        <p className="mt-3 text-xs sm:text-sm" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+        <p className="mt-3 text-xs sm:text-sm" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}>
           {resultText}
         </p>
       )}

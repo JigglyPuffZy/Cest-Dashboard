@@ -1,13 +1,13 @@
 import { useState } from "react";
-import { Calendar, CheckCircle, Clock, AlertCircle, TrendingUp, Filter, FileText, Package, MapPin, X, Eye } from "lucide-react";
+import { CheckCircle, Clock, AlertCircle, TrendingUp, Filter, FileText, Package, MapPin, X, Eye } from "lucide-react";
 import { SavedFiltersBar } from "../../components/ui/SavedFiltersBar";
 import { useSavedFilters } from "../../shared/hooks/useSavedFilters";
-import { statusHistoryService } from "../../shared/services/statusHistoryService";
-import { fmt, getStatusColor } from "../../shared/utils/helpers";
+
+import { fmt } from "../../shared/utils/helpers";
 import { COMPONENTS, COMP_COLORS } from "../../shared/constants";
 import { transformProjects, transformEquipmentList } from "../../shared/utils/dataTransform";
 import { HoverTooltip } from "../../components/ui/Tooltip";
-import { safeString, safeProjectTitle, safeEquipmentName, safeDisplayName } from "../../shared/utils/safeRender";
+import { safeProjectTitle, safeEquipmentName } from "../../shared/utils/safeRender";
 import { Modal, ModalPanel } from "../../components/ui/Modal";
 export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
   const { filters, setFilters, presets, savePreset, applyPreset, deletePreset, resetFilters } = useSavedFilters(
@@ -25,11 +25,9 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
   const [showDetailModal, setShowDetailModal] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null);
 
-  
   const transformedProjects = transformProjects(projects);
   const transformedEquipment = transformEquipmentList(equipment || []);
 
-  
   const filteredProjects = transformedProjects.filter((p) => {
     const matchStatus = statusFilter === "All" || p.status === statusFilter;
     const matchComponent = componentFilter === "All" || p.components?.includes(componentFilter);
@@ -42,7 +40,6 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
     return matchStatus && matchComponent && matchProvince && matchSearch;
   });
 
-  
   const stats = {
     total: transformedProjects.length,
     ongoing: transformedProjects.filter(p => p.status === "Ongoing").length,
@@ -51,15 +48,15 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
   };
 
   const cardStyle = {
-    background: darkMode ? '#0f172a' : '#ffffff',
-    border: `1px solid ${darkMode ? '#1e293b' : '#e5e7eb'}`,
+    background: darkMode ? '#0b1b33' : '#ffffff',
+    border: `1px solid ${darkMode ? '#12233b' : '#e5e7eb'}`,
     boxShadow: darkMode ? '0 1px 3px rgba(0, 0, 0, 0.5)' : '0 1px 3px rgba(0, 0, 0, 0.05)',
   };
 
   const getStatusColor = (status) => {
     if (status === "Ongoing") return { bg: darkMode ? "rgba(16, 185, 129, 0.1)" : "#f0fdf4", text: "#10b981", border: darkMode ? "rgba(16, 185, 129, 0.2)" : "#86efac" };
     if (status === "Liquidated") return { bg: darkMode ? "rgba(245, 158, 11, 0.1)" : "#fef3c7", text: "#f59e0b", border: darkMode ? "rgba(245, 158, 11, 0.2)" : "#fcd34d" };
-    return { bg: darkMode ? "rgba(59, 130, 246, 0.1)" : "#dbeafe", text: "#3b82f6", border: darkMode ? "rgba(59, 130, 246, 0.2)" : "#93c5fd" };
+    return { bg: darkMode ? "rgba(59, 130, 246, 0.1)" : "#dbeafe", text: "#1f6fd1", border: darkMode ? "rgba(59, 130, 246, 0.2)" : "#93c5fd" };
   };
 
   const handleViewDetails = (item, index) => {
@@ -88,7 +85,7 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
           { label: "Total Projects", value: stats.total, icon: TrendingUp, color: "#004A98" },
           { label: "Ongoing", value: stats.ongoing, icon: Clock, color: "#10b981" },
           { label: "Liquidated", value: stats.liquidated, icon: AlertCircle, color: "#f59e0b" },
-          { label: "Finished", value: stats.finished, icon: CheckCircle, color: "#3b82f6" },
+          { label: "Finished", value: stats.finished, icon: CheckCircle, color: "#1f6fd1" },
         ].map((stat) => {
           const Icon = stat.icon;
           return (
@@ -98,10 +95,10 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
                   <Icon className="w-5 h-5" style={{ color: stat.color }} />
                 </div>
               </div>
-              <p className="text-sm font-medium mb-1" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+              <p className="text-sm font-medium mb-1" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                 {stat.label}
               </p>
-              <p className="text-2xl font-semibold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+              <p className="text-2xl font-semibold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                 {stat.value}
               </p>
             </div>
@@ -113,7 +110,7 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
       <div className="rounded-3xl p-5" style={cardStyle}>
         <div className="flex items-center gap-2 mb-4">
           <Filter className="w-5 h-5" style={{ color: '#004A98' }} />
-          <h3 className="text-lg font-semibold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+          <h3 className="text-lg font-semibold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
             Filters
           </h3>
         </div>
@@ -126,12 +123,12 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
             placeholder="Search projects..."
             className="px-4 py-2.5 rounded-lg text-sm font-medium outline-none transition-all duration-200"
             style={{
-              background: darkMode ? '#1e293b' : '#f8fafc',
-              color: darkMode ? '#f8fafc' : '#0f172a',
-              border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}`,
+              background: darkMode ? '#12233b' : '#f1f5f9',
+              color: darkMode ? '#f1f5f9' : '#0b1b33',
+              border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}`,
             }}
             onFocus={(e) => (e.target.style.borderColor = '#004A98')}
-            onBlur={(e) => (e.target.style.borderColor = darkMode ? '#334155' : '#e2e8f0')}
+            onBlur={(e) => (e.target.style.borderColor = darkMode ? '#1f3350' : '#dde5f0')}
           />
 
           {}
@@ -140,9 +137,9 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
             onChange={(e) => setProvinceFilter(e.target.value)}
             className="px-4 py-2.5 rounded-lg text-sm font-medium outline-none cursor-pointer transition-all duration-200"
             style={{
-              background: darkMode ? '#1e293b' : '#f8fafc',
-              color: darkMode ? '#f8fafc' : '#0f172a',
-              border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}`,
+              background: darkMode ? '#12233b' : '#f1f5f9',
+              color: darkMode ? '#f1f5f9' : '#0b1b33',
+              border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}`,
             }}
           >
             <option value="All">All Provinces</option>
@@ -159,9 +156,9 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
             onChange={(e) => setStatusFilter(e.target.value)}
             className="px-4 py-2.5 rounded-lg text-sm font-medium outline-none cursor-pointer transition-all duration-200"
             style={{
-              background: darkMode ? '#1e293b' : '#f8fafc',
-              color: darkMode ? '#f8fafc' : '#0f172a',
-              border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}`,
+              background: darkMode ? '#12233b' : '#f1f5f9',
+              color: darkMode ? '#f1f5f9' : '#0b1b33',
+              border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}`,
             }}
           >
             <option value="All">All Status</option>
@@ -176,9 +173,9 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
             onChange={(e) => setComponentFilter(e.target.value)}
             className="px-4 py-2.5 rounded-lg text-sm font-medium outline-none cursor-pointer transition-all duration-200"
             style={{
-              background: darkMode ? '#1e293b' : '#f8fafc',
-              color: darkMode ? '#f8fafc' : '#0f172a',
-              border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}`,
+              background: darkMode ? '#12233b' : '#f1f5f9',
+              color: darkMode ? '#f1f5f9' : '#0b1b33',
+              border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}`,
             }}
           >
             <option value="All">All Components</option>
@@ -192,7 +189,7 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
         </div>
 
         <div className="mt-4 flex items-center justify-between">
-          <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+          <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
             Showing {filteredProjects.length} of {transformedProjects.length} projects
           </p>
           {(statusFilter !== "All" || componentFilter !== "All" || provinceFilter !== "All" || searchTerm) && (
@@ -219,7 +216,7 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
       <div className="space-y-3">
         {filteredProjects.length === 0 ? (
           <div className="rounded-xl p-10 text-center" style={cardStyle}>
-            <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+            <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
               No projects found matching your filters.
             </p>
           </div>
@@ -240,17 +237,17 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
                       <span className="text-xs font-semibold px-2 py-1 rounded" style={{ background: '#004A98', color: '#ffffff' }}>
                         {project.year}
                       </span>
-                      <span className="text-sm font-medium" style={{ color: darkMode ? '#cbd5e1' : '#6b7280' }}>
+                      <span className="text-sm font-medium" style={{ color: darkMode ? '#cbd5e1' : '#5b6b82' }}>
                         {typeof project.municipality === 'object' ? project.municipality?.name || 'Unknown' : project.municipality || 'Unknown'}
                       </span>
-                      <span style={{ color: darkMode ? '#6b7280' : '#cbd5e1' }}>•</span>
-                      <span className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                      <span style={{ color: darkMode ? '#5b6b82' : '#cbd5e1' }}>•</span>
+                      <span className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                         {project.community}
                       </span>
                     </div>
 
                     {}
-                    <h3 className="text-base font-semibold mb-3" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                    <h3 className="text-base font-semibold mb-3" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                       {project.project}
                     </h3>
 
@@ -283,14 +280,14 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
 
                   {}
                   <div className="text-right">
-                    <p className="text-xs font-medium mb-1 uppercase tracking-wide" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                    <p className="text-xs font-medium mb-1 uppercase tracking-wide" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                       Budget
                     </p>
-                    <p className="text-2xl font-semibold" style={{ color: project.amountFunded > 0 ? '#10b981' : (darkMode ? '#94a3b8' : '#6b7280') }}>
+                    <p className="text-2xl font-semibold" style={{ color: project.amountFunded > 0 ? '#10b981' : (darkMode ? '#94a3b8' : '#5b6b82') }}>
                       {project.amountFunded > 0 ? fmt(project.amountFunded) : 'Not Specified'}
                     </p>
                     {project.amountPerYear > 0 && (
-                      <p className="text-sm mt-1" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                      <p className="text-sm mt-1" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                         {fmt(project.amountPerYear)}/year
                       </p>
                     )}
@@ -318,7 +315,7 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
             <ModalPanel maxWidth="max-w-3xl" className="rounded-3xl shadow-2xl">
             <div
               style={{
-                background: darkMode ? 'linear-gradient(145deg, #1e293b, #0f172a)' : 'linear-gradient(145deg, #ffffff, #f8fafc)',
+                background: darkMode ? 'linear-gradient(145deg, #12233b, #0b1b33)' : 'linear-gradient(145deg, #ffffff, #f1f5f9)',
                 border: `1px solid ${darkMode ? 'rgba(148,163,184,0.15)' : 'rgba(0,74,152,0.1)'}`,
                 boxShadow: darkMode ? '0 40px 80px rgba(0,0,0,0.6)' : '0 40px 80px rgba(0,74,152,0.2)'
               }}
@@ -367,15 +364,15 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
                 {}
                 {isProject && (
                   <div className="grid grid-cols-2 gap-4">
-                    <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}` }}>
-                      <p className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>Status</p>
+                    <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}` }}>
+                      <p className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>Status</p>
                       <span className={`text-sm font-bold px-3 py-1 rounded-full border ${getStatusColor(selectedItem.status)}`}>
                         {selectedItem.status || 'Unknown'}
                       </span>
                     </div>
-                    <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}` }}>
-                      <p className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>Stakeholders</p>
-                      <p className="text-sm font-bold" style={{ color: darkMode ? '#e2e8f0' : '#1f2937' }}>
+                    <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}` }}>
+                      <p className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>Stakeholders</p>
+                      <p className="text-sm font-bold" style={{ color: darkMode ? '#dde5f0' : '#1f2937' }}>
                         {typeof selectedItem.stakeholders === 'object'
                           ? Object.entries(selectedItem.stakeholders || {})
                               .filter(([k, v]) => k !== 'othersLabel' && v && v !== 0)
@@ -402,8 +399,8 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
 
                 {}
                 {isProject && components.length > 0 && (
-                  <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}` }}>
-                    <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>CEST Components</p>
+                  <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}` }}>
+                    <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>CEST Components</p>
                     <div className="flex flex-wrap gap-2">
                       {components.map((c, i) => {
                         const componentKey = typeof c === 'object' ? c.id || c.component?.id || c : c;
@@ -419,10 +416,10 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
                             <span 
                               className="px-4 py-2 rounded-2xl text-xs font-bold cursor-help transition-all duration-300 hover:scale-110 hover:shadow-xl relative overflow-hidden group"
                               style={{ 
-                                background: `linear-gradient(135deg, ${COMP_COLORS[componentKey] || '#64748b'}15, ${COMP_COLORS[componentKey] || '#64748b'}25)`, 
-                                color: COMP_COLORS[componentKey] || '#64748b', 
-                                border: `2px solid ${COMP_COLORS[componentKey] || '#64748b'}40`,
-                                boxShadow: `0 4px 15px ${COMP_COLORS[componentKey] || '#64748b'}20`
+                                background: `linear-gradient(135deg, ${COMP_COLORS[componentKey] || '#5b6b82'}15, ${COMP_COLORS[componentKey] || '#5b6b82'}25)`, 
+                                color: COMP_COLORS[componentKey] || '#5b6b82', 
+                                border: `2px solid ${COMP_COLORS[componentKey] || '#5b6b82'}40`,
+                                boxShadow: `0 4px 15px ${COMP_COLORS[componentKey] || '#5b6b82'}20`
                               }}
                             >
                               {}
@@ -461,8 +458,8 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
                   if (linkedEquipment.length === 0) return null;
 
                   return (
-                    <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}` }}>
-                      <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                    <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}` }}>
+                      <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                         Equipment Details <span className="ml-2 px-2 py-0.5 rounded-full text-xs" style={{ background: '#10b98120', color: '#10b981' }}>
                           {linkedEquipment.length} item{linkedEquipment.length !== 1 ? 's' : ''}
                         </span>
@@ -488,7 +485,7 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
                                     Equipment #{index + 1}
                                   </span>
                                 </div>
-                                <h5 className="text-sm font-semibold mb-1" style={{ color: darkMode ? '#e2e8f0' : '#1f2937' }}>
+                                <h5 className="text-sm font-semibold mb-1" style={{ color: darkMode ? '#dde5f0' : '#1f2937' }}>
                                   {safeEquipmentName(eq) || 'Untitled Equipment'}
                                 </h5>
                                 <div className="flex items-center gap-3 text-xs mb-2" style={{ color: darkMode ? '#cbd5e1' : '#4b5563' }}>
@@ -510,9 +507,9 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
                                     <span 
                                       className="text-xs font-medium px-2 py-1 rounded-lg"
                                       style={{
-                                        background: `${COMP_COLORS[eq.component_id] || '#64748b'}20`,
-                                        color: COMP_COLORS[eq.component_id] || '#64748b',
-                                        border: `1px solid ${COMP_COLORS[eq.component_id] || '#64748b'}40`
+                                        background: `${COMP_COLORS[eq.component_id] || '#5b6b82'}20`,
+                                        color: COMP_COLORS[eq.component_id] || '#5b6b82',
+                                        border: `1px solid ${COMP_COLORS[eq.component_id] || '#5b6b82'}40`
                                       }}
                                     >
                                       {String(eq.component_id)?.toUpperCase() || 'N/A'}
@@ -521,14 +518,14 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
                                 )}
                               </div>
                               <div className="text-right">
-                                <p className="text-xs font-medium mb-1" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                                <p className="text-xs font-medium mb-1" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                                   Total Units
                                 </p>
                                 <p className="text-lg font-bold" style={{ color: '#10b981' }}>
                                   {eq.units || 0}
                                 </p>
                                 {eq.units_per_year && (
-                                  <p className="text-xs mt-1" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                                  <p className="text-xs mt-1" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                                     {eq.units_per_year}/year
                                   </p>
                                 )}
@@ -543,15 +540,15 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
 
                 {}
                 {isProject && benefTotal > 0 && (
-                  <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}` }}>
-                    <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                  <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}` }}>
+                    <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                       No. of Beneficiaries <span className="ml-2 px-2 py-0.5 rounded-full text-xs" style={{ background: '#004A9820', color: '#004A98' }}>Total: {benefTotal}</span>
                     </p>
                     <div className="grid grid-cols-3 md:grid-cols-6 gap-3">
                       {[['Male', benef.male], ['Female', benef.female], ['IPs', benef.ips], ['4Ps', benef.fourps], ['PWD', benef.pwd], ['Senior', benef.senior]].map(([label, val]) => (
-                        <div key={label} className="text-center p-2 rounded-xl" style={{ background: darkMode ? '#1e293b' : '#f1f5f9' }}>
-                          <p className="text-lg font-bold" style={{ color: darkMode ? '#e2e8f0' : '#1f2937' }}>{val || 0}</p>
-                          <p className="text-xs" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>{label}</p>
+                        <div key={label} className="text-center p-2 rounded-xl" style={{ background: darkMode ? '#12233b' : '#f1f5f9' }}>
+                          <p className="text-lg font-bold" style={{ color: darkMode ? '#dde5f0' : '#1f2937' }}>{val || 0}</p>
+                          <p className="text-xs" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>{label}</p>
                         </div>
                       ))}
                     </div>
@@ -560,12 +557,12 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
 
                 {}
                 {isProject && communities.length > 0 && (
-                  <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}` }}>
-                    <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>Community Types</p>
+                  <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}` }}>
+                    <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>Community Types</p>
                     <div className="flex flex-wrap gap-2">
                       {communities.map((c, i) => (
                         <span key={i} className="px-3 py-1.5 rounded-xl text-xs font-bold capitalize"
-                          style={{ background: darkMode ? '#334155' : '#e2e8f0', color: darkMode ? '#cbd5e1' : '#374151' }}>
+                          style={{ background: darkMode ? '#1f3350' : '#dde5f0', color: darkMode ? '#cbd5e1' : '#374151' }}>
                           🏘️ {c}
                         </span>
                       ))}
@@ -575,13 +572,13 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
 
                 {}
                 {selectedItem.file_name && selectedItem.file_data && (
-                  <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}` }}>
-                    <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>Attachment</p>
-                    <div className="flex items-center gap-3 p-3 rounded-xl" style={{ background: darkMode ? '#1e293b' : '#f1f5f9' }}>
+                  <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}` }}>
+                    <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>Attachment</p>
+                    <div className="flex items-center gap-3 p-3 rounded-xl" style={{ background: darkMode ? '#12233b' : '#f1f5f9' }}>
                       <FileText className="w-8 h-8 flex-shrink-0" style={{ color: '#ef4444' }} />
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-semibold truncate" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>{selectedItem.file_name}</p>
-                        <p className="text-xs" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>PDF Document</p>
+                        <p className="text-sm font-semibold truncate" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>{selectedItem.file_name}</p>
+                        <p className="text-xs" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>PDF Document</p>
                       </div>
                       <button
                         onClick={() => window.open(selectedItem.file_data, '_blank')}
@@ -598,13 +595,13 @@ export const MonitoringPage = ({ projects, equipment = [], darkMode }) => {
               {}
               <div className="px-6 pb-6 pt-4 flex justify-end gap-3 border-t sticky bottom-0"
                 style={{
-                  borderColor: darkMode ? '#334155' : '#e2e8f0',
-                  background: darkMode ? 'linear-gradient(145deg, #1e293b, #0f172a)' : 'linear-gradient(145deg, #ffffff, #f8fafc)'
+                  borderColor: darkMode ? '#1f3350' : '#dde5f0',
+                  background: darkMode ? 'linear-gradient(145deg, #12233b, #0b1b33)' : 'linear-gradient(145deg, #ffffff, #f1f5f9)'
                 }}>
                 <button
                   onClick={() => setShowDetailModal(false)}
                   className="px-5 py-2.5 rounded-xl text-sm font-bold transition-all hover:scale-105"
-                  style={{ background: darkMode ? '#334155' : '#f1f5f9', color: darkMode ? '#94a3b8' : '#64748b' }}>
+                  style={{ background: darkMode ? '#1f3350' : '#f1f5f9', color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                   Close
                 </button>
               </div>

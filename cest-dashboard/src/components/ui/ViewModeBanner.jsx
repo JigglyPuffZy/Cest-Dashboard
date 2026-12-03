@@ -6,7 +6,7 @@ export const ViewModeBanner = ({ darkMode, onSignIn }) => (
       className="relative overflow-hidden rounded-2xl"
       style={{
         background: darkMode
-          ? 'linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.85) 50%, rgba(15, 23, 42, 0.95) 100%)'
+          ? 'linear-gradient(135deg, rgba(11, 27, 51, 0.95) 0%, rgba(18, 35, 59, 0.85) 50%, rgba(11, 27, 51, 0.95) 100%)'
           : 'linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(239, 246, 255, 0.95) 50%, rgba(255, 255, 255, 0.98) 100%)',
         border: `1px solid ${darkMode ? 'rgba(59, 130, 246, 0.35)' : 'rgba(59, 130, 246, 0.22)'}`,
         boxShadow: darkMode
@@ -17,7 +17,7 @@ export const ViewModeBanner = ({ darkMode, onSignIn }) => (
       {}
       <div
         className="pointer-events-none absolute -left-16 -top-16 h-40 w-40 rounded-full blur-3xl opacity-40"
-        style={{ background: 'radial-gradient(circle, #3b82f6 0%, transparent 70%)' }}
+        style={{ background: 'radial-gradient(circle, #1f6fd1 0%, transparent 70%)' }}
       />
       <div
         className="pointer-events-none absolute -bottom-12 right-0 h-32 w-32 rounded-full blur-3xl opacity-30"
@@ -29,7 +29,7 @@ export const ViewModeBanner = ({ darkMode, onSignIn }) => (
           <div
             className="relative flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-2xl"
             style={{
-              background: 'linear-gradient(135deg, #004A98 0%, #0066CC 50%, #3b82f6 100%)',
+              background: 'linear-gradient(135deg, #004A98 0%, #0066CC 50%, #1f6fd1 100%)',
               boxShadow: '0 8px 24px rgba(0, 102, 204, 0.45)',
             }}
           >
@@ -37,11 +37,11 @@ export const ViewModeBanner = ({ darkMode, onSignIn }) => (
             <div
               className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full border-2"
               style={{
-                background: darkMode ? '#0f172a' : '#ffffff',
-                borderColor: darkMode ? '#334155' : '#e2e8f0',
+                background: darkMode ? '#0b1b33' : '#ffffff',
+                borderColor: darkMode ? '#1f3350' : '#dde5f0',
               }}
             >
-              <Eye className="h-3 w-3" style={{ color: '#3b82f6' }} />
+              <Eye className="h-3 w-3" style={{ color: '#1f6fd1' }} />
             </div>
           </div>
 
@@ -61,13 +61,13 @@ export const ViewModeBanner = ({ darkMode, onSignIn }) => (
             </div>
             <h3
               className="text-base font-bold sm:text-lg"
-              style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}
+              style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}
             >
               You&apos;re browsing in View Mode
             </h3>
             <p
               className="mt-1 max-w-xl text-xs leading-relaxed sm:text-sm"
-              style={{ color: darkMode ? '#94a3b8' : '#64748b' }}
+              style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}
             >
               Explore dashboards, charts, and project data freely. Sign in when you need to add, edit, or archive records.
             </p>
@@ -99,7 +99,7 @@ export const ViewModeBanner = ({ darkMode, onSignIn }) => (
             onClick={onSignIn}
             className="group flex w-full flex-shrink-0 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white transition-all duration-300 hover:scale-[1.02] hover:shadow-xl active:scale-[0.98] sm:w-auto"
             style={{
-              background: 'linear-gradient(135deg, #004A98 0%, #0066CC 55%, #3b82f6 100%)',
+              background: 'linear-gradient(135deg, #004A98 0%, #0066CC 55%, #1f6fd1 100%)',
               boxShadow: '0 10px 28px rgba(0, 102, 204, 0.4)',
             }}
           >

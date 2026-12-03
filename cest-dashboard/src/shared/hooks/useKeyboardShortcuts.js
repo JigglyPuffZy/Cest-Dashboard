@@ -8,8 +8,7 @@ export const useKeyboardShortcuts = (shortcuts) => {
         const keys = key.split('+').map(k => k.trim().toLowerCase());
         
         let matches = true;
-        
-        
+
         if (keys.includes('ctrl') || keys.includes('control')) {
           if (!event.ctrlKey && !event.metaKey) matches = false;
         }
@@ -19,14 +18,12 @@ export const useKeyboardShortcuts = (shortcuts) => {
         if (keys.includes('alt')) {
           if (!event.altKey) matches = false;
         }
-        
-        
+
         const mainKey = keys[keys.length - 1];
         if (event.key.toLowerCase() !== mainKey && event.code.toLowerCase() !== mainKey) {
           matches = false;
         }
-        
-        
+
         if (matches) {
           event.preventDefault();
           handler(event);
@@ -40,15 +37,4 @@ export const useKeyboardShortcuts = (shortcuts) => {
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [shortcuts]);
-};
-
-
-export const commonShortcuts = {
-  ESCAPE: 'escape',
-  SAVE: 'ctrl+s',
-  SEARCH: 'ctrl+k',
-  NEW: 'ctrl+n',
-  DELETE: 'delete',
-  ENTER: 'enter',
-  CLOSE: 'ctrl+w'
 };

@@ -42,7 +42,7 @@ export const Toast = ({
     },
     info: {
       icon: Info,
-      bg: '#3b82f6',
+      bg: '#1f6fd1',
       bgLight: 'rgba(59, 130, 246, 0.1)',
       border: '#2563eb'
     }
@@ -71,7 +71,7 @@ export const Toast = ({
       <div 
         className="flex items-center gap-3 p-4 rounded-xl shadow-2xl backdrop-blur-xl"
         style={{
-          background: 'rgba(15, 23, 42, 0.95)',
+          background: 'rgba(11, 27, 51, 0.95)',
           border: `2px solid ${config.border}`
         }}
       >

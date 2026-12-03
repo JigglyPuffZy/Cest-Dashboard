@@ -48,7 +48,7 @@ export function AnnouncementBanner({ darkMode }) {
           setVisible(false);
         }}
         className="p-1 rounded-lg shrink-0"
-        style={{ color: darkMode ? "#94a3b8" : "#64748b" }}
+        style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}
         aria-label="Dismiss announcement"
       >
         <X className="w-4 h-4" />

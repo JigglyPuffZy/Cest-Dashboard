@@ -31,13 +31,13 @@ export function PaginationBar({
   if (totalPages <= 1) return null;
 
   const inputStyle = getFilterInputStyle(darkMode);
-  const textMuted = darkMode ? "#94a3b8" : "#64748b";
-  const textPrimary = darkMode ? "#f8fafc" : "#0f172a";
+  const textMuted = darkMode ? "#94a3b8" : "#5b6b82";
+  const textPrimary = darkMode ? "#f1f5f9" : "#0b1b33";
   const activeBg = "linear-gradient(135deg, #004A98 0%, #0066CC 100%)";
 
   const navButtonStyle = (disabled) => ({
     ...(disabled ? inputStyle : {}),
-    background: disabled ? (darkMode ? "#1e293b" : "#f1f5f9") : activeBg,
+    background: disabled ? (darkMode ? "#12233b" : "#f1f5f9") : activeBg,
     color: disabled ? textMuted : "#ffffff",
     border: disabled ? inputStyle.border : "1px solid transparent",
   });
@@ -46,8 +46,8 @@ export function PaginationBar({
     <div
       className="flex flex-col gap-3 p-4 rounded-xl min-w-0 w-full"
       style={{
-        background: darkMode ? "#0f172a" : "#ffffff",
-        border: `1px solid ${darkMode ? "#1e293b" : "#e2e8f0"}`,
+        background: darkMode ? "#0b1b33" : "#ffffff",
+        border: `1px solid ${darkMode ? "#12233b" : "#dde5f0"}`,
       }}
     >
       <p className="text-xs sm:text-sm text-center sm:text-left leading-relaxed" style={{ color: textMuted }}>

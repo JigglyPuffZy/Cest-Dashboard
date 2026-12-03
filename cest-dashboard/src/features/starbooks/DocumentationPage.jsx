@@ -144,13 +144,13 @@ export const DocumentationPage = ({ darkMode, readOnly = false }) => {
 
   
   const theme = useMemo(() => ({
-    cardBg: darkMode ? 'rgba(30, 41, 59, 0.95)' : 'rgba(255, 255, 255, 0.98)',
+    cardBg: darkMode ? 'rgba(18, 35, 59, 0.95)' : 'rgba(255, 255, 255, 0.98)',
     borderColor: darkMode ? 'rgba(148, 163, 184, 0.1)' : 'rgba(226, 232, 240, 0.8)',
-    textPrimary: darkMode ? '#f8fafc' : '#0f172a',
+    textPrimary: darkMode ? '#f1f5f9' : '#0b1b33',
     textSecondary: darkMode ? '#94a3b8' : '#475569',
     hoverBg: darkMode ? 'rgba(51, 65, 85, 0.8)' : 'rgba(241, 245, 249, 0.9)',
-    inputBg: darkMode ? 'rgba(15, 23, 42, 0.95)' : 'rgba(248, 250, 252, 0.98)',
-    sectionBg: darkMode ? 'rgba(15, 23, 42, 0.95)' : 'rgba(241, 245, 249, 0.95)',
+    inputBg: darkMode ? 'rgba(11, 27, 51, 0.95)' : 'rgba(248, 250, 252, 0.98)',
+    sectionBg: darkMode ? 'rgba(11, 27, 51, 0.95)' : 'rgba(241, 245, 249, 0.95)',
   }), [darkMode]);
 
   
@@ -294,7 +294,7 @@ export const DocumentationPage = ({ darkMode, readOnly = false }) => {
         }}>
           <div className="flex items-center gap-3">
             <div className="p-3 rounded-lg" style={{ background: 'rgba(59, 130, 246, 0.15)' }}>
-              <ImageIcon className="w-6 h-6" style={{ color: '#3b82f6' }} />
+              <ImageIcon className="w-6 h-6" style={{ color: '#1f6fd1' }} />
             </div>
             <div>
               <div className="text-2xl font-bold" style={{ color: theme.textPrimary }}>{stats.total}</div>
@@ -440,7 +440,7 @@ export const DocumentationPage = ({ darkMode, readOnly = false }) => {
                     <span 
                       className="px-3 py-1 rounded-full text-xs font-bold"
                       style={{ 
-                        background: '#3b82f6', 
+                        background: '#1f6fd1', 
                         color: '#ffffff'
                       }}
                     >
@@ -462,7 +462,7 @@ export const DocumentationPage = ({ darkMode, readOnly = false }) => {
                 {}
                 <div className="p-4">
                   <div className="flex items-center gap-2 mb-2">
-                    <MapPin className="w-4 h-4" style={{ color: '#3b82f6' }} />
+                    <MapPin className="w-4 h-4" style={{ color: '#1f6fd1' }} />
                     <h3 className="text-base font-bold truncate" style={{ color: theme.textPrimary }}>
                       {item.city}
                     </h3>
@@ -515,7 +515,7 @@ export const DocumentationPage = ({ darkMode, readOnly = false }) => {
             }}>
               <div className="flex items-center gap-3">
                 <div className="p-3 rounded-xl" style={{ background: 'rgba(59, 130, 246, 0.15)' }}>
-                  <MapPin className="w-6 h-6" style={{ color: '#3b82f6' }} />
+                  <MapPin className="w-6 h-6" style={{ color: '#1f6fd1' }} />
                 </div>
                 <div>
                   <h2 className="text-xl font-bold" style={{ color: theme.textPrimary }}>
@@ -561,7 +561,7 @@ export const DocumentationPage = ({ darkMode, readOnly = false }) => {
                     <span
                       className="px-3 py-1 rounded-full text-xs font-bold"
                       style={{
-                        background: '#3b82f6',
+                        background: '#1f6fd1',
                         color: '#ffffff'
                       }}
                     >
@@ -605,7 +605,7 @@ export const DocumentationPage = ({ darkMode, readOnly = false }) => {
                     }}
                     className="px-4 py-2 rounded-xl font-semibold transition-all hover:scale-105 flex items-center gap-2"
                     style={{
-                      background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
+                      background: 'linear-gradient(135deg, #1f6fd1 0%, #2563eb 100%)',
                       color: '#ffffff',
                       boxShadow: '0 4px 12px rgba(59, 130, 246, 0.3)'
                     }}

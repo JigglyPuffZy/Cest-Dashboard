@@ -1,6 +1,6 @@
 import { MapPin, Package, Trash2, ChevronRight } from "lucide-react";
 import { getAllProvinces } from "../../shared/data/regionII";
-import { HoverTooltip } from "../ui/Tooltip";
+
 import { FilterBar, FilterSelect } from "../ui/FilterBar";
 import { ComponentBadges } from "../ui/ComponentBadges";
 import { safeProjectTitle, safeEquipmentName } from "../../shared/utils/safeRender";
@@ -75,8 +75,8 @@ export function ProjectRecordCard({
       onClick={onView}
       className="rounded-xl border transition-all duration-200 cursor-pointer min-w-0 overflow-hidden sm:hover:shadow-md active:scale-[0.99]"
       style={{
-        background: darkMode ? "#0f172a" : "#ffffff",
-        borderColor: darkMode ? "#1e293b" : "#e2e8f0",
+        background: darkMode ? "#0b1b33" : "#ffffff",
+        borderColor: darkMode ? "#12233b" : "#dde5f0",
         borderLeftWidth: "3px",
         borderLeftColor: accent,
       }}
@@ -87,7 +87,7 @@ export function ProjectRecordCard({
             <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md tabular-nums" style={{ background: `${accent}20`, color: accent }}>
               {project.year || "N/A"}
             </span>
-            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md" style={{ background: darkMode ? "#1e293b" : "#f1f5f9", color: darkMode ? "#cbd5e1" : "#475569" }}>
+            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md" style={{ background: darkMode ? "#12233b" : "#f1f5f9", color: darkMode ? "#cbd5e1" : "#475569" }}>
               {isProject ? `Project #${index + 1}` : `Record #${index + 1}`}
             </span>
             {project.status && (
@@ -112,17 +112,17 @@ export function ProjectRecordCard({
                 <Trash2 className="w-4 h-4" />
               </button>
             )}
-            <ChevronRight className="w-4 h-4 opacity-40 hidden sm:block" style={{ color: darkMode ? "#94a3b8" : "#64748b" }} />
+            <ChevronRight className="w-4 h-4 opacity-40 hidden sm:block" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }} />
           </div>
         </div>
 
-        <h3 className="font-sans text-sm sm:text-base font-semibold leading-snug mb-3 break-words" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
+        <h3 className="font-sans text-sm sm:text-base font-semibold leading-snug mb-3 break-words" style={{ color: darkMode ? "#f1f5f9" : "#0b1b33" }}>
           {title}
         </h3>
 
         <div className="flex items-start gap-2 mb-3 min-w-0">
-          <MapPin className="w-4 h-4 shrink-0 mt-0.5" style={{ color: darkMode ? "#64748b" : "#94a3b8" }} />
-          <div className="min-w-0 text-xs sm:text-sm leading-relaxed" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+          <MapPin className="w-4 h-4 shrink-0 mt-0.5" style={{ color: darkMode ? "#5b6b82" : "#94a3b8" }} />
+          <div className="min-w-0 text-xs sm:text-sm leading-relaxed" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}>
             <span className="font-medium" style={{ color: darkMode ? "#cbd5e1" : "#475569" }}>
               {municipality || "Unknown location"}
             </span>
@@ -134,10 +134,10 @@ export function ProjectRecordCard({
 
         <div
           className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-3 border-t"
-          style={{ borderColor: darkMode ? "#1e293b" : "#e2e8f0" }}
+          style={{ borderColor: darkMode ? "#12233b" : "#dde5f0" }}
         >
           <ComponentBadges components={project.components} darkMode={darkMode} />
-          <p className="text-base sm:text-lg font-bold tabular-nums shrink-0" style={{ color: "#3b82f6" }}>
+          <p className="text-base sm:text-lg font-bold tabular-nums shrink-0" style={{ color: "#1f6fd1" }}>
             {fmt(project.amountFunded || 0)}
           </p>
         </div>
@@ -163,8 +163,8 @@ export function EquipmentRecordCard({
       onClick={onView}
       className={`rounded-xl border transition-all duration-200 cursor-pointer min-w-0 overflow-hidden sm:hover:shadow-md active:scale-[0.99] ${nested ? "sm:ml-4" : ""}`}
       style={{
-        background: darkMode ? "rgba(15, 23, 42, 0.6)" : "#f8fafc",
-        borderColor: darkMode ? "#334155" : "#e2e8f0",
+        background: darkMode ? "rgba(11, 27, 51, 0.6)" : "#f1f5f9",
+        borderColor: darkMode ? "#1f3350" : "#dde5f0",
         borderLeftWidth: "3px",
         borderLeftColor: "#10b981",
       }}
@@ -175,7 +175,7 @@ export function EquipmentRecordCard({
             <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md tabular-nums" style={{ background: "#10b98120", color: "#10b981" }}>
               {item.year || "N/A"}
             </span>
-            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md" style={{ background: darkMode ? "#1e293b" : "#f1f5f9", color: darkMode ? "#cbd5e1" : "#475569" }}>
+            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md" style={{ background: darkMode ? "#12233b" : "#f1f5f9", color: darkMode ? "#cbd5e1" : "#475569" }}>
               Equipment #{index + 1}
             </span>
           </div>
@@ -196,11 +196,11 @@ export function EquipmentRecordCard({
           )}
         </div>
 
-        <h4 className="font-sans text-sm font-semibold mb-2 break-words" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
+        <h4 className="font-sans text-sm font-semibold mb-2 break-words" style={{ color: darkMode ? "#f1f5f9" : "#0b1b33" }}>
           {title}
         </h4>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}>
           <div className="flex items-start gap-1.5 min-w-0">
             <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5" />
             <span className="break-words">

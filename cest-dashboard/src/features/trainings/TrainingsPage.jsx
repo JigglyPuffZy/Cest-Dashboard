@@ -29,10 +29,6 @@ const dbTrainings = {
       .eq("id", id);
     if (error) throw error;
   },
-  async permanentDelete(id) {
-    const { error } = await supabase.from("trainings").delete().eq("id", id);
-    if (error) throw error;
-  },
 };
 
 const BLANK = {
@@ -82,9 +78,9 @@ function TrainingModal({ initial, onSave, onClose, darkMode }) {
   };
 
   const inp = {
-    background: darkMode ? "#0f172a" : "#fff",
-    border: `1px solid ${darkMode ? "#334155" : "#d1d5db"}`,
-    color: darkMode ? "#e2e8f0" : "#1f2937",
+    background: darkMode ? "#0b1b33" : "#fff",
+    border: `1px solid ${darkMode ? "#1f3350" : "#d1d5db"}`,
+    color: darkMode ? "#dde5f0" : "#1f2937",
     borderRadius: 10, padding: "10px 14px", fontSize: 13,
     width: "100%", outline: "none", boxSizing: "border-box",
   };
@@ -93,16 +89,16 @@ function TrainingModal({ initial, onSave, onClose, darkMode }) {
   return (
     <Modal onClose={onClose}>
       <ModalPanel maxWidth="max-w-[720px]">
-      <div style={{ background: darkMode ? "#0f172a" : "#fff", borderRadius: 16, width: "100%", maxHeight: "90vh", overflow: "auto", boxShadow: "0 32px 80px rgba(0,0,0,0.35)", border: `1px solid ${darkMode ? "#334155" : "#e5e7eb"}` }}>
+      <div style={{ background: darkMode ? "#0b1b33" : "#fff", borderRadius: 16, width: "100%", maxHeight: "90vh", overflow: "auto", boxShadow: "0 32px 80px rgba(0,0,0,0.35)", border: `1px solid ${darkMode ? "#1f3350" : "#e5e7eb"}` }}>
         {}
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 20px", borderBottom: `1px solid ${darkMode ? "#334155" : "#e5e7eb"}`, position: "sticky", top: 0, background: darkMode ? "#0f172a" : "#fff", zIndex: 1 }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 20px", borderBottom: `1px solid ${darkMode ? "#1f3350" : "#e5e7eb"}`, position: "sticky", top: 0, background: darkMode ? "#0b1b33" : "#fff", zIndex: 1 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <div style={{ width: 36, height: 36, borderRadius: 10, background: "linear-gradient(135deg,#004A98,#10b981)", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <GraduationCap size={18} color="#fff" />
             </div>
             <div>
-              <h2 style={{ margin: 0, fontSize: 16, fontWeight: 900, color: darkMode ? "#f8fafc" : "#0f172a" }}>{initial ? "Edit Training" : "Add Training"}</h2>
-              <p style={{ margin: 0, fontSize: 11, color: darkMode ? "#64748b" : "#94a3b8" }}>Fill in the training details below</p>
+              <h2 style={{ margin: 0, fontSize: 16, fontWeight: 900, color: darkMode ? "#f1f5f9" : "#0b1b33" }}>{initial ? "Edit Training" : "Add Training"}</h2>
+              <p style={{ margin: 0, fontSize: 11, color: darkMode ? "#5b6b82" : "#94a3b8" }}>Fill in the training details below</p>
             </div>
           </div>
           <button onClick={onClose} style={{ background: "none", border: "none", cursor: "pointer", color: "#ef4444", padding: 4 }}><X size={20} /></button>
@@ -119,7 +115,7 @@ function TrainingModal({ initial, onSave, onClose, darkMode }) {
           {}
           <div style={{ marginBottom: 14 }}>
             <label style={lbl}>Community / Beneficiaries <span style={{ color: "#ef4444" }}>*</span></label>
-            <input value={f.community} onChange={e => set("community", e.target.value)} style={{ ...inp, borderColor: errors.community ? "#ef4444" : (darkMode ? "#334155" : "#d1d5db") }} placeholder="Enter community" />
+            <input value={f.community} onChange={e => set("community", e.target.value)} style={{ ...inp, borderColor: errors.community ? "#ef4444" : (darkMode ? "#1f3350" : "#d1d5db") }} placeholder="Enter community" />
             {errors.community && <span style={{ color: "#ef4444", fontSize: 11 }}>{errors.community}</span>}
           </div>
 
@@ -127,7 +123,7 @@ function TrainingModal({ initial, onSave, onClose, darkMode }) {
           <div style={{ marginBottom: 14 }}>
             <label style={lbl}>List of Trainings Conducted <span style={{ color: "#ef4444" }}>*</span></label>
             <textarea value={f.title} onChange={e => set("title", e.target.value)}
-              style={{ ...inp, borderColor: errors.title ? "#ef4444" : (darkMode ? "#334155" : "#d1d5db"), minHeight: 90, resize: "vertical", lineHeight: 1.6, fontFamily: "inherit" }}
+              style={{ ...inp, borderColor: errors.title ? "#ef4444" : (darkMode ? "#1f3350" : "#d1d5db"), minHeight: 90, resize: "vertical", lineHeight: 1.6, fontFamily: "inherit" }}
               placeholder="Type training titles..." />
             {errors.title && <span style={{ color: "#ef4444", fontSize: 11 }}>{errors.title}</span>}
           </div>
@@ -159,8 +155,8 @@ function TrainingModal({ initial, onSave, onClose, darkMode }) {
             <div style={{ display: "flex", flexWrap: "wrap", gap: 7 }}>
               {Object.entries(BENEF_TYPES).map(([k, v]) => (
                 <button key={k} type="button" onClick={() => toggleBenef(k)} style={{
-                  background: f.beneficiary_types.includes(k) ? "#004A98" : (darkMode ? "#1e293b" : "#f3f4f6"),
-                  border: `1px solid ${f.beneficiary_types.includes(k) ? "#004A98" : (darkMode ? "#334155" : "#d1d5db")}`,
+                  background: f.beneficiary_types.includes(k) ? "#004A98" : (darkMode ? "#12233b" : "#f3f4f6"),
+                  border: `1px solid ${f.beneficiary_types.includes(k) ? "#004A98" : (darkMode ? "#1f3350" : "#d1d5db")}`,
                   color: f.beneficiary_types.includes(k) ? "#fff" : (darkMode ? "#94a3b8" : "#374151"),
                   borderRadius: 8, padding: "6px 14px", fontSize: 11, fontWeight: 700, cursor: "pointer",
                   display: "flex", alignItems: "center", gap: 4,
@@ -186,7 +182,7 @@ function TrainingModal({ initial, onSave, onClose, darkMode }) {
 
           {}
           <div style={{ display: "flex", gap: 10, justifyContent: "flex-end", paddingTop: 4 }}>
-            <button onClick={onClose} style={{ background: darkMode ? "#1e293b" : "#f3f4f6", border: `1px solid ${darkMode ? "#334155" : "#d1d5db"}`, color: darkMode ? "#94a3b8" : "#374151", borderRadius: 10, padding: "10px 22px", cursor: "pointer", fontSize: 13, fontWeight: 600 }}>Cancel</button>
+            <button onClick={onClose} style={{ background: darkMode ? "#12233b" : "#f3f4f6", border: `1px solid ${darkMode ? "#1f3350" : "#d1d5db"}`, color: darkMode ? "#94a3b8" : "#374151", borderRadius: 10, padding: "10px 22px", cursor: "pointer", fontSize: 13, fontWeight: 600 }}>Cancel</button>
             <button onClick={submit} disabled={saving} style={{ background: "linear-gradient(135deg,#004A98,#10b981)", border: "none", color: "#fff", borderRadius: 10, padding: "10px 28px", cursor: "pointer", fontSize: 13, fontWeight: 800, opacity: saving ? 0.7 : 1 }}>
               {saving ? "Saving…" : "💾 Save Training"}
             </button>
@@ -211,14 +207,14 @@ export default function TrainingsPage({ darkMode = false, onArchiveTraining, rea
 
   const load = async () => {
     try { setTrainings(await dbTrainings.getAll()); }
-    catch (e) { showToast("Failed to load trainings", "#ef4444"); }
+    catch { showToast("Failed to load trainings", "#ef4444"); }
     finally { setLoading(false); }
   };
 
   const handleSave = async (data) => {
     try {
       if (data.id) {
-        const { id, created_at, ...rest } = data;
+        const { id, created_at: _createdAt, ...rest } = data;
         const updated = await dbTrainings.update(id, rest);
         setTrainings(ts => ts.map(t => t.id === id ? updated : t));
         showToast("Training updated");
@@ -256,13 +252,13 @@ export default function TrainingsPage({ darkMode = false, onArchiveTraining, rea
   const totalBenef = filtered.reduce((s, t) => s + Number(t.total || 0), 0);
 
   const card = {
-    background: darkMode ? "linear-gradient(145deg,#0f172a,#1e293b)" : "#fff",
-    border: `1px solid ${darkMode ? "#334155" : "#e2e8f0"}`,
+    background: darkMode ? "linear-gradient(145deg,#0b1b33,#12233b)" : "#fff",
+    border: `1px solid ${darkMode ? "#1f3350" : "#dde5f0"}`,
     borderRadius: 24,
     boxShadow: darkMode ? "0 4px 16px rgba(0,0,0,0.3)" : "0 4px 12px rgba(0,0,0,0.06)",
   };
-  const textPrimary = darkMode ? "#f8fafc" : "#0f172a";
-  const textSub = darkMode ? "#94a3b8" : "#64748b";
+  const textPrimary = darkMode ? "#f1f5f9" : "#0b1b33";
+  const textSub = darkMode ? "#94a3b8" : "#5b6b82";
 
   return (
     <div className="w-full min-w-0 space-y-5">
@@ -288,7 +284,7 @@ export default function TrainingsPage({ darkMode = false, onArchiveTraining, rea
             <h3 style={{ margin: "0 0 8px", color: textPrimary, fontSize: 17, fontWeight: 800 }}>Delete Training?</h3>
             <p style={{ color: textSub, fontSize: 13, marginBottom: 24 }}>"{modal.data.title?.slice(0, 60)}{modal.data.title?.length > 60 ? "…" : ""}"</p>
             <div style={{ display: "flex", gap: 10 }}>
-              <button onClick={() => setModal(null)} style={{ flex: 1, padding: "10px 0", borderRadius: 10, border: `1px solid ${darkMode ? "#334155" : "#d1d5db"}`, background: darkMode ? "#1e293b" : "#f3f4f6", color: textSub, fontWeight: 700, cursor: "pointer" }}>Cancel</button>
+              <button onClick={() => setModal(null)} style={{ flex: 1, padding: "10px 0", borderRadius: 10, border: `1px solid ${darkMode ? "#1f3350" : "#d1d5db"}`, background: darkMode ? "#12233b" : "#f3f4f6", color: textSub, fontWeight: 700, cursor: "pointer" }}>Cancel</button>
               <button onClick={() => handleDelete(modal.data.id)} style={{ flex: 1, padding: "10px 0", borderRadius: 10, border: "none", background: "linear-gradient(135deg,#ef4444,#dc2626)", color: "#fff", fontWeight: 800, cursor: "pointer" }}>Delete</button>
             </div>
           </div>
@@ -337,7 +333,7 @@ export default function TrainingsPage({ darkMode = false, onArchiveTraining, rea
       <div style={{ ...card, padding: "16px 20px", marginBottom: 20 }}>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
           {}
-          <div style={{ display: "flex", gap: 4, padding: 4, borderRadius: 10, background: darkMode ? "#1e293b" : "#f1f5f9" }}>
+          <div style={{ display: "flex", gap: 4, padding: 4, borderRadius: 10, background: darkMode ? "#12233b" : "#f1f5f9" }}>
             {[{ id: "list", icon: <BookOpen size={14} />, label: "List" }, { id: "stats", icon: <BarChart3 size={14} />, label: "Stats" }].map(t => (
               <button key={t.id} onClick={() => setView(t.id)} style={{ display: "flex", alignItems: "center", gap: 6, padding: "7px 16px", borderRadius: 8, border: "none", cursor: "pointer", fontSize: 13, fontWeight: 700, background: view === t.id ? "linear-gradient(135deg,#004A98,#0066CC)" : "transparent", color: view === t.id ? "#fff" : textSub, boxShadow: view === t.id ? "0 2px 8px rgba(0,74,152,0.3)" : "none" }}>
                 {t.icon}{t.label}
@@ -349,12 +345,12 @@ export default function TrainingsPage({ darkMode = false, onArchiveTraining, rea
           <div style={{ flex: 1, minWidth: 200, position: "relative" }}>
             <Search size={14} style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", color: textSub }} />
             <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search training / community / municipality…"
-              style={{ width: "100%", paddingLeft: 36, paddingRight: 14, paddingTop: 10, paddingBottom: 10, borderRadius: 10, border: `1px solid ${darkMode ? "#334155" : "#e2e8f0"}`, background: darkMode ? "#0f172a" : "#f8fafc", color: textPrimary, fontSize: 13, outline: "none", boxSizing: "border-box" }} />
+              style={{ width: "100%", paddingLeft: 36, paddingRight: 14, paddingTop: 10, paddingBottom: 10, borderRadius: 10, border: `1px solid ${darkMode ? "#1f3350" : "#dde5f0"}`, background: darkMode ? "#0b1b33" : "#f1f5f9", color: textPrimary, fontSize: 13, outline: "none", boxSizing: "border-box" }} />
           </div>
 
           {}
           <select value={yearFilter} onChange={e => setYearFilter(e.target.value)}
-            style={{ padding: "10px 14px", borderRadius: 10, border: `1px solid ${darkMode ? "#334155" : "#e2e8f0"}`, background: darkMode ? "#0f172a" : "#f8fafc", color: textPrimary, fontSize: 13, outline: "none", minWidth: 130 }}>
+            style={{ padding: "10px 14px", borderRadius: 10, border: `1px solid ${darkMode ? "#1f3350" : "#dde5f0"}`, background: darkMode ? "#0b1b33" : "#f1f5f9", color: textPrimary, fontSize: 13, outline: "none", minWidth: 130 }}>
             {years.map(y => <option key={y}>{y}</option>)}
           </select>
 
@@ -390,7 +386,7 @@ export default function TrainingsPage({ darkMode = false, onArchiveTraining, rea
                         {t.municipality && <span style={{ fontSize: 12, fontWeight: 600, color: textSub }}>{t.municipality}</span>}
                         {t.date && <span style={{ fontSize: 11, color: textSub }}>{t.date}</span>}
                         {t.component && (
-                          <span style={{ fontSize: 11, fontWeight: 700, padding: "3px 10px", borderRadius: 6, background: `${COMP_COLORS[t.component] || "#64748b"}20`, color: COMP_COLORS[t.component] || "#64748b", border: `1px solid ${COMP_COLORS[t.component] || "#64748b"}40` }}>
+                          <span style={{ fontSize: 11, fontWeight: 700, padding: "3px 10px", borderRadius: 6, background: `${COMP_COLORS[t.component] || "#5b6b82"}20`, color: COMP_COLORS[t.component] || "#5b6b82", border: `1px solid ${COMP_COLORS[t.component] || "#5b6b82"}40` }}>
                             {t.component.toUpperCase()}
                           </span>
                         )}
@@ -419,7 +415,7 @@ export default function TrainingsPage({ darkMode = false, onArchiveTraining, rea
 
                   {}
                   {!readOnly && (
-                  <div style={{ display: "flex", gap: 8, marginTop: 14, paddingTop: 12, borderTop: `1px solid ${darkMode ? "#1e293b" : "#f1f5f9"}` }}>
+                  <div style={{ display: "flex", gap: 8, marginTop: 14, paddingTop: 12, borderTop: `1px solid ${darkMode ? "#12233b" : "#f1f5f9"}` }}>
                     <button onClick={() => setModal({ type: "edit", data: t })} style={{ display: "flex", alignItems: "center", gap: 6, padding: "7px 16px", borderRadius: 8, border: "1px solid #bfdbfe", background: "#eff6ff", color: "#1e40af", fontSize: 12, fontWeight: 700, cursor: "pointer" }}>
                       <Edit2 size={13} /> Edit
                     </button>
@@ -447,7 +443,7 @@ export default function TrainingsPage({ darkMode = false, onArchiveTraining, rea
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           {}
           <div style={card}>
-            <div style={{ padding: "18px 24px", borderBottom: `1px solid ${darkMode ? "#334155" : "#e2e8f0"}` }}>
+            <div style={{ padding: "18px 24px", borderBottom: `1px solid ${darkMode ? "#1f3350" : "#dde5f0"}` }}>
               <h3 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: textPrimary }}>Component Distribution</h3>
             </div>
             <div style={{ padding: "18px 24px" }}>
@@ -461,7 +457,7 @@ export default function TrainingsPage({ darkMode = false, onArchiveTraining, rea
                       <span style={{ fontSize: 13, fontWeight: 600, color: textPrimary }}>{name}</span>
                       <span style={{ fontSize: 13, fontWeight: 800, color: COMP_COLORS[key] }}>{count} ({pct}%)</span>
                     </div>
-                    <div style={{ height: 8, borderRadius: 99, background: darkMode ? "#1e293b" : "#e5e7eb" }}>
+                    <div style={{ height: 8, borderRadius: 99, background: darkMode ? "#12233b" : "#e5e7eb" }}>
                       <div style={{ height: "100%", borderRadius: 99, width: `${pct}%`, background: `linear-gradient(90deg,${COMP_COLORS[key]},${COMP_COLORS[key]}99)`, transition: "width .5s" }} />
                     </div>
                   </div>
@@ -473,14 +469,14 @@ export default function TrainingsPage({ darkMode = false, onArchiveTraining, rea
 
           {}
           <div style={card}>
-            <div style={{ padding: "18px 24px", borderBottom: `1px solid ${darkMode ? "#334155" : "#e2e8f0"}` }}>
+            <div style={{ padding: "18px 24px", borderBottom: `1px solid ${darkMode ? "#1f3350" : "#dde5f0"}` }}>
               <h3 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: textPrimary }}>Beneficiary Types</h3>
             </div>
             <div style={{ padding: "18px 24px", display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(200px,1fr))", gap: 12 }}>
               {Object.entries(BENEF_TYPES).map(([k, v]) => {
                 const count = trainings.filter(t => (t.beneficiary_types || []).includes(k)).length;
                 return (
-                  <div key={k} style={{ padding: "14px 16px", borderRadius: 10, background: darkMode ? "#1e293b" : "#f8fafc", border: `1px solid ${darkMode ? "#334155" : "#e2e8f0"}` }}>
+                  <div key={k} style={{ padding: "14px 16px", borderRadius: 10, background: darkMode ? "#12233b" : "#f1f5f9", border: `1px solid ${darkMode ? "#1f3350" : "#dde5f0"}` }}>
                     <p style={{ margin: "0 0 4px", fontSize: 11, fontWeight: 700, color: textSub, textTransform: "uppercase" }}>{v}</p>
                     <p style={{ margin: 0, fontSize: 24, fontWeight: 900, color: textPrimary }}>{count}</p>
                     <p style={{ margin: 0, fontSize: 11, color: textSub }}>trainings</p>

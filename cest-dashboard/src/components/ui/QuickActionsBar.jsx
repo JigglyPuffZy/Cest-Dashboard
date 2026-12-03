@@ -7,11 +7,11 @@ const ACTIONS = [
   { id: "reports", icon: FileSpreadsheet, label: "Reports", hint: "PDF & CSV export", color: "#004A98", adminOnly: false },
   { id: "trainings", icon: GraduationCap, label: "Trainings", hint: "Capacity building", color: "#10b981", adminOnly: false },
   { id: "admin", icon: Shield, label: "User Access", hint: "Approve guests", color: "#f59e0b", adminOnly: true },
-  { id: "archive", icon: Archive, label: "Archive", hint: "Restore records", color: "#64748b", adminOnly: false },
-  { id: "dataentry", icon: FileText, label: "Browse Records", hint: "Search all entries", color: "#3b82f6", adminOnly: false },
+  { id: "archive", icon: Archive, label: "Archive", hint: "Restore records", color: "#5b6b82", adminOnly: false },
+  { id: "dataentry", icon: FileText, label: "Browse Records", hint: "Search all entries", color: "#1f6fd1", adminOnly: false },
 ];
 
-export function QuickActionsBar({ darkMode, onNavigate, isAdmin = false, canManageUsers = false, isReadOnly = false, className = "" }) {
+export function QuickActionsBar({ darkMode, onNavigate, canManageUsers = false, isReadOnly = false, className = "" }) {
   if (!onNavigate) return null;
 
   const visible = ACTIONS.filter((action) => {
@@ -29,10 +29,10 @@ export function QuickActionsBar({ darkMode, onNavigate, isAdmin = false, canMana
             key={action.label}
             type="button"
             onClick={() => onNavigate(action.id)}
-            className="group text-left rounded-2xl p-3 border transition-all duration-200 hover:-translate-y-0.5 cest-action-chip"
+            className="group text-left rounded-2xl p-3.5 border transition-all duration-200 hover:-translate-y-0.5 cest-action-chip"
             style={{
-              background: darkMode ? "rgba(15, 23, 42, 0.55)" : "#ffffff",
-              borderColor: darkMode ? "#334155" : "#e2e8f0",
+              background: darkMode ? "rgba(255, 255, 255, 0.04)" : "#f6f9fd",
+              borderColor: darkMode ? "rgba(148,163,184,0.16)" : "rgba(11, 27, 51,0.06)",
             }}
           >
             <div className="flex items-start justify-between gap-2 mb-2">
@@ -47,10 +47,10 @@ export function QuickActionsBar({ darkMode, onNavigate, isAdmin = false, canMana
                 style={{ color: action.color }}
               />
             </div>
-            <p className="text-xs font-bold mb-0.5" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
+            <p className="text-[13px] font-bold mb-0.5" style={{ color: darkMode ? "#f1f5f9" : "#0b1b33" }}>
               {action.label}
             </p>
-            <p className="text-[10px] leading-snug" style={{ color: darkMode ? "#64748b" : "#94a3b8" }}>
+            <p className="text-[11px] leading-snug" style={{ color: darkMode ? "#8a9bb3" : "#5b6b82" }}>
               {action.hint}
             </p>
           </button>

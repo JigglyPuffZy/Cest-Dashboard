@@ -54,7 +54,7 @@ export function GuestWaitingScreen({
 
   const backgroundStyle = {
     background: darkMode
-      ? "linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%)"
+      ? "linear-gradient(135deg, #0b1b33 0%, #12233b 50%, #0b1b33 100%)"
       : "linear-gradient(135deg, #004A98 0%, #0066CC 50%, #004A98 100%)",
   };
 
@@ -139,7 +139,7 @@ export function GuestWaitingScreen({
             <div
               className="rounded-2xl p-5 mb-6 text-left"
               style={{
-                background: darkMode ? "rgba(15, 23, 42, 0.85)" : "rgba(255, 255, 255, 0.12)",
+                background: darkMode ? "rgba(11, 27, 51, 0.85)" : "rgba(255, 255, 255, 0.12)",
                 border: "1px solid rgba(255, 255, 255, 0.15)",
                 backdropFilter: "blur(12px)",
               }}

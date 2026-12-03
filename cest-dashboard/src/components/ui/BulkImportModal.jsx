@@ -19,9 +19,9 @@ export function BulkImportModal({ isOpen, onClose, onImport, darkMode }) {
   const [error, setError] = useState("");
   const [importing, setImporting] = useState(false);
 
-  const ink = darkMode ? "#f8fafc" : "#0f172a";
-  const muted = darkMode ? "#94a3b8" : "#64748b";
-  const line = darkMode ? "#334155" : "#e2e8f0";
+  const ink = darkMode ? "#f1f5f9" : "#0b1b33";
+  const muted = darkMode ? "#94a3b8" : "#5b6b82";
+  const line = darkMode ? "#1f3350" : "#dde5f0";
 
   const handleFile = async (file) => {
     setError("");
@@ -96,7 +96,7 @@ export function BulkImportModal({ isOpen, onClose, onImport, darkMode }) {
 
         <label
           className="flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed p-8 cursor-pointer transition-colors hover:border-[#004A98]"
-          style={{ borderColor: line, background: darkMode ? "#1e293b" : "#f8fafc" }}
+          style={{ borderColor: line, background: darkMode ? "#12233b" : "#f1f5f9" }}
         >
           <Upload className="w-8 h-8" style={{ color: "#004A98" }} />
           <span className="text-sm font-semibold" style={{ color: ink }}>Choose CSV file</span>

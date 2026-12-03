@@ -9,8 +9,8 @@ export function SavedFiltersBar({
   onReset,
   saveLabel = "Save filter",
 }) {
-  const muted = darkMode ? "#94a3b8" : "#64748b";
-  const line = darkMode ? "#334155" : "#e2e8f0";
+  const muted = darkMode ? "#94a3b8" : "#5b6b82";
+  const line = darkMode ? "#1f3350" : "#dde5f0";
 
   const handleSave = () => {
     const name = window.prompt("Name this filter preset:");
@@ -45,7 +45,7 @@ export function SavedFiltersBar({
             type="button"
             onClick={() => onApplyPreset?.(preset.id)}
             className="px-2.5 py-1.5 text-xs font-semibold"
-            style={{ color: darkMode ? "#e2e8f0" : "#0f172a" }}
+            style={{ color: darkMode ? "#dde5f0" : "#0b1b33" }}
           >
             {preset.name}
           </button>

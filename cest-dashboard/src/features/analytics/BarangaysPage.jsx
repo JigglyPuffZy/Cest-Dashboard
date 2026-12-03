@@ -104,15 +104,15 @@ export const BarangaysPage = ({ projects, darkMode }) => {
   
 
   const card = {
-    background: darkMode ? "#0f172a" : "#ffffff",
-    border: `1px solid ${darkMode ? "#1e293b" : "#e5e7eb"}`,
+    background: darkMode ? "#0b1b33" : "#ffffff",
+    border: `1px solid ${darkMode ? "#12233b" : "#e5e7eb"}`,
     boxShadow: darkMode
       ? "0 1px 3px rgba(0,0,0,0.5)"
       : "0 1px 3px rgba(0,0,0,0.05)",
   };
 
-  const label = { color: darkMode ? "#f8fafc" : "#0f172a" };
-  const muted = { color: darkMode ? "#94a3b8" : "#64748b" };
+  const label = { color: darkMode ? "#f1f5f9" : "#0b1b33" };
+  const muted = { color: darkMode ? "#94a3b8" : "#5b6b82" };
 
   const getStatusColor = (status) => {
     if (status === "Ongoing")
@@ -151,9 +151,9 @@ export const BarangaysPage = ({ projects, darkMode }) => {
             onClick={() => navigate(`/analytics/provinces/${provinceId}`)}
             className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-semibold"
             style={{
-              background: darkMode ? "#1e293b" : "#f8fafc",
-              color: darkMode ? "#f8fafc" : "#0f172a",
-              border: `1px solid ${darkMode ? "#334155" : "#e2e8f0"}`,
+              background: darkMode ? "#12233b" : "#f1f5f9",
+              color: darkMode ? "#f1f5f9" : "#0b1b33",
+              border: `1px solid ${darkMode ? "#1f3350" : "#dde5f0"}`,
             }}
           >
             <ArrowLeft className="w-4 h-4" />
@@ -175,7 +175,7 @@ export const BarangaysPage = ({ projects, darkMode }) => {
             label: "Barangays",
             value: barangays.length,
             icon: MapPin,
-            color: "#3b82f6",
+            color: "#1f6fd1",
           },
           {
             label: "Total Budget",
@@ -222,13 +222,13 @@ export const BarangaysPage = ({ projects, darkMode }) => {
           placeholder="Search barangays..."
           className="w-full px-4 py-2.5 rounded-lg text-sm font-medium outline-none transition-all duration-200"
           style={{
-            background: darkMode ? "#1e293b" : "#f8fafc",
-            color: darkMode ? "#f8fafc" : "#0f172a",
-            border: `1px solid ${darkMode ? "#334155" : "#e2e8f0"}`,
+            background: darkMode ? "#12233b" : "#f1f5f9",
+            color: darkMode ? "#f1f5f9" : "#0b1b33",
+            border: `1px solid ${darkMode ? "#1f3350" : "#dde5f0"}`,
           }}
           onFocus={(e) => (e.target.style.borderColor = "#004A98")}
           onBlur={(e) =>
-            (e.target.style.borderColor = darkMode ? "#334155" : "#e2e8f0")
+            (e.target.style.borderColor = darkMode ? "#1f3350" : "#dde5f0")
           }
         />
       </div>
@@ -252,7 +252,7 @@ export const BarangaysPage = ({ projects, darkMode }) => {
                   dataKey="name"
                   tick={{
                     fontSize: 9,
-                    fill: darkMode ? "#94a3b8" : "#64748b",
+                    fill: darkMode ? "#94a3b8" : "#5b6b82",
                     fontWeight: 500,
                   }}
                   angle={-45}
@@ -260,7 +260,7 @@ export const BarangaysPage = ({ projects, darkMode }) => {
                   interval={0}
                   tickLine={false}
                   axisLine={{
-                    stroke: darkMode ? "#334155" : "#e5e7eb",
+                    stroke: darkMode ? "#1f3350" : "#e5e7eb",
                     strokeWidth: 1,
                   }}
                   height={100}
@@ -268,7 +268,7 @@ export const BarangaysPage = ({ projects, darkMode }) => {
                 <YAxis
                   tick={{
                     fontSize: 11,
-                    fill: darkMode ? "#94a3b8" : "#64748b",
+                    fill: darkMode ? "#94a3b8" : "#5b6b82",
                     fontWeight: 500,
                   }}
                   tickFormatter={fmtChart}
@@ -321,19 +321,19 @@ export const BarangaysPage = ({ projects, darkMode }) => {
                   dataKey="year"
                   tick={{
                     fontSize: 11,
-                    fill: darkMode ? "#94a3b8" : "#64748b",
+                    fill: darkMode ? "#94a3b8" : "#5b6b82",
                     fontWeight: 500,
                   }}
                   tickLine={false}
                   axisLine={{
-                    stroke: darkMode ? "#334155" : "#e5e7eb",
+                    stroke: darkMode ? "#1f3350" : "#e5e7eb",
                     strokeWidth: 1,
                   }}
                 />
                 <YAxis
                   tick={{
                     fontSize: 11,
-                    fill: darkMode ? "#94a3b8" : "#64748b",
+                    fill: darkMode ? "#94a3b8" : "#5b6b82",
                     fontWeight: 500,
                   }}
                   tickFormatter={fmtChart}
@@ -396,11 +396,11 @@ export const BarangaysPage = ({ projects, darkMode }) => {
                 <div className="text-right">
                   <p
                     className="text-xs font-medium mb-1"
-                    style={{ color: darkMode ? "#64748b" : "#94a3b8" }}
+                    style={{ color: darkMode ? "#5b6b82" : "#94a3b8" }}
                   >
                     Total Budget
                   </p>
-                  <p className="text-xl font-bold" style={{ color: "#3b82f6" }}>
+                  <p className="text-xl font-bold" style={{ color: "#1f6fd1" }}>
                     {fmt(barangay.totalBudget)}
                   </p>
                 </div>
@@ -412,8 +412,8 @@ export const BarangaysPage = ({ projects, darkMode }) => {
                     key={project.id ?? idx}
                     className="p-4 rounded-lg border"
                     style={{
-                      background: darkMode ? "#1e293b" : "#f8fafc",
-                      borderColor: darkMode ? "#334155" : "#e2e8f0",
+                      background: darkMode ? "#12233b" : "#f1f5f9",
+                      borderColor: darkMode ? "#1f3350" : "#dde5f0",
                     }}
                   >
                     <div className="flex items-start justify-between gap-4">
@@ -454,7 +454,7 @@ export const BarangaysPage = ({ projects, darkMode }) => {
                         </div>
                       </div>
                       <div className="text-right">
-                        <p className="text-lg font-semibold" style={{ color: "#3b82f6" }}>
+                        <p className="text-lg font-semibold" style={{ color: "#1f6fd1" }}>
                           {fmt(project.amountFunded || 0)}
                         </p>
                       </div>

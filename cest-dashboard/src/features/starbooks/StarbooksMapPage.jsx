@@ -23,7 +23,7 @@ L.Icon.Default.mergeOptions({
 
 const STATUS_COLORS = {
   active: "#10b981",
-  inactive: "#64748b",
+  inactive: "#5b6b82",
   maintenance: "#f59e0b",
   decommissioned: "#ef4444",
 };
@@ -63,10 +63,10 @@ export function StarbooksMapPage({ darkMode, readOnly = false }) {
   const [selectedId, setSelectedId] = useState(null);
   const [savingId, setSavingId] = useState(null);
 
-  const ink = darkMode ? "#f8fafc" : "#0f172a";
-  const muted = darkMode ? "#94a3b8" : "#64748b";
-  const card = darkMode ? "rgba(30, 41, 59, 0.55)" : "#ffffff";
-  const line = darkMode ? "#334155" : "#e2e8f0";
+  const ink = darkMode ? "#f1f5f9" : "#0b1b33";
+  const muted = darkMode ? "#94a3b8" : "#5b6b82";
+  const card = darkMode ? "rgba(18, 35, 59, 0.55)" : "#ffffff";
+  const line = darkMode ? "#1f3350" : "#dde5f0";
 
   const provinceOptions = useMemo(
     () => ["all", ...Object.values(PROVINCE_CENTERS).map((p) => p.label)],
@@ -219,9 +219,9 @@ export function StarbooksMapPage({ darkMode, readOnly = false }) {
       marker.bindPopup(`
         <div style="min-width:200px;font-family:Inter,sans-serif;font-size:13px;line-height:1.45">
           <strong style="color:#004A98">${title}</strong><br/>
-          <span style="color:#64748b">${unit.municipality || "—"}, ${unit.province || "—"}</span><br/>
+          <span style="color:#5b6b82">${unit.municipality || "—"}, ${unit.province || "—"}</span><br/>
           <span style="display:inline-block;margin-top:6px;padding:2px 8px;border-radius:999px;background:${color}22;color:${color};font-size:11px;font-weight:700">${unit.status || "Unknown"}</span>
-          <p style="margin:8px 0 0;font-size:11px;color:#64748b">${precisionLabel}${label ? ` · ${label}` : ""}</p>
+          <p style="margin:8px 0 0;font-size:11px;color:#5b6b82">${precisionLabel}${label ? ` · ${label}` : ""}</p>
         </div>
       `);
 
@@ -297,7 +297,7 @@ export function StarbooksMapPage({ darkMode, readOnly = false }) {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {[
           { label: "Units shown", value: stats.total, color: "#004A98" },
-          { label: "On map", value: stats.onMap, color: "#3b82f6" },
+          { label: "On map", value: stats.onMap, color: "#1f6fd1" },
           { label: "Exact GPS", value: stats.exact, color: "#10b981" },
           { label: "Approximate", value: stats.approximate, color: "#f59e0b" },
         ].map((item) => (
@@ -355,7 +355,7 @@ export function StarbooksMapPage({ darkMode, readOnly = false }) {
         {(loading || resolving) && (
           <div
             className="absolute inset-0 z-[500] flex flex-col items-center justify-center gap-2"
-            style={{ background: darkMode ? "rgba(15,23,42,0.75)" : "rgba(255,255,255,0.85)" }}
+            style={{ background: darkMode ? "rgba(11, 27, 51,0.75)" : "rgba(255,255,255,0.85)" }}
           >
             <Loader2 className="w-8 h-8 animate-spin" style={{ color: "#004A98" }} />
             <p className="text-sm font-medium" style={{ color: ink }}>

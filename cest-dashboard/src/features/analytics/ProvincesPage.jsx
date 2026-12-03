@@ -6,11 +6,10 @@ import { fmt } from "../../shared/utils/helpers";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
 import { getAllProvinces } from "../../shared/data/regionII";
 import { transformProjects } from "../../shared/utils/dataTransform";
-import { ChartTooltip, renderChartTooltip } from "../../components/ui/ChartTooltip";
+import { renderChartTooltip } from "../../components/ui/ChartTooltip";
 import { PageHeader } from "../../components/ui/PageHeader";
 
 const CHART_COLORS = ["#A78BFA", "#F472B6", "#FBBF24", "#34D399", "#60A5FA"];
-
 
 const AnimatedCounter = ({ value, duration = 1000 }) => {
   const [count, setCount] = useState(0);
@@ -37,22 +36,21 @@ const AnimatedCounter = ({ value, duration = 1000 }) => {
   return <span>{count}</span>;
 };
 
-
-const LiveIndicator = ({ darkMode }) => (
+const LiveIndicator = () => (
   <div className="flex items-center gap-2">
     <div className="relative flex items-center">
       <div 
         className="w-2 h-2 rounded-full animate-pulse"
-        style={{ background: '#3b82f6' }}
+        style={{ background: '#1f6fd1' }}
       />
       <div 
         className="absolute w-2 h-2 rounded-full animate-ping"
-        style={{ background: '#3b82f6' }}
+        style={{ background: '#1f6fd1' }}
       />
     </div>
     <span 
       className="text-xs font-semibold"
-      style={{ color: '#3b82f6' }}
+      style={{ color: '#1f6fd1' }}
     >
       LIVE
     </span>
@@ -64,10 +62,8 @@ export const ProvincesPage = ({ projects, darkMode }) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [lastUpdate, setLastUpdate] = useState(new Date());
 
-  
   const transformedProjects = transformProjects(projects);
 
-  
   useEffect(() => {
     const interval = setInterval(() => {
       setLastUpdate(new Date());
@@ -76,10 +72,8 @@ export const ProvincesPage = ({ projects, darkMode }) => {
     return () => clearInterval(interval);
   }, []);
 
-  
   const REGION_II_PROVINCES = getAllProvinces();
 
-  
   const provinceData = REGION_II_PROVINCES.map((province) => {
     const provinceProjects = transformedProjects.filter(
       (p) => p.province?.toLowerCase() === province.name.toLowerCase()
@@ -98,7 +92,6 @@ export const ProvincesPage = ({ projects, darkMode }) => {
     };
   }).filter((p) => p.name.toLowerCase().includes(searchTerm.toLowerCase()));
 
-  
   const chartData = provinceData
     .filter((p) => p.totalBudget > 0)
     .sort((a, b) => b.totalBudget - a.totalBudget)
@@ -112,7 +105,6 @@ export const ProvincesPage = ({ projects, darkMode }) => {
   const fmtChart = (v) =>
     maxBudget >= 1_000_000 ? `₱${(v / 1_000_000).toFixed(1)}M` : `₱${(v / 1_000).toFixed(0)}k`;
 
-  
   const pieData = chartData.map((d, i) => ({
     name: d.fullName,
     value: d.budget,
@@ -125,8 +117,8 @@ export const ProvincesPage = ({ projects, darkMode }) => {
   const totalBarangays = provinceData.reduce((sum, p) => sum + p.barangays, 0);
 
   const cardStyle = {
-    background: darkMode ? "#0f172a" : "#ffffff",
-    border: `1px solid ${darkMode ? "#1e293b" : "#e5e7eb"}`,
+    background: darkMode ? "#0b1b33" : "#ffffff",
+    border: `1px solid ${darkMode ? "#12233b" : "#e5e7eb"}`,
     boxShadow: darkMode ? "0 1px 3px rgba(0, 0, 0, 0.5)" : "0 1px 3px rgba(0, 0, 0, 0.05)",
   };
 
@@ -141,10 +133,10 @@ export const ProvincesPage = ({ projects, darkMode }) => {
           <div className="flex items-center gap-4">
             <LiveIndicator darkMode={darkMode} />
             <div className="text-right">
-              <p className="text-[10px] font-bold uppercase tracking-wider mb-0.5" style={{ color: darkMode ? "#64748b" : "#94a3b8" }}>
+              <p className="text-[10px] font-bold uppercase tracking-wider mb-0.5" style={{ color: darkMode ? "#5b6b82" : "#94a3b8" }}>
                 Last updated
               </p>
-              <p className="text-sm font-semibold tabular-nums" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
+              <p className="text-sm font-semibold tabular-nums" style={{ color: darkMode ? "#f1f5f9" : "#0b1b33" }}>
                 {lastUpdate.toLocaleTimeString()}
               </p>
             </div>
@@ -155,7 +147,7 @@ export const ProvincesPage = ({ projects, darkMode }) => {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {[
           { label: "Total Budget", value: totalBudget, icon: TrendingUp, color: "#004A98", isAmount: true },
-          { label: "Total Projects", value: totalProjects, icon: Building2, color: "#3b82f6", isAmount: false },
+          { label: "Total Projects", value: totalProjects, icon: Building2, color: "#1f6fd1", isAmount: false },
           { label: "Municipalities/Cities", value: totalMunicipalities, icon: Landmark, color: "#f59e0b", isAmount: false },
           { label: "Barangays", value: totalBarangays, icon: MapPin, color: "#8b5cf6", isAmount: false },
         ].map((stat) => {
@@ -163,8 +155,8 @@ export const ProvincesPage = ({ projects, darkMode }) => {
           return (
             <div key={stat.label} className="rounded-3xl p-5 relative group min-h-[132px]" style={cardStyle}>
               <div className="absolute top-3 right-3 flex items-center gap-1.5 z-10">
-                <Activity className="w-3 h-3 animate-pulse" style={{ color: '#3b82f6' }} />
-                <span className="text-[10px] font-bold tracking-wide" style={{ color: '#3b82f6' }}>
+                <Activity className="w-3 h-3 animate-pulse" style={{ color: '#1f6fd1' }} />
+                <span className="text-[10px] font-bold tracking-wide" style={{ color: '#1f6fd1' }}>
                   LIVE
                 </span>
               </div>
@@ -176,10 +168,10 @@ export const ProvincesPage = ({ projects, darkMode }) => {
                 >
                   <Icon className="w-5 h-5" style={{ color: stat.color }} strokeWidth={2.25} />
                 </div>
-                <p className="text-sm font-medium mb-1" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+                <p className="text-sm font-medium mb-1" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}>
                   {stat.label}
                 </p>
-                <p className="text-2xl font-semibold" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
+                <p className="text-2xl font-semibold" style={{ color: darkMode ? "#f1f5f9" : "#0b1b33" }}>
                   {stat.isAmount ? fmt(stat.value) : <AnimatedCounter value={stat.value} />}
                 </p>
               </div>
@@ -196,12 +188,12 @@ export const ProvincesPage = ({ projects, darkMode }) => {
           placeholder="Search provinces..."
           className="w-full px-4 py-2.5 rounded-lg text-sm font-medium outline-none transition-all duration-200"
           style={{
-            background: darkMode ? "#1e293b" : "#f8fafc",
-            color: darkMode ? "#f8fafc" : "#0f172a",
-            border: `1px solid ${darkMode ? "#334155" : "#e2e8f0"}`,
+            background: darkMode ? "#12233b" : "#f1f5f9",
+            color: darkMode ? "#f1f5f9" : "#0b1b33",
+            border: `1px solid ${darkMode ? "#1f3350" : "#dde5f0"}`,
           }}
           onFocus={(e) => (e.target.style.borderColor = "#004A98")}
-          onBlur={(e) => (e.target.style.borderColor = darkMode ? "#334155" : "#e2e8f0")}
+          onBlur={(e) => (e.target.style.borderColor = darkMode ? "#1f3350" : "#dde5f0")}
         />
       </div>
 
@@ -214,10 +206,10 @@ export const ProvincesPage = ({ projects, darkMode }) => {
               <LiveIndicator darkMode={darkMode} />
             </div>
             
-            <h3 className="text-lg font-semibold mb-1" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
+            <h3 className="text-lg font-semibold mb-1" style={{ color: darkMode ? "#f1f5f9" : "#0b1b33" }}>
               Budget Distribution
             </h3>
-            <p className="text-sm mb-6" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+            <p className="text-sm mb-6" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}>
               Total budget by province
             </p>
 
@@ -225,12 +217,12 @@ export const ProvincesPage = ({ projects, darkMode }) => {
               <BarChart data={chartData} margin={{ top: 30, right: 10, left: 10, bottom: 20 }}>
                 <XAxis
                   dataKey="name"
-                  tick={{ fontSize: 11, fill: darkMode ? "#94a3b8" : "#64748b", fontWeight: 500 }}
+                  tick={{ fontSize: 11, fill: darkMode ? "#94a3b8" : "#5b6b82", fontWeight: 500 }}
                   tickLine={false}
-                  axisLine={{ stroke: darkMode ? "#334155" : "#e5e7eb", strokeWidth: 1 }}
+                  axisLine={{ stroke: darkMode ? "#1f3350" : "#e5e7eb", strokeWidth: 1 }}
                 />
                 <YAxis
-                  tick={{ fontSize: 11, fill: darkMode ? "#94a3b8" : "#64748b", fontWeight: 500 }}
+                  tick={{ fontSize: 11, fill: darkMode ? "#94a3b8" : "#5b6b82", fontWeight: 500 }}
                   tickFormatter={fmtChart}
                   tickLine={false}
                   axisLine={false}
@@ -266,14 +258,14 @@ export const ProvincesPage = ({ projects, darkMode }) => {
                     formatter: (value) => fmtChart(value),
                     fontSize: 11,
                     fontWeight: 600,
-                    fill: darkMode ? '#f8fafc' : '#0f172a'
+                    fill: darkMode ? '#f1f5f9' : '#0b1b33'
                   }}
                 >
                   {chartData.map((entry, index) => (
                     <Cell 
                       key={`cell-${index}`} 
                       fill={CHART_COLORS[index % CHART_COLORS.length]}
-                      stroke={darkMode ? '#0f172a' : '#ffffff'}
+                      stroke={darkMode ? '#0b1b33' : '#ffffff'}
                       strokeWidth={2}
                     />
                   ))}
@@ -290,10 +282,10 @@ export const ProvincesPage = ({ projects, darkMode }) => {
               <LiveIndicator darkMode={darkMode} />
             </div>
             
-            <h3 className="text-lg font-semibold mb-1" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
+            <h3 className="text-lg font-semibold mb-1" style={{ color: darkMode ? "#f1f5f9" : "#0b1b33" }}>
               Budget Share
             </h3>
-            <p className="text-sm mb-6" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+            <p className="text-sm mb-6" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}>
               Percentage distribution across provinces
             </p>
 
@@ -324,7 +316,7 @@ export const ProvincesPage = ({ projects, darkMode }) => {
                     <Cell
                       key={index}
                       fill={entry.color}
-                      stroke={darkMode ? "#0f172a" : "#ffffff"}
+                      stroke={darkMode ? "#0b1b33" : "#ffffff"}
                       strokeWidth={2}
                     />
                   ))}
@@ -346,10 +338,10 @@ export const ProvincesPage = ({ projects, darkMode }) => {
 
       {}
       <div>
-        <h3 className="text-lg sm:text-xl font-bold mb-1" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
+        <h3 className="text-lg sm:text-xl font-bold mb-1" style={{ color: darkMode ? "#f1f5f9" : "#0b1b33" }}>
           All Provinces
         </h3>
-        <p className="text-sm mb-5" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+        <p className="text-sm mb-5" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}>
           Tap a province to open city-level analytics
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -367,13 +359,13 @@ export const ProvincesPage = ({ projects, darkMode }) => {
                 <div className="min-w-0">
                   <p
                     className="text-[10px] font-bold uppercase tracking-widest mb-1"
-                    style={{ color: darkMode ? "#64748b" : "#94a3b8" }}
+                    style={{ color: darkMode ? "#5b6b82" : "#94a3b8" }}
                   >
                     Province
                   </p>
                   <h3
                     className="text-lg sm:text-xl font-bold leading-tight"
-                    style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}
+                    style={{ color: darkMode ? "#f1f5f9" : "#0b1b33" }}
                   >
                     {province.name}
                   </h3>
@@ -390,7 +382,7 @@ export const ProvincesPage = ({ projects, darkMode }) => {
                 <div>
                   <p
                     className="text-4xl sm:text-5xl font-bold tabular-nums leading-none mb-1.5"
-                    style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}
+                    style={{ color: darkMode ? "#f1f5f9" : "#0b1b33" }}
                   >
                     {province.projectCount}
                   </p>
@@ -399,10 +391,10 @@ export const ProvincesPage = ({ projects, darkMode }) => {
                   </p>
                 </div>
                 <div className="text-right pb-0.5">
-                  <p className="text-lg sm:text-xl font-bold tabular-nums" style={{ color: "#3b82f6" }}>
+                  <p className="text-lg sm:text-xl font-bold tabular-nums" style={{ color: "#1f6fd1" }}>
                     {fmt(province.totalBudget)}
                   </p>
-                  <p className="text-xs font-medium mt-0.5" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+                  <p className="text-xs font-medium mt-0.5" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}>
                     Total budget
                   </p>
                 </div>
@@ -410,21 +402,21 @@ export const ProvincesPage = ({ projects, darkMode }) => {
 
               <div
                 className="grid grid-cols-2 gap-3 pt-3 border-t text-sm"
-                style={{ borderColor: darkMode ? "#1e293b" : "#e5e7eb" }}
+                style={{ borderColor: darkMode ? "#12233b" : "#e5e7eb" }}
               >
                 <div>
-                  <p className="text-2xl font-bold tabular-nums" style={{ color: darkMode ? "#e2e8f0" : "#1e293b" }}>
+                  <p className="text-2xl font-bold tabular-nums" style={{ color: darkMode ? "#dde5f0" : "#12233b" }}>
                     {province.municipalities}
                   </p>
-                  <p className="text-xs font-medium" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+                  <p className="text-xs font-medium" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}>
                     Municipalities
                   </p>
                 </div>
                 <div>
-                  <p className="text-2xl font-bold tabular-nums" style={{ color: darkMode ? "#e2e8f0" : "#1e293b" }}>
+                  <p className="text-2xl font-bold tabular-nums" style={{ color: darkMode ? "#dde5f0" : "#12233b" }}>
                     {province.barangays}
                   </p>
-                  <p className="text-xs font-medium" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+                  <p className="text-xs font-medium" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}>
                     Barangays
                   </p>
                 </div>

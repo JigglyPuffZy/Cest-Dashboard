@@ -7,10 +7,10 @@ import { statusHistoryService } from "../../shared/services/statusHistoryService
 
 export function ReportsPage({ projects = [], equipment = [], darkMode, readOnly = false }) {
   const transformed = useMemo(() => transformProjects(projects), [projects]);
-  const ink = darkMode ? "#f8fafc" : "#0f172a";
-  const muted = darkMode ? "#94a3b8" : "#64748b";
-  const card = darkMode ? "rgba(30, 41, 59, 0.55)" : "#ffffff";
-  const line = darkMode ? "#334155" : "#e2e8f0";
+  const ink = darkMode ? "#f1f5f9" : "#0b1b33";
+  const muted = darkMode ? "#94a3b8" : "#5b6b82";
+  const card = darkMode ? "rgba(18, 35, 59, 0.55)" : "#ffffff";
+  const line = darkMode ? "#1f3350" : "#dde5f0";
 
   const totalBudget = transformed.reduce((s, p) => s + Number(p.amountFunded || 0), 0);
   const ongoing = transformed.filter((p) => p.status?.toLowerCase() === "ongoing").length;
@@ -69,7 +69,7 @@ export function ReportsPage({ projects = [], equipment = [], darkMode, readOnly 
 
   const cards = [
     { label: "Total budget", value: fmt(totalBudget), icon: TrendingUp, color: "#004A98" },
-    { label: "Projects", value: transformed.length, icon: Building2, color: "#3b82f6" },
+    { label: "Projects", value: transformed.length, icon: Building2, color: "#1f6fd1" },
     { label: "Equipment units", value: equipmentUnits, icon: Package, color: "#10b981" },
   ];
 

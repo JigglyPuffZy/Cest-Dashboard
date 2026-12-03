@@ -74,13 +74,13 @@ function RequestCard({ request, darkMode, onApprove, onDecline, onDisconnect, sh
           <div className="flex flex-wrap items-center gap-2 mb-1">
             <h3
               className="font-semibold text-base"
-              style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}
+              style={{ color: darkMode ? "#f1f5f9" : "#0b1b33" }}
             >
               {request.fullName}
             </h3>
             <StatusBadge status={request.status} />
           </div>
-          <p className="text-xs" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+          <p className="text-xs" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}>
             Requested {formatDate(request.requestedAt)}
             {request.reviewedAt && (
               <> · Reviewed {formatDate(request.reviewedAt)}</>
@@ -114,7 +114,7 @@ function RequestCard({ request, darkMode, onApprove, onDecline, onDisconnect, sh
               onClick={() => onDecline(request.id)}
               className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-opacity hover:opacity-90"
               style={{
-                background: darkMode ? "#1e293b" : "#f1f5f9",
+                background: darkMode ? "#12233b" : "#f1f5f9",
                 color: "#dc2626",
                 border: "1px solid #fecaca",
               }}
@@ -137,8 +137,8 @@ function AccessLogsTable({ logs, darkMode }) {
           <thead>
             <tr
               style={{
-                borderBottom: `1px solid ${darkMode ? "#1e293b" : "#e2e8f0"}`,
-                color: darkMode ? "#94a3b8" : "#64748b",
+                borderBottom: `1px solid ${darkMode ? "#12233b" : "#dde5f0"}`,
+                color: darkMode ? "#94a3b8" : "#5b6b82",
               }}
             >
               <th className="text-left font-semibold px-4 py-3">Time</th>
@@ -150,7 +150,7 @@ function AccessLogsTable({ logs, darkMode }) {
           <tbody>
             {logs.length === 0 ? (
               <tr>
-                <td colSpan={4} className="px-4 py-10 text-center" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+                <td colSpan={4} className="px-4 py-10 text-center" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}>
                   No access logs yet.
                 </td>
               </tr>
@@ -158,12 +158,12 @@ function AccessLogsTable({ logs, darkMode }) {
               logs.map((log) => (
                 <tr
                   key={log.id}
-                  style={{ borderBottom: `1px solid ${darkMode ? "#1e293b" : "#f1f5f9"}` }}
+                  style={{ borderBottom: `1px solid ${darkMode ? "#12233b" : "#f1f5f9"}` }}
                 >
                   <td className="px-4 py-3 whitespace-nowrap text-xs tabular-nums" style={{ color: darkMode ? "#cbd5e1" : "#475569" }}>
                     {formatDate(log.timestamp)}
                   </td>
-                  <td className="px-4 py-3 font-medium" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
+                  <td className="px-4 py-3 font-medium" style={{ color: darkMode ? "#f1f5f9" : "#0b1b33" }}>
                     {log.userName}
                   </td>
                   <td className="px-4 py-3">
@@ -174,7 +174,7 @@ function AccessLogsTable({ logs, darkMode }) {
                       {LOG_TYPE_LABELS[log.type] || log.type}
                     </span>
                   </td>
-                  <td className="px-4 py-3 hidden sm:table-cell text-xs" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+                  <td className="px-4 py-3 hidden sm:table-cell text-xs" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}>
                     {log.message}
                     {log.actor && ` · by ${log.actor}`}
                   </td>
@@ -243,8 +243,8 @@ export function AdminRequestsPage({ darkMode, initialTab = "pending", adminName 
       <div
         className="flex overflow-x-auto scrollbar-thin rounded-[22px] p-1.5"
         style={{
-          background: darkMode ? "rgba(30, 41, 59, 0.55)" : "rgba(241, 245, 249, 0.95)",
-          border: `1px solid ${darkMode ? "#334155" : "#e2e8f0"}`,
+          background: darkMode ? "rgba(18, 35, 59, 0.55)" : "rgba(241, 245, 249, 0.95)",
+          border: `1px solid ${darkMode ? "#1f3350" : "#dde5f0"}`,
         }}
       >
         {TABS.map((tab) => {
@@ -265,9 +265,9 @@ export function AdminRequestsPage({ darkMode, initialTab = "pending", adminName 
                       boxShadow: "0 4px 14px rgba(0, 74, 152, 0.35)",
                     }
                   : {
-                      background: darkMode ? "rgba(30, 41, 59, 0.6)" : "rgba(241, 245, 249, 0.9)",
+                      background: darkMode ? "rgba(18, 35, 59, 0.6)" : "rgba(241, 245, 249, 0.9)",
                       color: darkMode ? "#cbd5e1" : "#475569",
-                      border: `1px solid ${darkMode ? "#334155" : "#e2e8f0"}`,
+                      border: `1px solid ${darkMode ? "#1f3350" : "#dde5f0"}`,
                     }
               }
             >
@@ -277,7 +277,7 @@ export function AdminRequestsPage({ darkMode, initialTab = "pending", adminName 
                 <span
                   className="text-[10px] font-bold px-1.5 py-0.5 rounded-md tabular-nums"
                   style={{
-                    background: isActive ? "rgba(255,255,255,0.2)" : darkMode ? "#0f172a" : "#e2e8f0",
+                    background: isActive ? "rgba(255,255,255,0.2)" : darkMode ? "#0b1b33" : "#dde5f0",
                   }}
                 >
                   {count}
@@ -294,7 +294,7 @@ export function AdminRequestsPage({ darkMode, initialTab = "pending", adminName 
         <div className="space-y-3">
           {currentList.length === 0 ? (
             <GlassCard darkMode={darkMode} className="p-10 text-center">
-              <p className="text-sm" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+              <p className="text-sm" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}>
                 No {activeTab} requests at this time.
               </p>
             </GlassCard>

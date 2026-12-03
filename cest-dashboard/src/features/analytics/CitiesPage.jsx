@@ -7,7 +7,7 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pi
 import { COMP_COLORS } from "../../shared/constants";
 import { getProvinceById, getMunicipalitiesByProvince } from "../../shared/data/regionII";
 import { transformProjects } from "../../shared/utils/dataTransform";
-import { ChartTooltip, renderChartTooltip } from "../../components/ui/ChartTooltip";
+import { renderChartTooltip } from "../../components/ui/ChartTooltip";
 import { PageHeader } from "../../components/ui/PageHeader";
 
 export const CitiesPage = ({ projects, darkMode }) => {
@@ -15,10 +15,8 @@ export const CitiesPage = ({ projects, darkMode }) => {
   const { provinceId } = useParams();
   const [searchTerm, setSearchTerm] = useState("");
 
-  
   const transformedProjects = transformProjects(projects);
 
-  
   const province = getProvinceById(provinceId);
   const provinceName = province ? province.name : provinceId;
   const officialMunicipalities = province ? getMunicipalitiesByProvince(provinceId) : [];
@@ -27,12 +25,10 @@ export const CitiesPage = ({ projects, darkMode }) => {
     (p) => p.province?.toLowerCase() === provinceName.toLowerCase()
   );
 
-  
   const projectMunicipalities = Array.from(new Set(provinceProjects.map((p) => p.municipality)))
     .filter(Boolean)
     .sort();
 
-  
   const municipalities = officialMunicipalities.length > 0 
     ? officialMunicipalities.map(m => m.name)
     : projectMunicipalities;
@@ -66,7 +62,6 @@ export const CitiesPage = ({ projects, darkMode }) => {
   const fmtChart = (v) =>
     maxBudget >= 1_000_000 ? `₱${(v / 1_000_000).toFixed(1)}M` : `₱${(v / 1_000).toFixed(0)}k`;
 
-  
   const componentData = Object.keys(COMP_COLORS)
     .filter(key => key !== 'default') 
     .map((key) => {
@@ -85,8 +80,8 @@ export const CitiesPage = ({ projects, darkMode }) => {
     .filter((d) => d.value > 0);
 
   const cardStyle = {
-    background: darkMode ? "#0f172a" : "#ffffff",
-    border: `1px solid ${darkMode ? "#1e293b" : "#e5e7eb"}`,
+    background: darkMode ? "#0b1b33" : "#ffffff",
+    border: `1px solid ${darkMode ? "#12233b" : "#e5e7eb"}`,
     boxShadow: darkMode ? "0 1px 3px rgba(0, 0, 0, 0.5)" : "0 1px 3px rgba(0, 0, 0, 0.05)",
   };
 
@@ -110,9 +105,9 @@ export const CitiesPage = ({ projects, darkMode }) => {
             onClick={() => navigate("/analytics")}
             className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-semibold"
             style={{
-              background: darkMode ? "#1e293b" : "#f8fafc",
-              color: darkMode ? "#f8fafc" : "#0f172a",
-              border: `1px solid ${darkMode ? "#334155" : "#e2e8f0"}`,
+              background: darkMode ? "#12233b" : "#f1f5f9",
+              color: darkMode ? "#f1f5f9" : "#0b1b33",
+              border: `1px solid ${darkMode ? "#1f3350" : "#dde5f0"}`,
             }}
           >
             <ArrowLeft className="w-4 h-4" />
@@ -129,12 +124,12 @@ export const CitiesPage = ({ projects, darkMode }) => {
           placeholder="Search cities/municipalities..."
           className="w-full px-4 py-2.5 rounded-lg text-sm font-medium outline-none transition-all duration-200"
           style={{
-            background: darkMode ? "#1e293b" : "#f8fafc",
-            color: darkMode ? "#f8fafc" : "#0f172a",
-            border: `1px solid ${darkMode ? "#334155" : "#e2e8f0"}`,
+            background: darkMode ? "#12233b" : "#f1f5f9",
+            color: darkMode ? "#f1f5f9" : "#0b1b33",
+            border: `1px solid ${darkMode ? "#1f3350" : "#dde5f0"}`,
           }}
           onFocus={(e) => (e.target.style.borderColor = "#004A98")}
-          onBlur={(e) => (e.target.style.borderColor = darkMode ? "#334155" : "#e2e8f0")}
+          onBlur={(e) => (e.target.style.borderColor = darkMode ? "#1f3350" : "#dde5f0")}
         />
       </div>
 
@@ -143,10 +138,10 @@ export const CitiesPage = ({ projects, darkMode }) => {
         {}
         {chartData.length > 0 && (
           <div className="rounded-3xl p-6" style={cardStyle}>
-            <h3 className="text-lg font-semibold mb-1" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
+            <h3 className="text-lg font-semibold mb-1" style={{ color: darkMode ? "#f1f5f9" : "#0b1b33" }}>
               Budget by City/Municipality
             </h3>
-            <p className="text-sm mb-6" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+            <p className="text-sm mb-6" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}>
               Top municipalities in {provinceName}
             </p>
 
@@ -154,16 +149,16 @@ export const CitiesPage = ({ projects, darkMode }) => {
               <BarChart data={chartData} margin={{ top: 10, right: 10, left: 10, bottom: 40 }}>
                 <XAxis
                   dataKey="name"
-                  tick={{ fontSize: 10, fill: darkMode ? "#94a3b8" : "#64748b", fontWeight: 500 }}
+                  tick={{ fontSize: 10, fill: darkMode ? "#94a3b8" : "#5b6b82", fontWeight: 500 }}
                   angle={-45}
                   textAnchor="end"
                   interval={0}
                   tickLine={false}
-                  axisLine={{ stroke: darkMode ? "#334155" : "#e5e7eb", strokeWidth: 1 }}
+                  axisLine={{ stroke: darkMode ? "#1f3350" : "#e5e7eb", strokeWidth: 1 }}
                   height={80}
                 />
                 <YAxis
-                  tick={{ fontSize: 11, fill: darkMode ? "#94a3b8" : "#64748b", fontWeight: 500 }}
+                  tick={{ fontSize: 11, fill: darkMode ? "#94a3b8" : "#5b6b82", fontWeight: 500 }}
                   tickFormatter={fmtChart}
                   tickLine={false}
                   axisLine={false}
@@ -184,10 +179,10 @@ export const CitiesPage = ({ projects, darkMode }) => {
         {}
         {componentData.length > 0 && (
           <div className="rounded-3xl p-6" style={cardStyle}>
-            <h3 className="text-lg font-semibold mb-1" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
+            <h3 className="text-lg font-semibold mb-1" style={{ color: darkMode ? "#f1f5f9" : "#0b1b33" }}>
               Component Distribution
             </h3>
-            <p className="text-sm mb-6" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+            <p className="text-sm mb-6" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}>
               CEST 2.0 components in {provinceName}
             </p>
 
@@ -207,7 +202,7 @@ export const CitiesPage = ({ projects, darkMode }) => {
                     <Cell
                       key={index}
                       fill={entry.color}
-                      stroke={darkMode ? "#0f172a" : "#ffffff"}
+                      stroke={darkMode ? "#0b1b33" : "#ffffff"}
                       strokeWidth={2}
                     />
                   ))}
@@ -236,39 +231,39 @@ export const CitiesPage = ({ projects, darkMode }) => {
               </div>
               <ArrowRight
                 className="w-5 h-5 transition-transform group-hover:translate-x-1"
-                style={{ color: darkMode ? "#64748b" : "#94a3b8" }}
+                style={{ color: darkMode ? "#5b6b82" : "#94a3b8" }}
               />
             </div>
 
-            <h3 className="text-lg font-semibold mb-2" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
+            <h3 className="text-lg font-semibold mb-2" style={{ color: darkMode ? "#f1f5f9" : "#0b1b33" }}>
               {city.name}
             </h3>
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-sm" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+                <span className="text-sm" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}>
                   Projects
                 </span>
-                <span className="text-sm font-semibold" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
+                <span className="text-sm font-semibold" style={{ color: darkMode ? "#f1f5f9" : "#0b1b33" }}>
                   {city.projectCount}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+                <span className="text-sm" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}>
                   Barangays
                 </span>
-                <span className="text-sm font-semibold" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
+                <span className="text-sm font-semibold" style={{ color: darkMode ? "#f1f5f9" : "#0b1b33" }}>
                   {city.barangays}
                 </span>
               </div>
               <div
                 className="flex items-center justify-between pt-2 border-t"
-                style={{ borderColor: darkMode ? "#1e293b" : "#e5e7eb" }}
+                style={{ borderColor: darkMode ? "#12233b" : "#e5e7eb" }}
               >
-                <span className="text-sm font-medium" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+                <span className="text-sm font-medium" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}>
                   Total Budget
                 </span>
-                <span className="text-lg font-bold" style={{ color: "#3b82f6" }}>
+                <span className="text-lg font-bold" style={{ color: "#1f6fd1" }}>
                   {fmt(city.totalBudget)}
                 </span>
               </div>

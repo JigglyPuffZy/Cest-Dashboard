@@ -35,33 +35,6 @@ export const useAuditLog = () => {
     await loadLogs();
   }, [loadLogs]);
 
-  const clearLogs = useCallback(() => {
-    setLogs([]);
-  }, []);
-
-  const deleteLog = useCallback((logId) => {
-    setLogs((prevLogs) => prevLogs.filter((log) => log.id !== logId));
-  }, []);
-
-  const getLogsByAction = useCallback((action) => {
-    return logs.filter((log) => log.action === action);
-  }, [logs]);
-
-  const getLogsByEntity = useCallback((entityType) => {
-    return logs.filter((log) => log.entityType === entityType || log.entity_type === entityType);
-  }, [logs]);
-
-  const getLogsByDateRange = useCallback((startDate, endDate) => {
-    return logs.filter((log) => {
-      const logDate = new Date(log.timestamp || log.created_at);
-      return logDate >= startDate && logDate <= endDate;
-    });
-  }, [logs]);
-
-  const getRecentLogs = useCallback((count = 10) => {
-    return logs.slice(0, count);
-  }, [logs]);
-
   const getUnreadCount = useCallback(() => {
     return logs.filter((log) => !log.is_read).length;
   }, [logs]);
@@ -70,12 +43,6 @@ export const useAuditLog = () => {
     logs,
     loading,
     refreshLogs,
-    clearLogs,
-    deleteLog,
-    getLogsByAction,
-    getLogsByEntity,
-    getLogsByDateRange,
-    getRecentLogs,
     getUnreadCount,
   };
 };

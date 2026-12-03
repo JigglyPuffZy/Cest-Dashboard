@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { TrendingUp, Package, Info, FileText, MapPin, X, Eye, Building2, Landmark, Activity, ArrowRight, Clock, UserCheck, Copy, Download, Check } from "lucide-react";
+import { TrendingUp, Package, Info, FileText, MapPin, X, Eye, Building2, Landmark, ArrowRight, Clock, UserCheck, Copy, Download, Check } from "lucide-react";
 import { fmt, getStatusColor, getCardStyle, formatCurrencyShort, buildRegionBriefing, downloadCsv } from "../../shared/utils/helpers";
 import { COMPONENTS, COMP_COLORS } from "../../shared/constants";
 import { HoverTooltip } from "../../components/ui/Tooltip";
@@ -13,7 +13,7 @@ import { Modal, ModalPanel } from "../../components/ui/Modal";
 import { ChartTooltip, renderChartTooltip } from "../../components/ui/ChartTooltip";
 import { getAllProvinces } from "../../shared/data/regionII";
 import { transformProjects, transformEquipmentList } from "../../shared/utils/dataTransform";
-import { safeString, safeProjectTitle, safeEquipmentName, safeDisplayName } from "../../shared/utils/safeRender";
+import { safeProjectTitle, safeEquipmentName } from "../../shared/utils/safeRender";
 import {
   BarChart,
   Bar,
@@ -26,23 +26,12 @@ import {
   Cell,
 } from "recharts";
 
-
-const PesoIcon = ({ className, style }) => (
-  <svg className={className} style={style} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-    <path d="M8 6h8a4 4 0 0 1 0 8H8V6z" />
-    <line x1="8" y1="6" x2="8" y2="20" />
-    <line x1="4" y1="10" x2="12" y2="10" />
-    <line x1="4" y1="14" x2="12" y2="14" />
-  </svg>
-);
-
 export const Dashboard = ({
   projects = [],
   equipment = [],
   uniqueComm = 0,
   darkMode,
   isGuestMode = false,
-  guestNeedsProfile = false,
   guestAccessStatus = null,
   canViewData = true,
   isReadOnly = false,
@@ -63,7 +52,6 @@ export const Dashboard = ({
     }
   }, [isGuestMode, guestAccessStatus, displayName]);
 
-  
   const transformedProjects = transformProjects(projects);
   const transformedEquipment = transformEquipmentList(equipment || []);
   const projectsRef = useRef(null);
@@ -93,7 +81,6 @@ export const Dashboard = ({
     return matchSearch && matchYear && matchProvince && matchStatus && matchComponent;
   });
 
-  
   const officialProvinces = getAllProvinces();
 
   const barData = officialProvinces
@@ -129,8 +116,6 @@ export const Dashboard = ({
   const ongoingCount = transformedProjects.filter((p) => p.status?.toLowerCase() === "ongoing").length;
   const finishedCount = transformedProjects.filter((p) => ["finished", "liquidated"].includes(p.status?.toLowerCase())).length;
 
-  const scrollTo = (ref) => ref.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-
   const compCounts = Object.entries(COMPONENTS)
     .map(([k]) => ({
       name: k.toUpperCase(),
@@ -141,13 +126,10 @@ export const Dashboard = ({
     }))
     .filter((d) => d.value > 0);
 
-  
-  const PIE_COLORS = ["#60A5FA", "#34D399", "#F472B6", "#FBBF24", "#A78BFA", "#93C5FD"];
-  
-  
-  const BAR_COLORS = ["#A78BFA", "#F472B6", "#FBBF24", "#34D399", "#60A5FA", "#FB7185", "#2DD4BF"];
+  const PIE_COLORS = ["#1f6fd1", "#f2b544", "#2fb594", "#7a8cf0", "#e2705a", "#5ea7ff"];
 
-  
+  const BAR_COLORS = ["#1f6fd1", "#3b88e6", "#5ea7ff", "#f2b544", "#2fb594", "#7a8cf0", "#8fb8e8"];
+
   const cardStyle = getCardStyle(darkMode);
 
   const handleViewDetails = (item, index) => {
@@ -228,17 +210,17 @@ export const Dashboard = ({
               Live
             </span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-2 text-balance" style={{ color: darkMode ? "#f8fafc" : "#0f172a" }}>
+          <h2 className="text-2xl sm:text-4xl font-extrabold mb-2 text-balance" style={{ color: darkMode ? "#f1f5f9" : "#0b1b33" }}>
             {isGuestMode ? `Hello, ${displayName}` : `Welcome back, ${displayName}`}
           </h2>
-          <p className="text-sm leading-relaxed mb-5 max-w-xl" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+          <p className="text-sm leading-relaxed mb-5 max-w-xl" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}>
             {isAdmin
               ? "Encode projects, review analytics, and manage guest access from one workspace."
               : isGuestMode
                 ? "View-only access to CEST summaries and regional charts."
                 : "Region II projects, budgets, and coverage at a glance."}
           </p>
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] mb-2.5" style={{ color: darkMode ? "#64748b" : "#94a3b8" }}>
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] mb-2.5" style={{ color: darkMode ? "#5b6b82" : "#94a3b8" }}>
             What do you want to do?
           </p>
           <QuickActionsBar
@@ -253,7 +235,7 @@ export const Dashboard = ({
         <div className="cest-bento-side flex flex-col gap-3">
           {canViewData && (
             <GlassCard darkMode={darkMode} className="p-5 flex flex-col gap-2.5 flex-1">
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em]" style={{ color: darkMode ? "#64748b" : "#94a3b8" }}>
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em]" style={{ color: darkMode ? "#5b6b82" : "#94a3b8" }}>
                 Export & share
               </p>
               <button
@@ -261,9 +243,9 @@ export const Dashboard = ({
                 onClick={handleCopyBriefing}
                 className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border"
                 style={{
-                  background: darkMode ? "rgba(30, 41, 59, 0.7)" : "#ffffff",
-                  borderColor: darkMode ? "#334155" : "#e2e8f0",
-                  color: darkMode ? "#e2e8f0" : "#0f172a",
+                  background: darkMode ? "rgba(18, 35, 59, 0.7)" : "#ffffff",
+                  borderColor: darkMode ? "#1f3350" : "#dde5f0",
+                  color: darkMode ? "#dde5f0" : "#0b1b33",
                 }}
               >
                 {briefCopied ? <Check className="w-4 h-4" style={{ color: "#10b981" }} /> : <Copy className="w-4 h-4" />}
@@ -315,7 +297,7 @@ export const Dashboard = ({
         {canViewData && (() => {
           const kpis = [
             { label: "Total Budget", value: fmt(totalFunds), icon: TrendingUp, color: "#004A98", hint: "All encoded projects" },
-            { label: "Projects", value: transformedProjects.length, icon: Building2, color: "#3b82f6" },
+            { label: "Projects", value: transformedProjects.length, icon: Building2, color: "#1f6fd1" },
             { label: "Municipalities", value: totalMunicipalities, icon: Landmark, color: "#f59e0b" },
             { label: "Barangays", value: totalBarangays, icon: MapPin, color: "#8b5cf6" },
             { label: "Equipment", value: totalEquipmentUnits, icon: Package, color: "#10b981" },
@@ -357,13 +339,13 @@ export const Dashboard = ({
       <div className="flex flex-wrap gap-2">
         {[
           { label: 'Ongoing', value: ongoingCount, color: '#10b981' },
-          { label: 'Finished / Liquidated', value: finishedCount, color: '#3b82f6' },
+          { label: 'Finished / Liquidated', value: finishedCount, color: '#1f6fd1' },
           { label: 'Provinces Covered', value: provinceData.filter(p => p.projectCount > 0).length, color: '#8b5cf6' },
           { label: 'CEST Components', value: compCounts.length, color: '#ec4899' },
         ].map((item) => (
           <div key={item.label} className="rounded-full px-4 py-2 flex items-center gap-3" style={{ ...cardStyle, borderColor: item.color + '44' }}>
             <span className="w-2 h-2 rounded-full" style={{ background: item.color }} />
-            <span className="text-xs font-medium" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>{item.label}</span>
+            <span className="text-xs font-medium" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>{item.label}</span>
             <span className="text-sm font-bold tabular-nums" style={{ color: item.color }}>{item.value}</span>
           </div>
         ))}
@@ -379,9 +361,9 @@ export const Dashboard = ({
                 onClick={() => setShowComponentLegend(true)}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all hover:-translate-y-0.5"
                 style={{
-                  background: darkMode ? "#1e293b" : "#ffffff",
+                  background: darkMode ? "#12233b" : "#ffffff",
                   color: "#004A98",
-                  borderColor: darkMode ? "#334155" : "#e2e8f0",
+                  borderColor: darkMode ? "#1f3350" : "#dde5f0",
                 }}
               >
                 <Info className="w-4 h-4" />
@@ -393,10 +375,10 @@ export const Dashboard = ({
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] gap-6">
                 {}
                 <div className="rounded-3xl p-6" style={cardStyle}>
-                  <h3 className="text-lg font-semibold mb-1" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                  <h3 className="text-lg font-semibold mb-1" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                     Budget Distribution
                   </h3>
-                  <p className="text-sm mb-6" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                  <p className="text-sm mb-6" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                     Top provinces by budget - Click to drill down
                   </p>
                   
@@ -404,16 +386,16 @@ export const Dashboard = ({
                     <BarChart data={barData} margin={{ top: 10, right: 10, left: 10, bottom: 40 }}>
                       <XAxis
                         dataKey="name"
-                        tick={{ fontSize: 10, fill: darkMode ? "#94a3b8" : "#6b7280", fontWeight: 500 }}
+                        tick={{ fontSize: 10, fill: darkMode ? "#94a3b8" : "#5b6b82", fontWeight: 500 }}
                         angle={0}
                         textAnchor="middle"
                         interval={0}
                         tickLine={false}
-                        axisLine={{ stroke: darkMode ? "#334155" : "#e5e7eb", strokeWidth: 1 }}
+                        axisLine={{ stroke: darkMode ? "#1f3350" : "#e5e7eb", strokeWidth: 1 }}
                         height={35}
                       />
                       <YAxis 
-                        tick={{ fontSize: 11, fill: darkMode ? "#94a3b8" : "#6b7280", fontWeight: 500 }} 
+                        tick={{ fontSize: 11, fill: darkMode ? "#94a3b8" : "#5b6b82", fontWeight: 500 }} 
                         tickFormatter={formatCurrencyShort} 
                         tickLine={false} 
                         axisLine={false}
@@ -451,7 +433,7 @@ export const Dashboard = ({
                           <Cell 
                             key={`cell-${index}`} 
                             fill={BAR_COLORS[index % BAR_COLORS.length]}
-                            stroke={darkMode ? '#0f172a' : '#ffffff'}
+                            stroke={darkMode ? '#0b1b33' : '#ffffff'}
                             strokeWidth={2}
                           />
                         ))}
@@ -462,10 +444,10 @@ export const Dashboard = ({
 
                 {}
                 <div className="rounded-3xl p-6" style={cardStyle}>
-                  <h3 className="text-lg font-semibold mb-1" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                  <h3 className="text-lg font-semibold mb-1" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                     Component Distribution
                   </h3>
-                  <p className="text-sm mb-6" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                  <p className="text-sm mb-6" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                     CEST 2.0 breakdown
                   </p>
                   
@@ -486,7 +468,7 @@ export const Dashboard = ({
                             <Cell 
                               key={i} 
                               fill={PIE_COLORS[i % PIE_COLORS.length]}
-                              stroke={darkMode ? '#0f172a' : '#ffffff'}
+                              stroke={darkMode ? '#0b1b33' : '#ffffff'}
                               strokeWidth={3}
                             />
                           ))}
@@ -498,7 +480,7 @@ export const Dashboard = ({
                     </ResponsiveContainer>
                   ) : (
                     <div className="flex items-center justify-center h-[350px]">
-                      <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                      <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                         No data available
                       </p>
                     </div>
@@ -530,13 +512,13 @@ export const Dashboard = ({
                         <div className="min-w-0">
                           <p
                             className="text-[10px] font-bold uppercase tracking-widest mb-1"
-                            style={{ color: darkMode ? '#64748b' : '#94a3b8' }}
+                            style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }}
                           >
                             Province
                           </p>
                           <h4
                             className="text-lg sm:text-xl font-bold leading-tight truncate"
-                            style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}
+                            style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}
                           >
                             {province.name}
                           </h4>
@@ -553,7 +535,7 @@ export const Dashboard = ({
                         <div>
                           <p
                             className="text-4xl sm:text-5xl font-bold tabular-nums leading-none mb-1.5"
-                            style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}
+                            style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}
                           >
                             {province.projectCount}
                           </p>
@@ -567,11 +549,11 @@ export const Dashboard = ({
                         <div className="text-right pb-0.5">
                           <p
                             className="text-lg sm:text-xl font-bold tabular-nums"
-                            style={{ color: '#3b82f6' }}
+                            style={{ color: '#1f6fd1' }}
                           >
                             {formatCurrencyShort(province.totalBudget)}
                           </p>
-                          <p className="text-xs font-medium mt-0.5" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                          <p className="text-xs font-medium mt-0.5" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                             Budget
                           </p>
                         </div>
@@ -580,8 +562,8 @@ export const Dashboard = ({
                       <p
                         className="text-[11px] font-medium mt-4 pt-3 border-t"
                         style={{
-                          color: darkMode ? '#64748b' : '#94a3b8',
-                          borderColor: darkMode ? '#1e293b' : '#e5e7eb',
+                          color: darkMode ? '#5b6b82' : '#94a3b8',
+                          borderColor: darkMode ? '#12233b' : '#e5e7eb',
                         }}
                       >
                         {province.municipalities} municipalities · {province.barangays} barangays
@@ -593,10 +575,10 @@ export const Dashboard = ({
 
               {}
               <div className="rounded-xl p-6" style={cardStyle}>
-                <h3 className="text-lg font-semibold mb-1" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                <h3 className="text-lg font-semibold mb-1" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                   Component Analysis
                 </h3>
-                <p className="text-sm mb-6" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                <p className="text-sm mb-6" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                   Detailed breakdown by component
                 </p>
                 
@@ -617,25 +599,25 @@ export const Dashboard = ({
                         onClick={() => setComponentModal({ key, name, projects: componentProjects, count, percentage })}
                         className="p-5 rounded-lg border transition-all duration-200 hover:scale-[1.02] cursor-pointer hover:shadow-lg"
                         style={{
-                          background: darkMode ? '#1e293b' : '#f8fafc',
-                          borderColor: darkMode ? '#334155' : '#e2e8f0'
+                          background: darkMode ? '#12233b' : '#f1f5f9',
+                          borderColor: darkMode ? '#1f3350' : '#dde5f0'
                         }}
                       >
                         <div className="flex items-start justify-between mb-3">
                           <span className="text-xs font-semibold px-2 py-1 rounded" style={{ backgroundColor: `${COMP_COLORS[key]}20`, color: COMP_COLORS[key] }}>
                             {key.toUpperCase()}
                           </span>
-                          <span className="text-2xl font-semibold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                          <span className="text-2xl font-semibold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                             {count}
                           </span>
                         </div>
                         
-                        <p className="text-sm font-medium mb-3" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                        <p className="text-sm font-medium mb-3" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                           {name}
                         </p>
                         
                         <div className="space-y-2">
-                          <div className="h-2 rounded-full overflow-hidden" style={{ backgroundColor: darkMode ? '#0f172a' : '#e5e7eb' }}>
+                          <div className="h-2 rounded-full overflow-hidden" style={{ backgroundColor: darkMode ? '#0b1b33' : '#e5e7eb' }}>
                             <div
                               className="h-full rounded-full transition-all duration-1000"
                               style={{ width: `${percentage}%`, backgroundColor: COMP_COLORS[key] }}
@@ -647,9 +629,9 @@ export const Dashboard = ({
                         </div>
                         
                         {}
-                        <div className="mt-3 pt-3 border-t flex items-center justify-center gap-2" style={{ borderColor: darkMode ? '#334155' : '#e2e8f0' }}>
-                          <Eye className="w-3 h-3" style={{ color: darkMode ? '#94a3b8' : '#64748b' }} />
-                          <span className="text-xs font-medium" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                        <div className="mt-3 pt-3 border-t flex items-center justify-center gap-2" style={{ borderColor: darkMode ? '#1f3350' : '#dde5f0' }}>
+                          <Eye className="w-3 h-3" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }} />
+                          <span className="text-xs font-medium" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                             Click to view projects
                           </span>
                         </div>
@@ -663,10 +645,10 @@ export const Dashboard = ({
               <div className="rounded-xl p-6" style={cardStyle}>
                 <div className="flex items-center justify-between mb-6">
                   <div>
-                    <h3 className="text-lg font-semibold mb-1" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                    <h3 className="text-lg font-semibold mb-1" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                       Quarterly Monitoring
                     </h3>
-                    <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                    <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                       Project status breakdown by quarter
                     </p>
                   </div>
@@ -685,13 +667,9 @@ export const Dashboard = ({
                     }}
                   >
                     {}
-                    <div 
-                      className="absolute inset-0 opacity-50"
-                      style={{
-                        background: 'linear-gradient(45deg, #60A5FA, #A78BFA, #F472B6)',
-                        backgroundSize: '200% 200%',
-                        animation: 'gradient-shift 3s ease infinite'
-                      }}
+                    <div
+                      className="absolute inset-0"
+                      style={{ background: 'linear-gradient(135deg, #004A98, #0a63c4)' }}
                     />
                     {}
                     <svg 
@@ -719,13 +697,11 @@ export const Dashboard = ({
                   
                   const quarters = ['Q1', 'Q2', 'Q3', 'Q4'];
                   const currentYear = new Date().getFullYear();
-                  
-                  
+
                   const currentYearProjects = transformedProjects.filter(p => Number(p.year) === currentYear);
                   
                   const quarterlyData = quarters.map((quarter, index) => {
-                    
-                    
+
                     const quarterProjects = currentYearProjects.filter((_, i) => i % 4 === index);
                     
                     return {
@@ -760,29 +736,29 @@ export const Dashboard = ({
                               }}>
                                 {q.quarter}
                               </span>
-                              <span className="text-2xl font-black" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                              <span className="text-2xl font-black" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                                 {q.total}
                               </span>
                             </div>
                             
                             <div className="space-y-2">
                               <div className="flex items-center justify-between text-xs">
-                                <span style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>Ongoing</span>
+                                <span style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>Ongoing</span>
                                 <span className="font-bold" style={{ color: '#34D399' }}>{q.ongoing}</span>
                               </div>
                               <div className="flex items-center justify-between text-xs">
-                                <span style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>Liquidated</span>
+                                <span style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>Liquidated</span>
                                 <span className="font-bold" style={{ color: '#FBBF24' }}>{q.liquidated}</span>
                               </div>
                               <div className="flex items-center justify-between text-xs">
-                                <span style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>Finished</span>
+                                <span style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>Finished</span>
                                 <span className="font-bold" style={{ color: '#60A5FA' }}>{q.finished}</span>
                               </div>
                             </div>
                             
                             {}
                             <div className="mt-3 h-2 rounded-full overflow-hidden" style={{ 
-                              backgroundColor: darkMode ? '#1e293b' : '#f1f5f9' 
+                              backgroundColor: darkMode ? '#12233b' : '#f1f5f9' 
                             }}>
                               <div 
                                 className="h-full rounded-full transition-all duration-1000"
@@ -798,16 +774,16 @@ export const Dashboard = ({
                       
                       {}
                       <div className="overflow-x-auto rounded-xl border" style={{ 
-                        borderColor: darkMode ? '#334155' : '#e2e8f0',
-                        background: darkMode ? '#1e293b' : '#f8fafc'
+                        borderColor: darkMode ? '#1f3350' : '#dde5f0',
+                        background: darkMode ? '#12233b' : '#f1f5f9'
                       }}>
                         <table className="w-full">
                           <thead>
                             <tr style={{ 
-                              background: darkMode ? '#0f172a' : '#ffffff',
-                              borderBottom: `2px solid ${darkMode ? '#334155' : '#e2e8f0'}`
+                              background: darkMode ? '#0b1b33' : '#ffffff',
+                              borderBottom: `2px solid ${darkMode ? '#1f3350' : '#dde5f0'}`
                             }}>
-                              <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                              <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                                 Quarter
                               </th>
                               <th className="px-4 py-3 text-center text-xs font-bold uppercase tracking-wider" style={{ color: '#34D399' }}>
@@ -819,10 +795,10 @@ export const Dashboard = ({
                               <th className="px-4 py-3 text-center text-xs font-bold uppercase tracking-wider" style={{ color: '#60A5FA' }}>
                                 Finished
                               </th>
-                              <th className="px-4 py-3 text-center text-xs font-bold uppercase tracking-wider" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                              <th className="px-4 py-3 text-center text-xs font-bold uppercase tracking-wider" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                                 Total
                               </th>
-                              <th className="px-4 py-3 text-center text-xs font-bold uppercase tracking-wider" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                              <th className="px-4 py-3 text-center text-xs font-bold uppercase tracking-wider" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                                 Completion %
                               </th>
                             </tr>
@@ -833,9 +809,9 @@ export const Dashboard = ({
                                 key={q.quarter}
                                 className="transition-colors duration-200 hover:bg-opacity-50"
                                 style={{ 
-                                  borderBottom: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}`,
+                                  borderBottom: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}`,
                                   background: index % 2 === 0 
-                                    ? (darkMode ? 'rgba(30, 41, 59, 0.3)' : 'rgba(248, 250, 252, 0.5)')
+                                    ? (darkMode ? 'rgba(18, 35, 59, 0.3)' : 'rgba(248, 250, 252, 0.5)')
                                     : 'transparent'
                                 }}
                               >
@@ -863,14 +839,14 @@ export const Dashboard = ({
                                   </span>
                                 </td>
                                 <td className="px-4 py-3 text-center">
-                                  <span className="text-sm font-bold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                                  <span className="text-sm font-bold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                                     {q.total}
                                   </span>
                                 </td>
                                 <td className="px-4 py-3 text-center">
                                   <div className="flex items-center justify-center gap-2">
                                     <div className="w-16 h-2 rounded-full overflow-hidden" style={{ 
-                                      backgroundColor: darkMode ? '#0f172a' : '#e5e7eb' 
+                                      backgroundColor: darkMode ? '#0b1b33' : '#e5e7eb' 
                                     }}>
                                       <div 
                                         className="h-full rounded-full"
@@ -880,7 +856,7 @@ export const Dashboard = ({
                                         }}
                                       />
                                     </div>
-                                    <span className="text-xs font-bold" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                                    <span className="text-xs font-bold" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                                       {q.total > 0 ? Math.round((q.finished / q.total) * 100) : 0}%
                                     </span>
                                   </div>
@@ -899,10 +875,10 @@ export const Dashboard = ({
                         <div className="flex items-start gap-3">
                           <Info className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: '#60A5FA' }} />
                           <div>
-                            <p className="text-sm font-semibold mb-1" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                            <p className="text-sm font-semibold mb-1" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                               Quarterly Monitoring Information
                             </p>
-                            <p className="text-xs" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                            <p className="text-xs" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                               This section displays project status distribution across quarters for the current year ({currentYear}). 
                               Data is automatically updated based on project status changes and completion dates.
                             </p>
@@ -918,15 +894,15 @@ export const Dashboard = ({
       <div ref={projectsRef} className="scroll-mt-6 space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-xl font-bold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>All Projects</h2>
-            <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>Search, filter, and view every CEST project</p>
+            <h2 className="text-xl font-bold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>All Projects</h2>
+            <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>Search, filter, and view every CEST project</p>
           </div>
         </div>
           {}
           <div className="rounded-2xl p-4 sm:p-6" style={{
             ...cardStyle,
             background: darkMode 
-              ? 'linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.8) 100%)'
+              ? 'linear-gradient(135deg, rgba(18, 35, 59, 0.8) 0%, rgba(11, 27, 51, 0.8) 100%)'
               : 'linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.95) 100%)',
             border: `2px solid ${darkMode ? 'rgba(59, 130, 246, 0.2)' : 'rgba(59, 130, 246, 0.15)'}`,
             boxShadow: darkMode 
@@ -936,7 +912,7 @@ export const Dashboard = ({
             {}
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{
-                background: 'linear-gradient(135deg, #3B82F6 0%, #2563EB 100%)',
+                background: 'linear-gradient(135deg, #1f6fd1 0%, #2563EB 100%)',
                 boxShadow: '0 4px 12px rgba(59, 130, 246, 0.3)'
               }}>
                 <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -944,10 +920,10 @@ export const Dashboard = ({
                 </svg>
               </div>
               <div>
-                <h3 className="text-lg font-bold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                <h3 className="text-lg font-bold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                   Filters
                 </h3>
-                <p className="text-xs font-medium" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                <p className="text-xs font-medium" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                   Search and filter projects
                 </p>
               </div>
@@ -958,7 +934,7 @@ export const Dashboard = ({
               {}
               <div className="flex-1 min-w-0 w-full relative group">
                 <div className="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none">
-                  <svg className="w-5 h-5 transition-colors duration-200" style={{ color: darkMode ? '#64748b' : '#94a3b8' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg className="w-5 h-5 transition-colors duration-200" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <circle cx="11" cy="11" r="8"></circle>
                     <path d="m21 21-4.35-4.35"></path>
                   </svg>
@@ -969,17 +945,17 @@ export const Dashboard = ({
                   placeholder="Search projects..."
                   className="w-full pl-12 pr-4 py-3.5 rounded-xl text-sm font-medium outline-none transition-all duration-300"
                   style={{
-                    background: darkMode ? 'rgba(30, 41, 59, 0.6)' : 'rgba(248, 250, 252, 0.8)',
-                    color: darkMode ? '#f8fafc' : '#0f172a',
-                    border: `2px solid ${darkMode ? '#334155' : '#e2e8f0'}`,
+                    background: darkMode ? 'rgba(18, 35, 59, 0.6)' : 'rgba(248, 250, 252, 0.8)',
+                    color: darkMode ? '#f1f5f9' : '#0b1b33',
+                    border: `2px solid ${darkMode ? '#1f3350' : '#dde5f0'}`,
                     boxShadow: 'inset 0 2px 4px rgba(0, 0, 0, 0.05)'
                   }}
                   onFocus={(e) => {
-                    e.target.style.borderColor = '#3B82F6';
+                    e.target.style.borderColor = '#1f6fd1';
                     e.target.style.boxShadow = '0 0 0 3px rgba(59, 130, 246, 0.1)';
                   }}
                   onBlur={(e) => {
-                    e.target.style.borderColor = darkMode ? '#334155' : '#e2e8f0';
+                    e.target.style.borderColor = darkMode ? '#1f3350' : '#dde5f0';
                     e.target.style.boxShadow = 'inset 0 2px 4px rgba(0, 0, 0, 0.05)';
                   }}
                 />
@@ -988,7 +964,7 @@ export const Dashboard = ({
               {}
               <div className="relative w-full sm:w-auto sm:min-w-[180px] sm:flex-1 lg:flex-none">
                 <div className="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none z-10">
-                  <svg className="w-5 h-5" style={{ color: darkMode ? '#64748b' : '#94a3b8' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg className="w-5 h-5" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <circle cx="12" cy="12" r="10"></circle>
                     <polyline points="12 6 12 12 16 14"></polyline>
                   </svg>
@@ -998,28 +974,28 @@ export const Dashboard = ({
                   onChange={(e) => setStatusFilter(e.target.value)}
                   className="w-full pl-12 pr-10 py-3.5 rounded-xl text-sm font-medium outline-none cursor-pointer transition-all duration-300 appearance-none status-dropdown"
                   style={{
-                    background: darkMode ? 'rgba(30, 41, 59, 0.6)' : 'rgba(248, 250, 252, 0.8)',
-                    color: darkMode ? '#f8fafc' : '#0f172a',
-                    border: `2px solid ${darkMode ? '#334155' : '#e2e8f0'}`,
+                    background: darkMode ? 'rgba(18, 35, 59, 0.6)' : 'rgba(248, 250, 252, 0.8)',
+                    color: darkMode ? '#f1f5f9' : '#0b1b33',
+                    border: `2px solid ${darkMode ? '#1f3350' : '#dde5f0'}`,
                     boxShadow: 'inset 0 2px 4px rgba(0, 0, 0, 0.05)'
                   }}
                   onFocus={(e) => {
-                    e.target.style.borderColor = '#3B82F6';
+                    e.target.style.borderColor = '#1f6fd1';
                     e.target.style.boxShadow = '0 0 0 3px rgba(59, 130, 246, 0.1)';
                   }}
                   onBlur={(e) => {
-                    e.target.style.borderColor = darkMode ? '#334155' : '#e2e8f0';
+                    e.target.style.borderColor = darkMode ? '#1f3350' : '#dde5f0';
                     e.target.style.boxShadow = 'inset 0 2px 4px rgba(0, 0, 0, 0.05)';
                   }}
                 >
-                  <option value="all" style={{ background: darkMode ? '#1e293b' : '#ffffff', color: darkMode ? '#f8fafc' : '#0f172a', padding: '8px' }}>All Status</option>
-                  <option value="ongoing" style={{ background: darkMode ? '#1e293b' : '#ffffff', color: darkMode ? '#f8fafc' : '#0f172a', padding: '8px' }}>Ongoing</option>
-                  <option value="finished" style={{ background: darkMode ? '#1e293b' : '#ffffff', color: darkMode ? '#f8fafc' : '#0f172a', padding: '8px' }}>Finished</option>
-                  <option value="planned" style={{ background: darkMode ? '#1e293b' : '#ffffff', color: darkMode ? '#f8fafc' : '#0f172a', padding: '8px' }}>Planned</option>
-                  <option value="liquidated" style={{ background: darkMode ? '#1e293b' : '#ffffff', color: darkMode ? '#f8fafc' : '#0f172a', padding: '8px' }}>Liquidated</option>
+                  <option value="all" style={{ background: darkMode ? '#12233b' : '#ffffff', color: darkMode ? '#f1f5f9' : '#0b1b33', padding: '8px' }}>All Status</option>
+                  <option value="ongoing" style={{ background: darkMode ? '#12233b' : '#ffffff', color: darkMode ? '#f1f5f9' : '#0b1b33', padding: '8px' }}>Ongoing</option>
+                  <option value="finished" style={{ background: darkMode ? '#12233b' : '#ffffff', color: darkMode ? '#f1f5f9' : '#0b1b33', padding: '8px' }}>Finished</option>
+                  <option value="planned" style={{ background: darkMode ? '#12233b' : '#ffffff', color: darkMode ? '#f1f5f9' : '#0b1b33', padding: '8px' }}>Planned</option>
+                  <option value="liquidated" style={{ background: darkMode ? '#12233b' : '#ffffff', color: darkMode ? '#f1f5f9' : '#0b1b33', padding: '8px' }}>Liquidated</option>
                 </select>
                 <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
-                  <svg className="w-4 h-4" style={{ color: darkMode ? '#64748b' : '#94a3b8' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <svg className="w-4 h-4" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="6 9 12 15 18 9"></polyline>
                   </svg>
                 </div>
@@ -1028,36 +1004,36 @@ export const Dashboard = ({
               {}
               <div className="relative w-full sm:w-auto sm:min-w-[180px] sm:flex-1 lg:flex-none">
                 <div className="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none z-10">
-                  <MapPin className="w-5 h-5" style={{ color: darkMode ? '#64748b' : '#94a3b8' }} />
+                  <MapPin className="w-5 h-5" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }} />
                 </div>
                 <select
                   value={provinceFilter}
                   onChange={(e) => setProvinceFilter(e.target.value)}
                   className="w-full pl-12 pr-10 py-3.5 rounded-xl text-sm font-medium outline-none cursor-pointer transition-all duration-300 appearance-none"
                   style={{
-                    background: darkMode ? 'rgba(30, 41, 59, 0.6)' : 'rgba(248, 250, 252, 0.8)',
-                    color: darkMode ? '#f8fafc' : '#0f172a',
-                    border: `2px solid ${darkMode ? '#334155' : '#e2e8f0'}`,
+                    background: darkMode ? 'rgba(18, 35, 59, 0.6)' : 'rgba(248, 250, 252, 0.8)',
+                    color: darkMode ? '#f1f5f9' : '#0b1b33',
+                    border: `2px solid ${darkMode ? '#1f3350' : '#dde5f0'}`,
                     boxShadow: 'inset 0 2px 4px rgba(0, 0, 0, 0.05)'
                   }}
                   onFocus={(e) => {
-                    e.target.style.borderColor = '#3B82F6';
+                    e.target.style.borderColor = '#1f6fd1';
                     e.target.style.boxShadow = '0 0 0 3px rgba(59, 130, 246, 0.1)';
                   }}
                   onBlur={(e) => {
-                    e.target.style.borderColor = darkMode ? '#334155' : '#e2e8f0';
+                    e.target.style.borderColor = darkMode ? '#1f3350' : '#dde5f0';
                     e.target.style.boxShadow = 'inset 0 2px 4px rgba(0, 0, 0, 0.05)';
                   }}
                 >
-                  <option value="All" style={{ background: darkMode ? '#1e293b' : '#ffffff', color: darkMode ? '#f8fafc' : '#0f172a', padding: '8px' }}>All Provinces</option>
-                  <option value="Batanes" style={{ background: darkMode ? '#1e293b' : '#ffffff', color: darkMode ? '#f8fafc' : '#0f172a', padding: '8px' }}>Batanes</option>
-                  <option value="Cagayan" style={{ background: darkMode ? '#1e293b' : '#ffffff', color: darkMode ? '#f8fafc' : '#0f172a', padding: '8px' }}>Cagayan</option>
-                  <option value="Isabela" style={{ background: darkMode ? '#1e293b' : '#ffffff', color: darkMode ? '#f8fafc' : '#0f172a', padding: '8px' }}>Isabela</option>
-                  <option value="Nueva Vizcaya" style={{ background: darkMode ? '#1e293b' : '#ffffff', color: darkMode ? '#f8fafc' : '#0f172a', padding: '8px' }}>Nueva Vizcaya</option>
-                  <option value="Quirino" style={{ background: darkMode ? '#1e293b' : '#ffffff', color: darkMode ? '#f8fafc' : '#0f172a', padding: '8px' }}>Quirino</option>
+                  <option value="All" style={{ background: darkMode ? '#12233b' : '#ffffff', color: darkMode ? '#f1f5f9' : '#0b1b33', padding: '8px' }}>All Provinces</option>
+                  <option value="Batanes" style={{ background: darkMode ? '#12233b' : '#ffffff', color: darkMode ? '#f1f5f9' : '#0b1b33', padding: '8px' }}>Batanes</option>
+                  <option value="Cagayan" style={{ background: darkMode ? '#12233b' : '#ffffff', color: darkMode ? '#f1f5f9' : '#0b1b33', padding: '8px' }}>Cagayan</option>
+                  <option value="Isabela" style={{ background: darkMode ? '#12233b' : '#ffffff', color: darkMode ? '#f1f5f9' : '#0b1b33', padding: '8px' }}>Isabela</option>
+                  <option value="Nueva Vizcaya" style={{ background: darkMode ? '#12233b' : '#ffffff', color: darkMode ? '#f1f5f9' : '#0b1b33', padding: '8px' }}>Nueva Vizcaya</option>
+                  <option value="Quirino" style={{ background: darkMode ? '#12233b' : '#ffffff', color: darkMode ? '#f1f5f9' : '#0b1b33', padding: '8px' }}>Quirino</option>
                 </select>
                 <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
-                  <svg className="w-4 h-4" style={{ color: darkMode ? '#64748b' : '#94a3b8' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <svg className="w-4 h-4" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="6 9 12 15 18 9"></polyline>
                   </svg>
                 </div>
@@ -1066,7 +1042,7 @@ export const Dashboard = ({
               {}
               <div className="relative w-full sm:w-auto sm:min-w-[180px] sm:flex-1 lg:flex-none">
                 <div className="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none z-10">
-                  <svg className="w-5 h-5" style={{ color: darkMode ? '#64748b' : '#94a3b8' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg className="w-5 h-5" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                     <line x1="16" y1="2" x2="16" y2="6"></line>
                     <line x1="8" y1="2" x2="8" y2="6"></line>
@@ -1078,26 +1054,26 @@ export const Dashboard = ({
                   onChange={(e) => setYearFilter(e.target.value)}
                   className="w-full pl-12 pr-10 py-3.5 rounded-xl text-sm font-medium outline-none cursor-pointer transition-all duration-300 appearance-none"
                   style={{
-                    background: darkMode ? 'rgba(30, 41, 59, 0.6)' : 'rgba(248, 250, 252, 0.8)',
-                    color: darkMode ? '#f8fafc' : '#0f172a',
-                    border: `2px solid ${darkMode ? '#334155' : '#e2e8f0'}`,
+                    background: darkMode ? 'rgba(18, 35, 59, 0.6)' : 'rgba(248, 250, 252, 0.8)',
+                    color: darkMode ? '#f1f5f9' : '#0b1b33',
+                    border: `2px solid ${darkMode ? '#1f3350' : '#dde5f0'}`,
                     boxShadow: 'inset 0 2px 4px rgba(0, 0, 0, 0.05)'
                   }}
                   onFocus={(e) => {
-                    e.target.style.borderColor = '#3B82F6';
+                    e.target.style.borderColor = '#1f6fd1';
                     e.target.style.boxShadow = '0 0 0 3px rgba(59, 130, 246, 0.1)';
                   }}
                   onBlur={(e) => {
-                    e.target.style.borderColor = darkMode ? '#334155' : '#e2e8f0';
+                    e.target.style.borderColor = darkMode ? '#1f3350' : '#dde5f0';
                     e.target.style.boxShadow = 'inset 0 2px 4px rgba(0, 0, 0, 0.05)';
                   }}
                 >
                   {years.map((y) => (
-                    <option key={y} value={y} style={{ background: darkMode ? '#1e293b' : '#ffffff', color: darkMode ? '#f8fafc' : '#0f172a', padding: '8px' }}>{y === "All" ? "All Years" : y}</option>
+                    <option key={y} value={y} style={{ background: darkMode ? '#12233b' : '#ffffff', color: darkMode ? '#f1f5f9' : '#0b1b33', padding: '8px' }}>{y === "All" ? "All Years" : y}</option>
                   ))}
                 </select>
                 <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
-                  <svg className="w-4 h-4" style={{ color: darkMode ? '#64748b' : '#94a3b8' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <svg className="w-4 h-4" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="6 9 12 15 18 9"></polyline>
                   </svg>
                 </div>
@@ -1106,7 +1082,7 @@ export const Dashboard = ({
               {}
               <div className="relative w-full sm:w-auto sm:min-w-[200px] sm:flex-1 lg:flex-none">
                 <div className="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none z-10">
-                  <svg className="w-5 h-5" style={{ color: darkMode ? '#64748b' : '#94a3b8' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg className="w-5 h-5" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <rect x="3" y="3" width="7" height="7"></rect>
                     <rect x="14" y="3" width="7" height="7"></rect>
                     <rect x="14" y="14" width="7" height="7"></rect>
@@ -1118,27 +1094,27 @@ export const Dashboard = ({
                   onChange={(e) => setComponentFilter(e.target.value)}
                   className="w-full pl-12 pr-10 py-3.5 rounded-xl text-sm font-medium outline-none cursor-pointer transition-all duration-300 appearance-none"
                   style={{
-                    background: darkMode ? 'rgba(30, 41, 59, 0.6)' : 'rgba(248, 250, 252, 0.8)',
-                    color: darkMode ? '#f8fafc' : '#0f172a',
-                    border: `2px solid ${darkMode ? '#334155' : '#e2e8f0'}`,
+                    background: darkMode ? 'rgba(18, 35, 59, 0.6)' : 'rgba(248, 250, 252, 0.8)',
+                    color: darkMode ? '#f1f5f9' : '#0b1b33',
+                    border: `2px solid ${darkMode ? '#1f3350' : '#dde5f0'}`,
                     boxShadow: 'inset 0 2px 4px rgba(0, 0, 0, 0.05)'
                   }}
                   onFocus={(e) => {
-                    e.target.style.borderColor = '#3B82F6';
+                    e.target.style.borderColor = '#1f6fd1';
                     e.target.style.boxShadow = '0 0 0 3px rgba(59, 130, 246, 0.1)';
                   }}
                   onBlur={(e) => {
-                    e.target.style.borderColor = darkMode ? '#334155' : '#e2e8f0';
+                    e.target.style.borderColor = darkMode ? '#1f3350' : '#dde5f0';
                     e.target.style.boxShadow = 'inset 0 2px 4px rgba(0, 0, 0, 0.05)';
                   }}
                 >
-                  <option value="all" style={{ background: darkMode ? '#1e293b' : '#ffffff', color: darkMode ? '#f8fafc' : '#0f172a', padding: '8px' }}>All Components</option>
+                  <option value="all" style={{ background: darkMode ? '#12233b' : '#ffffff', color: darkMode ? '#f1f5f9' : '#0b1b33', padding: '8px' }}>All Components</option>
                   {Object.keys(COMPONENTS).map((key) => (
-                    <option key={key} value={key} style={{ background: darkMode ? '#1e293b' : '#ffffff', color: darkMode ? '#f8fafc' : '#0f172a', padding: '8px' }}>{COMPONENTS[key]}</option>
+                    <option key={key} value={key} style={{ background: darkMode ? '#12233b' : '#ffffff', color: darkMode ? '#f1f5f9' : '#0b1b33', padding: '8px' }}>{COMPONENTS[key]}</option>
                   ))}
                 </select>
                 <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
-                  <svg className="w-4 h-4" style={{ color: darkMode ? '#64748b' : '#94a3b8' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <svg className="w-4 h-4" style={{ color: darkMode ? '#5b6b82' : '#94a3b8' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="6 9 12 15 18 9"></polyline>
                   </svg>
                 </div>
@@ -1148,7 +1124,7 @@ export const Dashboard = ({
             {}
             <div className="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full animate-pulse" style={{ background: '#3B82F6' }}></div>
+                <div className="w-2 h-2 rounded-full animate-pulse" style={{ background: '#1f6fd1' }}></div>
                 <p className="text-sm font-semibold" style={{ color: darkMode ? '#cbd5e1' : '#475569' }}>
                   Showing <span className="text-blue-500 font-bold">{filteredProjects.length}</span> of <span className="font-bold">{transformedProjects.length}</span> projects
                 </p>
@@ -1189,12 +1165,12 @@ export const Dashboard = ({
                       <span className="text-xs font-semibold px-2 py-1 rounded shrink-0" style={{ background: '#004A98', color: '#ffffff' }}>
                         {p.year}
                       </span>
-                      <span className="text-xs font-semibold px-2 py-1 rounded shrink-0" style={{ background: '#3b82f6', color: '#ffffff' }}>
+                      <span className="text-xs font-semibold px-2 py-1 rounded shrink-0" style={{ background: '#1f6fd1', color: '#ffffff' }}>
                         Project #{index + 1}
                       </span>
                     </div>
 
-                    <p className="text-xs sm:text-sm mb-3 break-words leading-relaxed" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                    <p className="text-xs sm:text-sm mb-3 break-words leading-relaxed" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                       <span className="font-medium" style={{ color: darkMode ? '#cbd5e1' : '#475569' }}>
                         {typeof p.municipality === 'object' ? p.municipality?.name || 'Unknown' : p.municipality || 'Unknown'}
                       </span>
@@ -1206,7 +1182,7 @@ export const Dashboard = ({
                       )}
                     </p>
                     
-                    <h3 className="text-sm sm:text-base font-semibold mb-3 break-words leading-snug" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                    <h3 className="text-sm sm:text-base font-semibold mb-3 break-words leading-snug" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                       {p.project}
                     </h3>
                     
@@ -1225,10 +1201,10 @@ export const Dashboard = ({
                           <span 
                             className="text-xs font-medium px-3 py-1.5 rounded-xl cursor-help transition-all duration-300 sm:hover:scale-110 sm:hover:shadow-lg relative overflow-hidden group shrink-0" 
                             style={{ 
-                              background: `linear-gradient(135deg, ${COMP_COLORS[c] || '#64748b'}15, ${COMP_COLORS[c] || '#64748b'}25)`,
-                              color: COMP_COLORS[c] || '#64748b',
-                              border: `2px solid ${COMP_COLORS[c] || '#64748b'}30`,
-                              boxShadow: `0 3px 10px ${COMP_COLORS[c] || '#64748b'}20`
+                              background: `linear-gradient(135deg, ${COMP_COLORS[c] || '#5b6b82'}15, ${COMP_COLORS[c] || '#5b6b82'}25)`,
+                              color: COMP_COLORS[c] || '#5b6b82',
+                              border: `2px solid ${COMP_COLORS[c] || '#5b6b82'}30`,
+                              boxShadow: `0 3px 10px ${COMP_COLORS[c] || '#5b6b82'}20`
                             }}
                           >
                             <div 
@@ -1242,15 +1218,15 @@ export const Dashboard = ({
                     </div>
                   </div>
                   
-                  <div className="flex items-center justify-between sm:flex-col sm:items-end sm:text-right shrink-0 border-t sm:border-t-0 pt-3 sm:pt-0 gap-2" style={{ borderColor: darkMode ? '#334155' : '#e2e8f0' }}>
-                    <p className="text-xs font-medium uppercase tracking-wide sm:mb-1" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                  <div className="flex items-center justify-between sm:flex-col sm:items-end sm:text-right shrink-0 border-t sm:border-t-0 pt-3 sm:pt-0 gap-2" style={{ borderColor: darkMode ? '#1f3350' : '#dde5f0' }}>
+                    <p className="text-xs font-medium uppercase tracking-wide sm:mb-1" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                       Budget
                     </p>
-                    <p className="text-lg sm:text-2xl font-semibold text-right break-all sm:break-normal" style={{ color: p.amountFunded > 0 ? '#3b82f6' : (darkMode ? '#94a3b8' : '#6b7280') }}>
+                    <p className="text-lg sm:text-2xl font-semibold text-right break-all sm:break-normal" style={{ color: p.amountFunded > 0 ? '#1f6fd1' : (darkMode ? '#94a3b8' : '#5b6b82') }}>
                       {p.amountFunded > 0 ? fmt(p.amountFunded) : 'Not Specified'}
                     </p>
                     {p.amountPerYear > 0 && (
-                      <p className="text-xs sm:text-sm sm:mt-1 text-right" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                      <p className="text-xs sm:text-sm sm:mt-1 text-right" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                         {fmt(p.amountPerYear)}/year
                       </p>
                     )}
@@ -1270,19 +1246,19 @@ export const Dashboard = ({
           <ModalPanel maxWidth="max-w-2xl" className="rounded-2xl shadow-2xl">
         <div 
           style={{
-            background: darkMode ? '#0f172a' : '#ffffff',
-            border: `1px solid ${darkMode ? '#1e293b' : '#e5e7eb'}`,
+            background: darkMode ? '#0b1b33' : '#ffffff',
+            border: `1px solid ${darkMode ? '#12233b' : '#e5e7eb'}`,
             boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1)'
           }}
         >
           {}
-          <div className="p-6 border-b" style={{ borderColor: darkMode ? '#1e293b' : '#e5e7eb' }}>
+          <div className="p-6 border-b" style={{ borderColor: darkMode ? '#12233b' : '#e5e7eb' }}>
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-xl font-bold mb-1" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                <h2 className="text-xl font-bold mb-1" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                   CEST 2.0 Component Legend
                 </h2>
-                <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                   Community Empowerment through Science & Technology
                 </p>
               </div>
@@ -1290,8 +1266,8 @@ export const Dashboard = ({
                 onClick={() => setShowComponentLegend(false)}
                 className="p-2 rounded-lg transition-colors"
                 style={{
-                  background: darkMode ? '#1e293b' : '#f1f5f9',
-                  color: darkMode ? '#f8fafc' : '#0f172a'
+                  background: darkMode ? '#12233b' : '#f1f5f9',
+                  color: darkMode ? '#f1f5f9' : '#0b1b33'
                 }}
               >
                 ✕
@@ -1323,10 +1299,10 @@ export const Dashboard = ({
                     <h3 className="text-sm font-bold mb-1" style={{ color: COMP_COLORS[key] }}>
                       {key.toUpperCase()}
                     </h3>
-                    <p className="text-base font-semibold mb-2" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                    <p className="text-base font-semibold mb-2" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                       {fullName}
                     </p>
-                    <p className="text-xs" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                    <p className="text-xs" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                       {key === 'sel' && 'Focuses on sustainable livelihood projects and enterprise development in communities'}
                       {key === 'hn' && 'Addresses health and nutrition needs through science and technology interventions'}
                       {key === 'hrd' && 'Develops human resources through education, training, and capacity building'}
@@ -1341,7 +1317,7 @@ export const Dashboard = ({
           </div>
 
           {}
-          <div className="p-6 border-t" style={{ borderColor: darkMode ? '#1e293b' : '#e5e7eb' }}>
+          <div className="p-6 border-t" style={{ borderColor: darkMode ? '#12233b' : '#e5e7eb' }}>
             <button
               onClick={() => setShowComponentLegend(false)}
               className="w-full px-4 py-3 rounded-lg text-sm font-semibold transition-all duration-200"
@@ -1375,8 +1351,8 @@ export const Dashboard = ({
           <div
             style={{
               background: darkMode 
-                ? 'linear-gradient(145deg, #1e293b 0%, #0f172a 100%)' 
-                : 'linear-gradient(145deg, #ffffff 0%, #f8fafc 100%)',
+                ? 'linear-gradient(145deg, #12233b 0%, #0b1b33 100%)' 
+                : 'linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%)',
               border: `1px solid ${darkMode ? 'rgba(96, 165, 250, 0.2)' : 'rgba(96, 165, 250, 0.15)'}`,
               boxShadow: '0 50px 100px -20px rgba(0, 0, 0, 0.8)'
             }}
@@ -1385,7 +1361,7 @@ export const Dashboard = ({
             {}
             <div className="relative p-8 rounded-t-3xl overflow-hidden"
               style={{ 
-                background: 'linear-gradient(135deg, #3B82F6 0%, #60A5FA 50%, #93C5FD 100%)',
+                background: 'linear-gradient(135deg, #1f6fd1 0%, #60A5FA 50%, #93C5FD 100%)',
                 boxShadow: 'inset 0 -1px 0 rgba(255, 255, 255, 0.2)'
               }}>
               {}
@@ -1459,8 +1435,8 @@ export const Dashboard = ({
               {isProject && (
                 <div className="space-y-6">
                   {}
-                  <div className="pb-3 border-b" style={{ borderColor: darkMode ? '#334155' : '#e2e8f0' }}>
-                    <h3 className="text-lg font-bold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                  <div className="pb-3 border-b" style={{ borderColor: darkMode ? '#1f3350' : '#dde5f0' }}>
+                    <h3 className="text-lg font-bold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                       Project Information
                     </h3>
                   </div>
@@ -1469,14 +1445,14 @@ export const Dashboard = ({
                   <div className="space-y-4">
                     {}
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                      <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                         Year
                       </label>
                       <div className="px-4 py-3 rounded-lg" style={{ 
-                        background: darkMode ? 'rgba(30, 41, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
-                        border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}`
+                        background: darkMode ? 'rgba(18, 35, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
+                        border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}`
                       }}>
-                        <p className="text-base font-semibold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                        <p className="text-base font-semibold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                           {selectedItem.year || 'N/A'}
                         </p>
                       </div>
@@ -1484,14 +1460,14 @@ export const Dashboard = ({
 
                     {}
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                      <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                         Province
                       </label>
                       <div className="px-4 py-3 rounded-lg" style={{ 
-                        background: darkMode ? 'rgba(30, 41, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
-                        border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}`
+                        background: darkMode ? 'rgba(18, 35, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
+                        border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}`
                       }}>
-                        <p className="text-base font-semibold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                        <p className="text-base font-semibold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                           {province || 'Unknown'}
                         </p>
                       </div>
@@ -1499,14 +1475,14 @@ export const Dashboard = ({
 
                     {}
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                      <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                         Municipality
                       </label>
                       <div className="px-4 py-3 rounded-lg" style={{ 
-                        background: darkMode ? 'rgba(30, 41, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
-                        border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}`
+                        background: darkMode ? 'rgba(18, 35, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
+                        border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}`
                       }}>
-                        <p className="text-base font-semibold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                        <p className="text-base font-semibold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                           {municipality || 'Unknown'}
                         </p>
                       </div>
@@ -1514,14 +1490,14 @@ export const Dashboard = ({
 
                     {}
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                      <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                         Community / Beneficiaries
                       </label>
                       <div className="px-4 py-3 rounded-lg" style={{ 
-                        background: darkMode ? 'rgba(30, 41, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
-                        border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}`
+                        background: darkMode ? 'rgba(18, 35, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
+                        border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}`
                       }}>
-                        <p className="text-base font-semibold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                        <p className="text-base font-semibold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                           {selectedItem.community || 'Not specified'}
                         </p>
                       </div>
@@ -1530,14 +1506,14 @@ export const Dashboard = ({
                     {}
                     {selectedItem.moa && (
                       <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                        <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                           MOA
                         </label>
                         <div className="px-4 py-3 rounded-lg" style={{ 
-                          background: darkMode ? 'rgba(30, 41, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
-                          border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}`
+                          background: darkMode ? 'rgba(18, 35, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
+                          border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}`
                         }}>
-                          <p className="text-base font-semibold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                          <p className="text-base font-semibold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                             {selectedItem.moa}
                           </p>
                         </div>
@@ -1551,8 +1527,8 @@ export const Dashboard = ({
               {isProject && (
                 <div className="space-y-6">
                   {}
-                  <div className="pb-3 border-b" style={{ borderColor: darkMode ? '#334155' : '#e2e8f0' }}>
-                    <h3 className="text-lg font-bold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                  <div className="pb-3 border-b" style={{ borderColor: darkMode ? '#1f3350' : '#dde5f0' }}>
+                    <h3 className="text-lg font-bold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                       Project Status & Partners
                     </h3>
                   </div>
@@ -1560,12 +1536,12 @@ export const Dashboard = ({
                   <div className="space-y-4">
                     {}
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                      <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                         Status
                       </label>
                       <div className="px-4 py-3 rounded-lg" style={{ 
-                        background: darkMode ? 'rgba(30, 41, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
-                        border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}`
+                        background: darkMode ? 'rgba(18, 35, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
+                        border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}`
                       }}>
                         <span className={`text-sm font-bold px-3 py-1.5 rounded-lg border-2 inline-block ${getStatusColor(selectedItem.status, darkMode)}`}>
                           {selectedItem.status || 'Unknown'}
@@ -1575,37 +1551,37 @@ export const Dashboard = ({
 
                     {}
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                      <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                         Partner Agencies
                       </label>
                       <div className="px-4 py-3 rounded-lg" style={{ 
-                        background: darkMode ? 'rgba(30, 41, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
-                        border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}`
+                        background: darkMode ? 'rgba(18, 35, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
+                        border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}`
                       }}>
                         <div className="flex flex-wrap gap-2">
                           {selectedItem.has_lgu && (
                             <span className="px-3 py-1.5 rounded-lg text-xs font-bold" style={{ 
                               background: 'rgba(59, 130, 246, 0.15)', 
-                              color: '#3B82F6',
+                              color: '#1f6fd1',
                               border: '1px solid rgba(59, 130, 246, 0.3)'
                             }}>LGU</span>
                           )}
                           {selectedItem.has_pnp && (
                             <span className="px-3 py-1.5 rounded-lg text-xs font-bold" style={{ 
                               background: 'rgba(59, 130, 246, 0.15)', 
-                              color: '#3B82F6',
+                              color: '#1f6fd1',
                               border: '1px solid rgba(59, 130, 246, 0.3)'
                             }}>PNP</span>
                           )}
                           {selectedItem.has_suc && (
                             <span className="px-3 py-1.5 rounded-lg text-xs font-bold" style={{ 
                               background: 'rgba(59, 130, 246, 0.15)', 
-                              color: '#3B82F6',
+                              color: '#1f6fd1',
                               border: '1px solid rgba(59, 130, 246, 0.3)'
                             }}>SUC</span>
                           )}
                           {!selectedItem.has_lgu && !selectedItem.has_pnp && !selectedItem.has_suc && (
-                            <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                            <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                               No partner data available
                             </p>
                           )}
@@ -1620,8 +1596,8 @@ export const Dashboard = ({
               {isProject && (
                 <div className="space-y-6">
                   {}
-                  <div className="pb-3 border-b" style={{ borderColor: darkMode ? '#334155' : '#e2e8f0' }}>
-                    <h3 className="text-lg font-bold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                  <div className="pb-3 border-b" style={{ borderColor: darkMode ? '#1f3350' : '#dde5f0' }}>
+                    <h3 className="text-lg font-bold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                       Budget Information
                     </h3>
                   </div>
@@ -1629,14 +1605,14 @@ export const Dashboard = ({
                   <div className="space-y-4">
                     {}
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                      <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                         Amount Funded
                       </label>
                       <div className="px-4 py-3 rounded-lg" style={{ 
-                        background: darkMode ? 'rgba(30, 41, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
-                        border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}`
+                        background: darkMode ? 'rgba(18, 35, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
+                        border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}`
                       }}>
-                        <p className="text-2xl font-bold" style={{ color: '#3b82f6' }}>
+                        <p className="text-2xl font-bold" style={{ color: '#1f6fd1' }}>
                           {(selectedItem.amountFunded || selectedItem.amount_funded) 
                             ? fmt(selectedItem.amountFunded || selectedItem.amount_funded) 
                             : 'Not Specified'}
@@ -1646,14 +1622,14 @@ export const Dashboard = ({
 
                     {}
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                      <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                         Amount Per Year
                       </label>
                       <div className="px-4 py-3 rounded-lg" style={{ 
-                        background: darkMode ? 'rgba(30, 41, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
-                        border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}`
+                        background: darkMode ? 'rgba(18, 35, 59, 0.5)' : 'rgba(248, 250, 252, 0.8)',
+                        border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}`
                       }}>
-                        <p className="text-2xl font-bold" style={{ color: '#3B82F6' }}>
+                        <p className="text-2xl font-bold" style={{ color: '#1f6fd1' }}>
                           {(selectedItem.amountPerYear || selectedItem.amount_per_year) 
                             ? fmt(selectedItem.amountPerYear || selectedItem.amount_per_year) 
                             : 'Not Specified'}
@@ -1689,10 +1665,10 @@ export const Dashboard = ({
                           <span 
                             className="px-4 py-2 rounded-2xl text-xs font-bold cursor-help transition-all duration-300 hover:scale-110 hover:shadow-xl relative overflow-hidden group"
                             style={{ 
-                              background: `linear-gradient(135deg, ${COMP_COLORS[componentKey] || '#64748b'}15, ${COMP_COLORS[componentKey] || '#64748b'}25)`, 
-                              color: COMP_COLORS[componentKey] || '#64748b', 
-                              border: `2px solid ${COMP_COLORS[componentKey] || '#64748b'}40`,
-                              boxShadow: `0 4px 15px ${COMP_COLORS[componentKey] || '#64748b'}20`
+                              background: `linear-gradient(135deg, ${COMP_COLORS[componentKey] || '#5b6b82'}15, ${COMP_COLORS[componentKey] || '#5b6b82'}25)`, 
+                              color: COMP_COLORS[componentKey] || '#5b6b82', 
+                              border: `2px solid ${COMP_COLORS[componentKey] || '#5b6b82'}40`,
+                              boxShadow: `0 4px 15px ${COMP_COLORS[componentKey] || '#5b6b82'}20`
                             }}
                           >
                             {}
@@ -1731,9 +1707,9 @@ export const Dashboard = ({
                 if (linkedEquipment.length === 0) return null;
 
                 return (
-                  <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}` }}>
-                    <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
-                      Equipment Details <span className="ml-2 px-2 py-0.5 rounded-full text-xs" style={{ background: '#3b82f620', color: '#3b82f6' }}>
+                  <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}` }}>
+                    <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
+                      Equipment Details <span className="ml-2 px-2 py-0.5 rounded-full text-xs" style={{ background: '#1f6fd120', color: '#1f6fd1' }}>
                         {linkedEquipment.length} item{linkedEquipment.length !== 1 ? 's' : ''}
                       </span>
                     </p>
@@ -1745,20 +1721,20 @@ export const Dashboard = ({
                           style={{
                             background: darkMode ? 'rgba(59, 130, 246, 0.05)' : 'rgba(59, 130, 246, 0.03)',
                             borderColor: darkMode ? 'rgba(59, 130, 246, 0.2)' : 'rgba(59, 130, 246, 0.15)',
-                            borderLeft: '3px solid #3b82f6'
+                            borderLeft: '3px solid #1f6fd1'
                           }}
                         >
                           <div className="flex items-start justify-between gap-3">
                             <div className="flex-1">
                               <div className="flex items-center gap-2 mb-2">
-                                <span className="text-xs font-bold px-2 py-1 rounded" style={{ background: '#3b82f6', color: '#ffffff' }}>
+                                <span className="text-xs font-bold px-2 py-1 rounded" style={{ background: '#1f6fd1', color: '#ffffff' }}>
                                   {eq.year || 'N/A'}
                                 </span>
                                 <span className="text-xs font-bold px-2 py-1 rounded" style={{ background: '#f59e0b', color: '#ffffff' }}>
                                   Equipment #{index + 1}
                                 </span>
                               </div>
-                              <h5 className="text-sm font-semibold mb-1" style={{ color: darkMode ? '#e2e8f0' : '#1f2937' }}>
+                              <h5 className="text-sm font-semibold mb-1" style={{ color: darkMode ? '#dde5f0' : '#1f2937' }}>
                                 {safeEquipmentName(eq) || 'Untitled Equipment'}
                               </h5>
                               <div className="flex items-center gap-3 text-xs mb-2" style={{ color: darkMode ? '#cbd5e1' : '#4b5563' }}>
@@ -1780,9 +1756,9 @@ export const Dashboard = ({
                                   <span 
                                     className="text-xs font-medium px-2 py-1 rounded-lg"
                                     style={{
-                                      background: `${COMP_COLORS[eq.component_id] || '#64748b'}20`,
-                                      color: COMP_COLORS[eq.component_id] || '#64748b',
-                                      border: `1px solid ${COMP_COLORS[eq.component_id] || '#64748b'}40`
+                                      background: `${COMP_COLORS[eq.component_id] || '#5b6b82'}20`,
+                                      color: COMP_COLORS[eq.component_id] || '#5b6b82',
+                                      border: `1px solid ${COMP_COLORS[eq.component_id] || '#5b6b82'}40`
                                     }}
                                   >
                                     {String(eq.component_id)?.toUpperCase() || 'N/A'}
@@ -1791,14 +1767,14 @@ export const Dashboard = ({
                               )}
                             </div>
                             <div className="text-right">
-                              <p className="text-xs font-medium mb-1" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                              <p className="text-xs font-medium mb-1" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                                 Total Units
                               </p>
-                              <p className="text-lg font-bold" style={{ color: '#3b82f6' }}>
+                              <p className="text-lg font-bold" style={{ color: '#1f6fd1' }}>
                                 {eq.units || 0}
                               </p>
                               {eq.units_per_year && (
-                                <p className="text-xs mt-1" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                                <p className="text-xs mt-1" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                                   {eq.units_per_year}/year
                                 </p>
                               )}
@@ -1813,15 +1789,15 @@ export const Dashboard = ({
 
               {}
               {isProject && benefTotal > 0 && (
-                <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}` }}>
-                  <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>
+                <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}` }}>
+                  <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                     No. of Beneficiaries <span className="ml-2 px-2 py-0.5 rounded-full text-xs" style={{ background: '#004A9820', color: '#004A98' }}>Total: {benefTotal}</span>
                   </p>
                   <div className="grid grid-cols-3 md:grid-cols-6 gap-3">
                     {[['Male', benef.male], ['Female', benef.female], ['IPs', benef.ips], ['4Ps', benef.fourps], ['PWD', benef.pwd], ['Senior', benef.senior]].map(([label, val]) => (
-                      <div key={label} className="text-center p-2 rounded-xl" style={{ background: darkMode ? '#1e293b' : '#f1f5f9' }}>
-                        <p className="text-lg font-bold" style={{ color: darkMode ? '#e2e8f0' : '#1f2937' }}>{val || 0}</p>
-                        <p className="text-xs" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>{label}</p>
+                      <div key={label} className="text-center p-2 rounded-xl" style={{ background: darkMode ? '#12233b' : '#f1f5f9' }}>
+                        <p className="text-lg font-bold" style={{ color: darkMode ? '#dde5f0' : '#1f2937' }}>{val || 0}</p>
+                        <p className="text-xs" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>{label}</p>
                       </div>
                     ))}
                   </div>
@@ -1830,12 +1806,12 @@ export const Dashboard = ({
 
               {}
               {isProject && communities.length > 0 && (
-                <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}` }}>
-                  <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>Community Types</p>
+                <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}` }}>
+                  <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>Community Types</p>
                   <div className="flex flex-wrap gap-2">
                     {communities.map((c, i) => (
                       <span key={i} className="px-3 py-1.5 rounded-xl text-xs font-bold capitalize"
-                        style={{ background: darkMode ? '#334155' : '#e2e8f0', color: darkMode ? '#cbd5e1' : '#374151' }}>
+                        style={{ background: darkMode ? '#1f3350' : '#dde5f0', color: darkMode ? '#cbd5e1' : '#374151' }}>
                         🏘️ {c}
                       </span>
                     ))}
@@ -1845,13 +1821,13 @@ export const Dashboard = ({
 
               {}
               {selectedItem.file_name && selectedItem.file_data && (
-                <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#334155' : '#e2e8f0'}` }}>
-                  <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>Attachment</p>
-                  <div className="flex items-center gap-3 p-3 rounded-xl" style={{ background: darkMode ? '#1e293b' : '#f1f5f9' }}>
+                <div className="p-4 rounded-2xl" style={{ background: darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,74,152,0.04)', border: `1px solid ${darkMode ? '#1f3350' : '#dde5f0'}` }}>
+                  <p className="text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>Attachment</p>
+                  <div className="flex items-center gap-3 p-3 rounded-xl" style={{ background: darkMode ? '#12233b' : '#f1f5f9' }}>
                     <FileText className="w-8 h-8 flex-shrink-0" style={{ color: '#ef4444' }} />
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-semibold truncate" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>{selectedItem.file_name}</p>
-                      <p className="text-xs" style={{ color: darkMode ? '#94a3b8' : '#6b7280' }}>PDF Document</p>
+                      <p className="text-sm font-semibold truncate" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>{selectedItem.file_name}</p>
+                      <p className="text-xs" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>PDF Document</p>
                     </div>
                     <button
                       onClick={() => window.open(selectedItem.file_data, '_blank')}
@@ -1868,13 +1844,13 @@ export const Dashboard = ({
             {}
             <div className="px-6 pb-6 pt-4 flex justify-end gap-3 border-t sticky bottom-0"
               style={{
-                borderColor: darkMode ? '#334155' : '#e2e8f0',
-                background: darkMode ? 'linear-gradient(145deg, #1e293b, #0f172a)' : 'linear-gradient(145deg, #ffffff, #f8fafc)'
+                borderColor: darkMode ? '#1f3350' : '#dde5f0',
+                background: darkMode ? 'linear-gradient(145deg, #12233b, #0b1b33)' : 'linear-gradient(145deg, #ffffff, #f1f5f9)'
               }}>
               <button
                 onClick={() => setShowDetailModal(false)}
                 className="px-5 py-2.5 rounded-xl text-sm font-bold transition-all hover:scale-105"
-                style={{ background: darkMode ? '#334155' : '#f1f5f9', color: darkMode ? '#94a3b8' : '#64748b' }}>
+                style={{ background: darkMode ? '#1f3350' : '#f1f5f9', color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                 Close
               </button>
             </div>
@@ -1940,13 +1916,13 @@ export const Dashboard = ({
         <Modal onClose={() => setComponentModal(null)}>
           <ModalPanel maxWidth="max-w-4xl" className="rounded-2xl overflow-hidden shadow-2xl">
           <div style={{
-            background: darkMode ? '#1e293b' : '#ffffff',
+            background: darkMode ? '#12233b' : '#ffffff',
             border: `2px solid ${COMP_COLORS[componentModal.key]}40`
           }}>
             {}
             <div className="p-6 border-b" style={{
               background: `linear-gradient(135deg, ${COMP_COLORS[componentModal.key]}15, ${COMP_COLORS[componentModal.key]}25)`,
-              borderColor: darkMode ? '#334155' : '#e2e8f0'
+              borderColor: darkMode ? '#1f3350' : '#dde5f0'
             }}>
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1">
@@ -1957,14 +1933,14 @@ export const Dashboard = ({
                     }}>
                       {componentModal.key.toUpperCase()}
                     </span>
-                    <span className="text-2xl font-bold" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                    <span className="text-2xl font-bold" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                       {componentModal.count} Projects
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold mb-1" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                  <h3 className="text-xl font-bold mb-1" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                     {componentModal.name}
                   </h3>
-                  <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                  <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                     {componentModal.percentage}% of all projects
                   </p>
                 </div>
@@ -1982,11 +1958,11 @@ export const Dashboard = ({
             <div className="p-6 overflow-y-auto max-h-[calc(90vh-200px)]">
               {componentModal.projects.length === 0 ? (
                 <div className="text-center py-12">
-                  <FileText className="w-16 h-16 mx-auto mb-4" style={{ color: darkMode ? '#64748b' : '#9ca3af' }} />
-                  <p className="text-lg font-semibold mb-2" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                  <FileText className="w-16 h-16 mx-auto mb-4" style={{ color: darkMode ? '#5b6b82' : '#9ca3af' }} />
+                  <p className="text-lg font-semibold mb-2" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                     No projects found
                   </p>
-                  <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                  <p className="text-sm" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                     No projects are assigned to this component yet.
                   </p>
                 </div>
@@ -2001,8 +1977,8 @@ export const Dashboard = ({
                       }}
                       className="p-4 rounded-xl border transition-all duration-200 hover:shadow-lg hover:scale-[1.01] cursor-pointer"
                       style={{
-                        background: darkMode ? '#0f172a' : '#f8fafc',
-                        borderColor: darkMode ? '#334155' : '#e2e8f0',
+                        background: darkMode ? '#0b1b33' : '#f1f5f9',
+                        borderColor: darkMode ? '#1f3350' : '#dde5f0',
                         borderLeft: `4px solid ${COMP_COLORS[componentModal.key]}`
                       }}
                     >
@@ -2010,7 +1986,7 @@ export const Dashboard = ({
                         <div className="flex-1">
                           <div className="flex items-center gap-2 mb-2">
                             <span className="text-xs font-bold px-2 py-1 rounded" style={{ 
-                              background: '#3b82f6', 
+                              background: '#1f6fd1', 
                               color: '#ffffff'
                             }}>
                               {project.year || 'N/A'}
@@ -2021,25 +1997,25 @@ export const Dashboard = ({
                             }}>
                               Project #{index + 1}
                             </span>
-                            <span className="text-xs font-semibold" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                            <span className="text-xs font-semibold" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                               {typeof project.municipality === 'object' ? project.municipality?.name : project.municipality}
                             </span>
                           </div>
-                          <h4 className="text-sm font-bold mb-2 line-clamp-2" style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}>
+                          <h4 className="text-sm font-bold mb-2 line-clamp-2" style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}>
                             {project.project || project.project_title || 'Untitled Project'}
                           </h4>
                           <div className="flex items-center gap-2 flex-wrap">
                             <span className={`text-xs font-semibold px-2 py-1 rounded border ${getStatusColor(project.status, darkMode)}`}>
                               {project.status}
                             </span>
-                            <div className="flex items-center gap-1 text-xs" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                            <div className="flex items-center gap-1 text-xs" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                               <MapPin className="w-3 h-3" />
                               <span>{project.community || 'N/A'}</span>
                             </div>
                           </div>
                         </div>
                         <div className="text-right">
-                          <p className="text-xs font-medium mb-1" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+                          <p className="text-xs font-medium mb-1" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                             Budget
                           </p>
                           <p className="text-lg font-bold" style={{ color: COMP_COLORS[componentModal.key] }}>
@@ -2055,10 +2031,10 @@ export const Dashboard = ({
 
             {}
             <div className="p-4 border-t flex items-center justify-between" style={{
-              background: darkMode ? '#0f172a' : '#f8fafc',
-              borderColor: darkMode ? '#334155' : '#e2e8f0'
+              background: darkMode ? '#0b1b33' : '#f1f5f9',
+              borderColor: darkMode ? '#1f3350' : '#dde5f0'
             }}>
-              <p className="text-sm font-medium" style={{ color: darkMode ? '#94a3b8' : '#64748b' }}>
+              <p className="text-sm font-medium" style={{ color: darkMode ? '#94a3b8' : '#5b6b82' }}>
                 Total: {componentModal.count} projects • {componentModal.percentage}% of portfolio
               </p>
               <button

@@ -4,13 +4,13 @@ export function ChartTooltip({ title, value, accentColor = "#004A98", hint, subt
       className="px-3 py-2.5 rounded-xl border"
       style={{
         background: "#ffffff",
-        borderColor: "#e2e8f0",
+        borderColor: "#dde5f0",
         boxShadow: "0 4px 16px rgba(0, 0, 0, 0.14)",
         minWidth: "110px",
       }}
     >
       {title && (
-        <p className="font-semibold text-xs mb-1 leading-snug" style={{ color: "#0f172a" }}>
+        <p className="font-semibold text-xs mb-1 leading-snug" style={{ color: "#0b1b33" }}>
           {title}
         </p>
       )}
@@ -25,7 +25,7 @@ export function ChartTooltip({ title, value, accentColor = "#004A98", hint, subt
         </p>
       )}
       {subtitle && (
-        <p className="text-xs mt-1" style={{ color: "#64748b" }}>
+        <p className="text-xs mt-1" style={{ color: "#5b6b82" }}>
           {subtitle}
         </p>
       )}

@@ -133,54 +133,6 @@ export const REGION_II_STRUCTURE = {
   ],
 };
 
-
-
-export const SAMPLE_BARANGAYS = {
-  "Tuguegarao City": [
-    "Ugac Norte",
-    "Ugac Sur",
-    "Centro 1",
-    "Centro 2",
-    "Centro 3",
-    "Centro 4",
-    "Centro 5",
-    "Centro 6",
-    "Centro 7",
-    "Centro 8",
-    "Centro 9",
-    "Centro 10",
-    "Centro 11",
-    "Centro 12",
-    "Atulayan Norte",
-    "Atulayan Sur",
-    "Cataggaman Nuevo",
-    "Cataggaman Pardo",
-    "Annafunan East",
-    "Annafunan West",
-    "Balzain East",
-    "Balzain West",
-    "Caritan Norte",
-    "Caritan Sur",
-    "Linao East",
-    "Linao West",
-    "Namabbalan Norte",
-    "Namabbalan Sur",
-    "Pengue-Ruyu",
-    "Tagga",
-    "Larion Alto",
-    "Larion Bajo",
-    "Leonarda",
-    "Pallua Norte",
-    "Pallua Sur",
-    "Reyes",
-    "San Gabriel",
-    "Tanza",
-  ],
-};
-
-
-
-
 export const getAllProvinces = () => {
   return REGION_II_STRUCTURE.provinces.map((province) => ({
     id: province.id,
@@ -190,84 +142,13 @@ export const getAllProvinces = () => {
   }));
 };
 
-
 export const getMunicipalitiesByProvince = (provinceId) => {
   const province = REGION_II_STRUCTURE.provinces.find((p) => p.id === provinceId);
   return province ? province.municipalities : [];
 };
 
-
 export const getProvinceById = (provinceId) => {
   return REGION_II_STRUCTURE.provinces.find((p) => p.id === provinceId) || null;
 };
-
-
-export const getProvinceByName = (provinceName) => {
-  return (
-    REGION_II_STRUCTURE.provinces.find(
-      (p) => p.name.toLowerCase() === provinceName.toLowerCase()
-    ) || null
-  );
-};
-
-
-export const getTotalMunicipalityCount = () => {
-  return REGION_II_STRUCTURE.provinces.reduce(
-    (total, province) => total + province.municipalities.length,
-    0
-  );
-};
-
-
-export const searchMunicipalities = (searchTerm) => {
-  const results = [];
-  const term = searchTerm.toLowerCase();
-
-  REGION_II_STRUCTURE.provinces.forEach((province) => {
-    province.municipalities.forEach((municipality) => {
-      if (municipality.name.toLowerCase().includes(term)) {
-        results.push({
-          ...municipality,
-          province: province.name,
-          provinceId: province.id,
-        });
-      }
-    });
-  });
-
-  return results;
-};
-
-
-export const municipalityExistsInProvince = (provinceId, municipalityName) => {
-  const province = getProvinceById(provinceId);
-  if (!province) return false;
-
-  return province.municipalities.some(
-    (m) => m.name.toLowerCase() === municipalityName.toLowerCase()
-  );
-};
-
-
-export const getRegionStatistics = () => {
-  const provinces = REGION_II_STRUCTURE.provinces;
-  const totalMunicipalities = getTotalMunicipalityCount();
-  const totalCities = provinces.reduce(
-    (count, province) =>
-      count + province.municipalities.filter((m) => m.type === "city").length,
-    0
-  );
-
-  return {
-    regionName: REGION_II_STRUCTURE.regionName,
-    regionCode: REGION_II_STRUCTURE.regionCode,
-    provinceCount: provinces.length,
-    municipalityCount: totalMunicipalities - totalCities,
-    cityCount: totalCities,
-    totalLGUs: totalMunicipalities,
-  };
-};
-
-
 
 export default REGION_II_STRUCTURE;

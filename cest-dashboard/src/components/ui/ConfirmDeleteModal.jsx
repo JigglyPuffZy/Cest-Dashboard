@@ -25,13 +25,13 @@ export const ConfirmDeleteModal = ({
             <div
               className="p-3 rounded-xl border"
               style={{
-                background: darkMode ? '#0f172a' : '#f8fafc',
-                borderColor: darkMode ? '#334155' : '#e2e8f0',
+                background: darkMode ? '#0b1b33' : '#f1f5f9',
+                borderColor: darkMode ? '#1f3350' : '#dde5f0',
               }}
             >
               <p
                 className="text-sm font-medium truncate"
-                style={{ color: darkMode ? '#f8fafc' : '#0f172a' }}
+                style={{ color: darkMode ? '#f1f5f9' : '#0b1b33' }}
               >
                 &ldquo;{itemName}&rdquo;
               </p>

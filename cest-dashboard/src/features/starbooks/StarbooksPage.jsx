@@ -1,4 +1,4 @@
-import { useState } from "react";
+
 import { DocumentationPage } from "./DocumentationPage";
 import { StarbooksArchivePage } from "./StarbooksArchivePage";
 import { StarbooksInventorySimple } from "./StarbooksInventorySimple";
@@ -19,8 +19,8 @@ export const StarbooksPage = ({ darkMode, activePage = "starbooks", readOnly = f
       ) : activePage === "starbooks" ? (
         <StarbooksInventorySimple darkMode={darkMode} readOnly={readOnly} />
       ) : (
-        <div className="flex items-center justify-center min-h-[320px] rounded-3xl border p-8" style={{ borderColor: darkMode ? "#334155" : "#e2e8f0" }}>
-          <p className="text-sm" style={{ color: darkMode ? "#94a3b8" : "#64748b" }}>
+        <div className="flex items-center justify-center min-h-[320px] rounded-3xl border p-8" style={{ borderColor: darkMode ? "#1f3350" : "#dde5f0" }}>
+          <p className="text-sm" style={{ color: darkMode ? "#94a3b8" : "#5b6b82" }}>
             This STARBOOKS section is not available yet.
           </p>
         </div>
